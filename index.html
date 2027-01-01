@@ -1,3 +1,52 @@
+### Garsea Tattoo — Brand Style Card
+
+**1. Positioning & Voice**
+
+* **Focus:** Editorial black-and-grey work bridging micro-realism / tonal shading with controlled, sculptural blackwork—without biker-parlor clichés or delicate floral clichés.
+* **Audience:** Designed to make women feel confident, respected, and comfortable approaching, especially first-time clients or those committing to large placements.
+* **Tone:** Warm, steady, grounded, and collaborative. Like an artistic friend guiding the client from initial sketch to full-scale placement.
+* **Environment:** Calm, contemporary gallery feel with high-contrast natural daylight against bare plaster, concrete, or clean off-white backdrops.
+
+**2. Color Palette (Cool Stone & Ink Wash)**
+
+| Token | Name | Hex | Usage |
+| --- | --- | --- | --- |
+| `--bg-canvas` | Gallery Chalk | `#F5F5F3` | Primary page background |
+| `--bg-surface` | Mist Stone | `#E4E4E0` | Alternate sections, media frames, subtle surfaces |
+| `--ink-primary` | Raw Graphite | `#262624` | Body copy, primary UI borders |
+| `--ink-deep` | Deep Charcoal | `#141413` | Display headings, primary buttons, footer |
+| `--ink-muted` | Diluted Wash | `#6E6E6A` | Metadata, mono labels, captions, secondary text |
+| `--accent-bone` | Bone Accent | `#B8AFA6` | Subtle rules, footer metadata, quiet accents |
+| `--line-hair` | Hairline Stone | `#D4D3CE` | `1px` borders, dividers, card frames |
+| `--accent-web` | Muted Crimson | `#8E2A2A` | Decorative corner spider webs & form errors only (`pointer-events: none` on webs) |
+
+**3. Typography**
+
+* **Display / Headings:** `Instrument Serif` (weight `400`, italic for subtle emphasis, tight `-0.015em` tracking).
+* **Body Copy:** `Inter` (weights `300–500`, `1.65` line height, max measure `52ch–66ch`).
+* **Labels / Metadata / Specs:** `JetBrains Mono` (weights `400–500`, uppercase, `0.12em–0.16em` tracking).
+
+**4. Layout & Decorative Rules**
+
+* **Geometry:** Sharp `0px` corners, `1px` stone hairlines, generous whitespace, and museum-print pacing.
+* **Imagery:** Desaturated editorial grayscale (`grayscale(100%) contrast(1.06) brightness(0.98)`) inside framed `4:5` and `3:4` boxes.
+* **Corner Motif:** Fine-line muted crimson SVG spider webs fixed in the top-left and bottom-right corners (`opacity: 0.28–0.32`, `pointer-events: none`).
+* **Routing (GitHub Pages):** `history.replaceState` helper strips trailing `index.html` / `.html`; single-page anchor links (`#portfolio`, `#about`, `#process`, `#faq`, `#waitlist`); relative folder paths (`./booking/`, `./aftercare/`) for future subpages.
+
+---
+
+### Key Refinements Applied to Your Layout
+
+* **Gallery framing & contrast:** Tightened hairline rhythm, added subtle `0.65rem` mat borders on framed images, and refined the hero meta bar with aligned baseline spacing.
+* **Interaction & accessibility:** Added `focus-visible` keyboard outlines, ARIA states on the filter bar and lightbox, smooth CSS fade-in on filtered cards, and restored focus to the triggering card when closing the lightbox.
+* **Refined corner webs:** Kept your exact top-left and bottom-right placement with slightly crisper radial geometry and a `1px` breathing margin so they never crowd body copy.
+* **Clean URLs & future-proofing:** Preserved your `history.replaceState` script and commented `./booking/` / `./aftercare/` folder links.
+
+---
+
+### Improved Single-File `index.html`
+
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -1749,3 +1798,5 @@
   </script>
 </body>
 </html>
+
+```
