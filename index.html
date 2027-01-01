@@ -1,1 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garsea Tattoo — Fine-Line Ink, Held in Steady Hands</title>
 
+  <!-- GitHub Pages Clean URLs: Strip trailing index.html or .html from the address bar -->
+  <script>
+    (function () {
+      try {
+        var path = window.location.pathname;
+        var cleanPath = path;
+        if (cleanPath.endsWith('/index.html')) {
+          cleanPath = cleanPath.slice(0, -'index.html'.length);
+        } else if (cleanPath.endsWith('.html')) {
+          cleanPath = cleanPath.slice(0, -'.html'.length);
+        }
+        if (cleanPath !== path && window.history && window.history.replaceState) {
+          window.history.replaceState(
+            null,
+            '',
+            cleanPath + window.location.search + window.location.hash
+          );
+        }
+      } catch (e) {
+        // Safely ignore if history API is unavailable (e.g., restricted iframe or file://)
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Cormorant Garamond (500), DM Sans (400), DM Mono (400) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Configuration matching @garsea_tattoo Brand Style -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#F6F2ED',
+            graphite: '#4C4946',
+            clay: '#CB9B8B',
+            sage: '#99A996',
+            sand: '#D9D0C7',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"DM Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base styling for sunlit loft warmth and refined legibility */
+    body {
+      background-color: #F6F2ED;
+      color: #4C4946;
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+    }
+
+    /* Subtle paper-like grain overlay for tactile depth */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.03;
+      background-image: radial-gradient(#4C4946 0.6px, transparent 0.6px);
+      background-size: 16px 16px;
+    }
+
+    /* Smooth image zoom on portfolio card hover */
+    .portfolio-card img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portfolio-card:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Accordion smooth height transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s ease;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="bg-linen text-graphite selection:bg-clay/30 selection:text-graphite">
+  <!-- Subtle tactile grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- =================================================================
+       1. STICKY MINIMAL NAVIGATION BAR
+       ================================================================= -->
+  <header class="sticky top-0 z-40 bg-linen/90 backdrop-blur-md border-b border-sand/70">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Studio Wordmark -->
+      <a href="#top" class="font-serif text-2xl sm:text-[1.7rem] tracking-wide text-graphite hover:opacity-80 transition-opacity">
+        Garsea Tattoo
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide">
+        <a href="#portfolio" class="hover:text-clay transition-colors">Portfolio</a>
+        <a href="#about" class="hover:text-clay transition-colors">About</a>
+        <a href="#process" class="hover:text-clay transition-colors">Process</a>
+        <a href="#faq" class="hover:text-clay transition-colors">FAQ</a>
+        <!-- Future multi-page GitHub Pages folder links (no .html extensions):
+        <a href="./booking/" class="hover:text-clay transition-colors">Booking</a>
+        <a href="./aftercare/" class="hover:text-clay transition-colors">Aftercare</a>
+        -->
+        <a
+          href="#book-soon"
+          class="font-mono text-xs uppercase tracking-widest px-4 py-2 rounded-full border border-graphite/30 hover:border-graphite hover:bg-graphite hover:text-linen transition-all"
+        >
+          Book Soon
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobileMenuBtn"
+        aria-label="Toggle Menu"
+        class="md:hidden p-2 rounded-lg border border-sand text-graphite hover:bg-sand/30 transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-linen border-b border-sand px-5 pb-6 pt-2">
+      <div class="flex flex-col space-y-4 text-base">
+        <a href="#portfolio" class="mobile-link py-1 hover:text-clay transition-colors">Portfolio</a>
+        <a href="#about" class="mobile-link py-1 hover:text-clay transition-colors">About</a>
+        <a href="#process" class="mobile-link py-1 hover:text-clay transition-colors">Process</a>
+        <a href="#faq" class="mobile-link py-1 hover:text-clay transition-colors">FAQ</a>
+        <a
+          href="#book-soon"
+          class="mobile-link inline-block text-center font-mono text-xs uppercase tracking-widest px-5 py-3 rounded-full bg-graphite text-linen"
+        >
+          Join Waitlist
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =================================================================
+         2. HERO SECTION (Editorial Split Layout)
+         ================================================================= -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Editorial Copy Column -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-graphite/75">
+            <span class="w-2 h-2 rounded-full bg-sage inline-block"></span>
+            <span>Private Sunlit Studio · Bookings Opening Soon</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] leading-[1.06] tracking-tight text-graphite">
+            Fine-line ink, held in <span class="italic text-clay">steady</span> hands.
+          </h1>
+
+          <p class="text-base sm:text-lg leading-relaxed text-graphite/80 max-w-xl">
+            An unhurried, collaborative tattoo studio designed so you feel heard, comfortable, and confident from our very first sketch to your final piece.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#portfolio"
+              class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-graphite text-linen text-sm tracking-wide hover:bg-graphite/90 transition-all shadow-sm"
+            >
+              Explore the Work
+            </a>
+            <a
+              href="#book-soon"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-sand bg-transparent text-graphite text-sm tracking-wide hover:border-clay hover:text-clay transition-all"
+            >
+              Join Booking Waitlist
+            </a>
+          </div>
+        </div>
+
+        <!-- Featured Editorial Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border border-sand bg-white/40 p-3 shadow-[0_20px_60px_-30px_rgba(76,73,70,0.2)]">
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-sand/30">
+              <img
+                src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=900&q=80"
+                alt="Fine-line botanical tattoo work in soft natural daylight"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/600x750/D9D0C7/4C4946?text=Garsea+Tattoo+Studio'"
+              />
+            </div>
+            <div class="flex items-center justify-between pt-3.5 px-2 pb-1">
+              <span class="font-serif text-lg">Botanical Study I</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-graphite/65">Fine Line · Forearm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. PORTFOLIO GALLERY (Filterable Grid + Lightbox Modal)
+         ================================================================= -->
+    <section id="portfolio" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 border-t border-sand/70">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-2">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-clay">Selected Works</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-graphite">Portfolio Archive</h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div id="filterBar" class="flex flex-wrap gap-2">
+          <button
+            data-filter="All"
+            class="filter-btn active font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-full border border-graphite bg-graphite text-linen transition-all"
+          >
+            All
+          </button>
+          <button
+            data-filter="Fine Line"
+            class="filter-btn font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-full border border-sand bg-transparent text-graphite hover:border-graphite transition-all"
+          >
+            Fine Line
+          </button>
+          <button
+            data-filter="Botanical"
+            class="filter-btn font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-full border border-sand bg-transparent text-graphite hover:border-graphite transition-all"
+          >
+            Botanical
+          </button>
+          <button
+            data-filter="Minimal"
+            class="filter-btn font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-full border border-sand bg-transparent text-graphite hover:border-graphite transition-all"
+          >
+            Minimal
+          </button>
+          <button
+            data-filter="Flash"
+            class="filter-btn font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-full border border-sand bg-transparent text-graphite hover:border-graphite transition-all"
+          >
+            Flash
+          </button>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid (Populated via JS for clean filtering & lightbox) -->
+      <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- =================================================================
+         4. ABOUT / THE STUDIO SECTION
+         ================================================================= -->
+    <section id="about" class="bg-sand/25 border-y border-sand/70">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Studio Aesthetic Photography -->
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div class="aspect-[3/4] rounded-2xl overflow-hidden border border-sand bg-sand/30 mt-8">
+              <img
+                src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80"
+                alt="Sunlit loft studio with plants and soft linen curtains"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/500x660/D9D0C7/4C4946?text=Sunlit+Loft'"
+              />
+            </div>
+            <div class="aspect-[3/4] rounded-2xl overflow-hidden border border-sand bg-sand/30">
+              <img
+                src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80"
+                alt="Fine-tip pens and original sketches on tracing paper"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/500x660/D9D0C7/4C4946?text=Studio+Sketches'"
+              />
+            </div>
+          </div>
+
+          <!-- Narrative Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-sage">The Studio</p>
+            <h2 class="font-serif text-4xl sm:text-5xl leading-tight text-graphite">
+              A quiet, sunlit space built for comfort and craft.
+            </h2>
+            <p class="text-base leading-relaxed text-graphite/85">
+              Garsea Tattoo was created to feel different from the loud, intimidating shop you might picture. Our private loft is filled with natural daylight, linen curtains, trailing greenery, and the calm hum of thoughtful work.
+            </p>
+            <p class="text-base leading-relaxed text-graphite/85">
+              Whether it’s your very first tattoo or another addition to a growing collection, you’ll never be rushed. We sit down with tracing paper and fine-tip pens, talk through placement and flow, and shape a design that feels completely like you.
+            </p>
+
+            <!-- Studio Highlights -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-5 pt-4 border-t border-sand">
+              <div>
+                <p class="font-serif text-2xl text-graphite">1-on-1</p>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-graphite/65 mt-1">Private Appointments</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl text-graphite">Fine-Line</p>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-graphite/65 mt-1">Delicate Craft</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl text-graphite">Unhurried</p>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-graphite/65 mt-1">First-Timer Friendly</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. COLLABORATIVE PROCESS SECTION
+         ================================================================= -->
+    <section id="process" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-clay">How We Work Together</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-graphite">A calm, three-step process</h2>
+        <p class="text-base text-graphite/75">
+          Think of it like working with a collaborative friend who takes the craft seriously.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="rounded-3xl border border-sand bg-white/40 p-8 space-y-4">
+          <span class="font-mono text-xs tracking-widest text-clay">01 / INQUIRY</span>
+          <h3 class="font-serif text-3xl text-graphite">Share your idea</h3>
+          <p class="text-sm sm:text-base leading-relaxed text-graphite/80">
+            Tell me about the concept, approximate size, placement, and any reference photos or feelings you want the piece to capture. Rough ideas are always welcome.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="rounded-3xl border border-sand bg-white/40 p-8 space-y-4">
+          <span class="font-mono text-xs tracking-widest text-sage">02 / COLLABORATE</span>
+          <h3 class="font-serif text-3xl text-graphite">Sketch &amp; refine together</h3>
+          <p class="text-sm sm:text-base leading-relaxed text-graphite/80">
+            I’ll draw your custom piece with clean linework and thoughtful proportions. We can adjust scale, balance, or delicate details until you feel completely confident.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="rounded-3xl border border-sand bg-white/40 p-8 space-y-4">
+          <span class="font-mono text-xs tracking-widest text-clay">03 / STUDIO DAY</span>
+          <h3 class="font-serif text-3xl text-graphite">Relaxed studio session</h3>
+          <p class="text-sm sm:text-base leading-relaxed text-graphite/80">
+            Arrive at the sunlit loft, check the stencil placement in the mirror as many times as you like, and settle in with herbal tea, breaks whenever you need them, and full aftercare notes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. FAQ ACCORDION
+         ================================================================= -->
+    <section id="faq" class="max-w-4xl mx-auto px-5 sm:px-8 py-20 border-t border-sand/70">
+      <div class="text-center mb-14 space-y-2">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-sage">Questions &amp; Answers</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-graphite">Good to know before you book</h2>
+      </div>
+
+      <div class="divide-y divide-sand border-y border-sand" id="faqContainer">
+        <!-- FAQ 1 -->
+        <div class="accordion-item">
+          <button
+            class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4 group"
+            aria-expanded="false"
+          >
+            <span class="font-serif text-2xl sm:text-[1.65rem] text-graphite group-hover:text-clay transition-colors">
+              What if this is my first tattoo?
+            </span>
+            <span class="accordion-icon text-2xl font-light text-clay transition-transform duration-300 shrink-0">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pb-6 pr-8 text-sm sm:text-base leading-relaxed text-graphite/80">
+                You are in the right place. Many of my clients are getting their very first piece. I’ll walk you through every step—from how stencil placement works to what the sensation feels like—so there are no surprises and plenty of room to ask questions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="accordion-item">
+          <button
+            class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4 group"
+            aria-expanded="false"
+          >
+            <span class="font-serif text-2xl sm:text-[1.65rem] text-graphite group-hover:text-clay transition-colors">
+              How do we design my piece?
+            </span>
+            <span class="accordion-icon text-2xl font-light text-clay transition-transform duration-300 shrink-0">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pb-6 pr-8 text-sm sm:text-base leading-relaxed text-graphite/80">
+                Once bookings open, you’ll share your story, placement, and inspiration. I’ll draft a custom fine-line design or guide you through available flash sheets. On the day of your appointment, we always leave time for small tweaks to make sure it sits harmoniously on your body.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="accordion-item">
+          <button
+            class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4 group"
+            aria-expanded="false"
+          >
+            <span class="font-serif text-2xl sm:text-[1.65rem] text-graphite group-hover:text-clay transition-colors">
+              When do bookings open?
+            </span>
+            <span class="accordion-icon text-2xl font-light text-clay transition-transform duration-300 shrink-0">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pb-6 pr-8 text-sm sm:text-base leading-relaxed text-graphite/80">
+                Right now, this site serves as a portfolio preview while the private loft finishes setting up. Join the waitlist below to receive first access to the booking calendar and new flash drops before they’re announced publicly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         7. "BOOKING OPENS SOON" WAITLIST / CONTACT SECTION
+         ================================================================= -->
+    <section id="book-soon" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+      <div class="rounded-[2rem] border border-sand bg-sand/30 px-6 py-16 sm:px-14 sm:py-20 text-center max-w-4xl mx-auto space-y-6">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-clay">Booking Opens Soon</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-graphite">
+          Join the studio waitlist
+        </h2>
+        <p class="text-sm sm:text-base leading-relaxed text-graphite/80 max-w-lg mx-auto">
+          Leave your email to get early notice when the Garsea Tattoo calendar opens, along with quiet notes on new fine-line flash sheets.
+        </p>
+
+        <!-- Waitlist Signup Form -->
+        <form id="waitlistForm" class="max-w-md mx-auto pt-3 flex flex-col sm:flex-row gap-3">
+          <input
+            type="email"
+            id="waitlistEmail"
+            required
+            placeholder="you@example.com"
+            class="flex-1 px-5 py-3.5 rounded-full border border-sand bg-linen text-graphite placeholder:text-graphite/45 text-sm focus:outline-none focus:border-clay transition-colors"
+          />
+          <button
+            type="submit"
+            class="px-7 py-3.5 rounded-full bg-graphite text-linen font-mono text-xs uppercase tracking-widest hover:bg-graphite/90 transition-all shrink-0"
+          >
+            Notify Me
+          </button>
+        </form>
+
+        <!-- Instant Confirmation Feedback Message (Client-side) -->
+        <div
+          id="waitlistSuccess"
+          class="hidden max-w-md mx-auto rounded-2xl border border-sage/60 bg-sage/15 px-5 py-4 text-sm text-graphite"
+        >
+          Thank you — you’re on the list. I’ll send a quiet note as soon as bookings open.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       8. MINIMAL FOOTER
+       ================================================================= -->
+  <footer class="border-t border-sand/80 py-12">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-graphite/70">
+      <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-5">
+        <span class="font-serif text-xl text-graphite">Garsea Tattoo</span>
+        <span class="hidden sm:inline text-sand">|</span>
+        <span>Private sunlit studio · Fine-line &amp; botanical ink</span>
+      </div>
+
+      <div class="flex items-center gap-6 font-mono text-xs uppercase tracking-wider">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-clay transition-colors">
+          @garsea_tattoo
+        </a>
+        <span>© 2027</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       LIGHTBOX MODAL (Inspect Portfolio Pieces Up Close)
+       ================================================================= -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-graphite/70 backdrop-blur-sm p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-3xl rounded-3xl bg-linen border border-sand overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12">
+      <!-- Close Button -->
+      <button
+        id="closeLightbox"
+        aria-label="Close Preview"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-linen/90 border border-sand text-graphite flex items-center justify-center hover:bg-white transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Image Side -->
+      <div class="md:col-span-7 bg-sand/30 aspect-[4/5] md:aspect-auto max-h-[65vh] md:max-h-[80vh]">
+        <img id="lightboxImg" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <!-- Details Side -->
+      <div class="md:col-span-5 p-7 sm:p-9 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <span id="lightboxStyle" class="inline-block font-mono text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-clay/20 text-graphite">
+            Style
+          </span>
+          <h3 id="lightboxTitle" class="font-serif text-3xl sm:text-4xl text-graphite leading-tight">
+            Piece Title
+          </h3>
+          <p id="lightboxPlacement" class="font-mono text-xs uppercase tracking-wider text-graphite/65">
+            Placement
+          </p>
+          <p id="lightboxNote" class="text-sm leading-relaxed text-graphite/80 pt-2">
+            Notes about this piece.
+          </p>
+        </div>
+
+        <a
+          href="#book-soon"
+          id="lightboxCta"
+          class="inline-flex items-center justify-center w-full py-3.5 rounded-full bg-graphite text-linen font-mono text-xs uppercase tracking-widest hover:bg-graphite/90 transition-colors"
+        >
+          Request Similar When Open
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       JAVASCRIPT INTERACTIVITY
+       ================================================================= -->
+  <script>
+    // Curated portfolio items with clean Unsplash placeholder photography
+    const portfolioItems = [
+      {
+        id: 1,
+        title: 'Wild Olive Stem',
+        placement: 'Inner Forearm',
+        style: 'Botanical',
+        note: 'Single-needle fine-line branch designed to follow the natural curve of the arm with airy negative space.',
+        img: 'https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 2,
+        title: 'Quiet Horizon',
+        placement: 'Upper Ribcage',
+        style: 'Minimal',
+        note: 'Softly weighted minimal geometry inspired by morning light across linen curtains.',
+        img: 'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 3,
+        title: 'Pressed Fern Flash',
+        placement: 'Available Flash · Ankle / Arm',
+        style: 'Flash',
+        note: 'Original tracing-paper study available for repeatable or slightly customized placement.',
+        img: 'https://images.unsplash.com/photo-1590246814883-57c511e76917?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 4,
+        title: 'Delicate Script Study',
+        placement: 'Collarbone',
+        style: 'Fine Line',
+        note: 'Hand-lettered fine-line phrase tailored to sit lightly along the collarbone.',
+        img: 'https://images.unsplash.com/photo-1542727365-19732a80dcfd?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 5,
+        title: 'Eucalyptus Sprig',
+        placement: 'Outer Forearm',
+        style: 'Botanical',
+        note: 'Organic leaf study built with gentle stippling and delicate outer contours.',
+        img: 'https://images.unsplash.com/photo-1562962245-1eb885f81a4b?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 6,
+        title: 'Tracing Paper Series',
+        placement: 'Custom Study · Flash',
+        style: 'Flash',
+        note: 'Sketched in the loft studio using archival fine-tip pens for balanced scale.',
+        img: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 7,
+        title: 'Single-Needle Poppy',
+        placement: 'Back of Arm',
+        style: 'Fine Line',
+        note: 'Light, understated floral silhouette that heals softly into the skin.',
+        img: 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 8,
+        title: 'Crescent Balance',
+        placement: 'Wrist',
+        style: 'Minimal',
+        note: 'A calm, minimal mark sized for subtle everyday wear.',
+        img: 'https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=800&q=80',
+      },
+    ];
+
+    const portfolioGrid = document.getElementById('portfolioGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    // Render portfolio cards
+    function renderPortfolio(filter = 'All') {
+      const filtered =
+        filter === 'All'
+          ? portfolioItems
+          : portfolioItems.filter((item) => item.style === filter);
+
+      portfolioGrid.innerHTML = filtered
+        .map(
+          (item) => `
+          <button
+            type="button"
+            onclick="openLightbox(${item.id})"
+            class="portfolio-card group text-left rounded-2xl overflow-hidden border border-sand bg-white/40 hover:border-clay/70 transition-all focus:outline-none focus:ring-2 focus:ring-clay/50"
+          >
+            <div class="relative aspect-[4/5] overflow-hidden bg-sand/30">
+              <img
+                src="${item.img}"
+                alt="${item.title} — ${item.style} tattoo"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/600x750/D9D0C7/4C4946?text=${encodeURIComponent(item.title)}'"
+              />
+              <!-- Subtle hover caption overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-graphite/75 via-graphite/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-linen">
+                <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-linen/85">${item.style} · ${item.placement}</p>
+                <p class="font-serif text-2xl mt-0.5">${item.title}</p>
+              </div>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <span class="font-serif text-xl text-graphite truncate">${item.title}</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-graphite/60 shrink-0">${item.style}</span>
+            </div>
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    // Filter click handlers
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-graphite', 'text-linen', 'border-graphite');
+          b.classList.add('bg-transparent', 'text-graphite', 'border-sand');
+        });
+        btn.classList.add('bg-graphite', 'text-linen', 'border-graphite');
+        btn.classList.remove('bg-transparent', 'text-graphite', 'border-sand');
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    // Initial render
+    renderPortfolio('All');
+
+    // Lightbox logic
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxStyle = document.getElementById('lightboxStyle');
+    const lightboxPlacement = document.getElementById('lightboxPlacement');
+    const lightboxNote = document.getElementById('lightboxNote');
+    const closeLightboxBtn = document.getElementById('closeLightbox');
+    const lightboxCta = document.getElementById('lightboxCta');
+
+    window.openLightbox = function (id) {
+      const item = portfolioItems.find((p) => p.id === id);
+      if (!item) return;
+
+      lightboxImg.src = item.img;
+      lightboxImg.alt = item.title;
+      lightboxTitle.textContent = item.title;
+      lightboxStyle.textContent = item.style;
+      lightboxPlacement.textContent = item.placement;
+      lightboxNote.textContent = item.note;
+
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightboxCta.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+
+    // FAQ Accordion logic
+    document.querySelectorAll('.accordion-item').forEach((item) => {
+      const trigger = item.querySelector('.accordion-trigger');
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        // Close others for a calm, clean reading experience
+        document.querySelectorAll('.accordion-item').forEach((other) => {
+          other.classList.remove('open');
+          other.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // Waitlist Signup Form (Client-side instant feedback)
+    const waitlistForm = document.getElementById('waitlistForm');
+    const waitlistSuccess = document.getElementById('waitlistSuccess');
+    const waitlistEmail = document.getElementById('waitlistEmail');
+
+    waitlistForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!waitlistEmail.value.trim()) return;
+      waitlistForm.classList.add('hidden');
+      waitlistSuccess.classList.remove('hidden');
+    });
+
+    // Mobile Menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+  </script>
+</body>
+</html>
