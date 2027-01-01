@@ -12,7 +12,7 @@
   <link rel="shortcut icon" href="./favicon_io/favicon.ico" />
   <link rel="manifest" href="./favicon_io/site.webmanifest" />
 
-  <!-- GitHub Pages Clean URLs: Strip trailing index.html or .html cleanly from the URL bar -->
+  <!-- GitHub Pages Clean URLs -->
   <script>
     (function () {
       try {
@@ -30,24 +30,19 @@
             cleanPath + window.location.search + window.location.hash
           );
         }
-      } catch (e) {
-        // Safely ignore if history API is unavailable
-      }
+      } catch (e) {}
     })();
   </script>
 
-  <!-- Google Fonts: Instrument Serif (400), Inter (300/400/500), JetBrains Mono (400/500) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
   <style>
-    /* =====================================================================
-       1. DESIGN TOKENS — Cool Stone & Ink Wash (Light Default)
-       ===================================================================== */
     :root {
       --bg-canvas: #F5F5F3;
       --bg-surface: #E4E4E0;
@@ -158,7 +153,6 @@
       color: var(--ink-muted);
     }
 
-    /* Natural color tattoo photos — no grayscale filter */
     .editorial-photo {
       width: 100%;
       height: 100%;
@@ -167,9 +161,7 @@
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* =====================================================================
-       2. HEADER / NAVIGATION & LOGO
-       ===================================================================== */
+    /* HEADER */
     .site-header {
       position: sticky;
       top: 0;
@@ -203,14 +195,12 @@
       display: block;
       object-fit: contain;
       mix-blend-mode: multiply;
-      opacity: 1;
       transition: opacity 0.25s ease, filter 0.28s ease;
     }
 
     [data-theme="dark"] .brand-logo-img {
       filter: invert(1) contrast(1.25) brightness(1.1);
       mix-blend-mode: screen;
-      opacity: 1;
     }
 
     .header-right {
@@ -233,7 +223,6 @@
       color: var(--ink-primary);
       position: relative;
       padding-block: 0.25rem;
-      transition: color 0.25s ease;
       white-space: nowrap;
     }
 
@@ -299,7 +288,6 @@
       cursor: pointer;
       height: 32px;
       line-height: 1;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .lang-select:hover {
@@ -320,7 +308,8 @@
       color: var(--ink-muted);
     }
 
-    .theme-toggle {
+    .theme-toggle,
+    .mobile-toggle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -331,10 +320,10 @@
       border-radius: var(--radius);
       color: var(--ink-primary);
       cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
-    .theme-toggle:hover {
+    .theme-toggle:hover,
+    .mobile-toggle:hover {
       border-color: var(--ink-deep);
       color: var(--ink-deep);
     }
@@ -349,18 +338,7 @@
     [data-theme="dark"] .icon-sun { display: block; }
     [data-theme="dark"] .icon-moon { display: none; }
 
-    .mobile-toggle {
-      display: none;
-      background: transparent;
-      border: 1px solid var(--line-hair);
-      border-radius: var(--radius);
-      width: 32px;
-      height: 32px;
-      cursor: pointer;
-      color: var(--ink-primary);
-      align-items: center;
-      justify-content: center;
-    }
+    .mobile-toggle { display: none; }
 
     .mobile-menu {
       display: none;
@@ -376,22 +354,14 @@
       gap: 1.25rem;
     }
 
-    .mobile-menu.open {
-      display: flex;
-    }
+    .mobile-menu.open { display: flex; }
 
     @media (max-width: 960px) {
-      .desktop-nav {
-        display: none;
-      }
-      .mobile-toggle {
-        display: inline-flex;
-      }
+      .desktop-nav { display: none; }
+      .mobile-toggle { display: inline-flex; }
     }
 
-    /* =====================================================================
-       3. BUTTONS
-       ===================================================================== */
+    /* BUTTONS */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -429,9 +399,7 @@
       color: var(--ink-deep);
     }
 
-    /* =====================================================================
-       4. HERO SECTION
-       ===================================================================== */
+    /* HERO */
     .hero {
       padding-block: clamp(3.5rem, 7vw, 6.5rem);
       border-bottom: 1px solid var(--line-hair);
@@ -484,26 +452,6 @@
       align-items: center;
     }
 
-    .hero-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2.25rem;
-      margin-top: 3.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--line-hair);
-    }
-
-    .hero-meta-item span {
-      display: block;
-    }
-
-    .hero-meta-value {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      color: var(--ink-deep);
-      margin-top: 0.15rem;
-    }
-
     .hero-media-frame {
       border: 1px solid var(--line-hair);
       background-color: var(--bg-surface);
@@ -538,17 +486,11 @@
     }
 
     @media (max-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-media-frame {
-        max-width: 540px;
-      }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-media-frame { max-width: 540px; }
     }
 
-    /* =====================================================================
-       5. SECTION SCAFFOLDING
-       ===================================================================== */
+    /* SECTIONS */
     .section {
       padding-block: clamp(4.5rem, 8vw, 7.5rem);
       border-bottom: 1px solid var(--line-hair);
@@ -575,9 +517,7 @@
       margin-top: 0.5rem;
     }
 
-    /* =====================================================================
-       6. FILTERABLE PORTFOLIO GALLERY
-       ===================================================================== */
+    /* PORTFOLIO */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -616,26 +556,16 @@
     }
 
     @media (max-width: 960px) {
-      .portfolio-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 560px) {
-      .portfolio-grid {
-        grid-template-columns: 1fr;
-      }
+      .portfolio-grid { grid-template-columns: 1fr; }
     }
 
     @keyframes plateFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .portfolio-card {
@@ -701,9 +631,6 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: rgba(245, 245, 243, 0.9);
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
     }
 
     .card-footer {
@@ -729,9 +656,7 @@
       white-space: nowrap;
     }
 
-    /* =====================================================================
-       7. ABOUT / STUDIO SPLIT SECTION
-       ===================================================================== */
+    /* STUDIO / ABOUT */
     .about-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
@@ -768,76 +693,28 @@
       font-size: 1.02rem;
     }
 
-    .studio-specs {
-      margin-top: 2.5rem;
-      padding-top: 1.75rem;
-      border-top: 1px solid var(--line-hair);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .spec-title {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      color: var(--ink-deep);
-    }
-
     @media (max-width: 900px) {
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-      .studio-specs {
-        grid-template-columns: 1fr 1fr;
-      }
+      .about-grid { grid-template-columns: 1fr; }
     }
 
-    /* =====================================================================
-       8. PROCESS
-       ===================================================================== */
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2.5rem;
-    }
-
-    .process-step {
+    /* OPENING SOON BANNER */
+    .opening-box {
+      max-width: 780px;
+      margin-inline: auto;
       border-top: 1px solid var(--ink-deep);
-      padding-top: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+      border-bottom: 1px solid var(--ink-deep);
+      padding-block: clamp(2.5rem, 5vw, 3.75rem);
+      text-align: center;
     }
 
-    .process-index {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      color: var(--ink-muted);
-    }
-
-    .process-title {
-      font-family: var(--font-display);
-      font-size: 2rem;
-      line-height: 1.1;
-      color: var(--ink-deep);
-    }
-
-    .process-desc {
-      font-size: 0.98rem;
+    .opening-copy {
+      max-width: 58ch;
+      margin: 1.25rem auto 0;
+      font-size: 1.08rem;
       color: var(--ink-primary);
     }
 
-    @media (max-width: 820px) {
-      .process-grid {
-        grid-template-columns: 1fr;
-        gap: 2.75rem;
-      }
-    }
-
-    /* =====================================================================
-       9. FAQ ACCORDION
-       ===================================================================== */
+    /* FAQ */
     .faq-list {
       max-width: 820px;
       margin-inline: auto;
@@ -894,9 +771,7 @@
       grid-template-rows: 1fr;
     }
 
-    .faq-panel-inner {
-      overflow: hidden;
-    }
+    .faq-panel-inner { overflow: hidden; }
 
     .faq-answer {
       padding-bottom: 1.75rem;
@@ -906,9 +781,7 @@
       max-width: 66ch;
     }
 
-    /* =====================================================================
-       10. WAITLIST
-       ===================================================================== */
+    /* WAITLIST */
     .waitlist-box {
       max-width: 760px;
       margin-inline: auto;
@@ -930,9 +803,7 @@
     }
 
     @media (max-width: 640px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
+      .form-row { grid-template-columns: 1fr; }
     }
 
     .form-group {
@@ -950,7 +821,6 @@
       background-color: var(--bg-canvas);
       color: var(--ink-deep);
       font-size: 0.95rem;
-      transition: border-color 0.2s ease;
     }
 
     .form-input:focus,
@@ -982,9 +852,7 @@
       color: var(--ink-deep);
     }
 
-    /* =====================================================================
-       11. FOOTER
-       ===================================================================== */
+    /* FOOTER */
     .site-footer {
       background-color: var(--footer-bg);
       color: var(--footer-ink);
@@ -1021,16 +889,13 @@
     .footer-meta a {
       color: var(--footer-ink);
       border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
     }
 
     .footer-meta a:hover {
       border-bottom-color: var(--footer-ink);
     }
 
-    /* =====================================================================
-       12. LIGHTBOX MODAL (FULL UN-CROPPED IMAGE)
-       ===================================================================== */
+    /* LIGHTBOX */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -1043,9 +908,7 @@
       backdrop-filter: blur(4px);
     }
 
-    .lightbox.open {
-      display: flex;
-    }
+    .lightbox.open { display: flex; }
 
     .lightbox-dialog {
       position: relative;
@@ -1060,9 +923,7 @@
     }
 
     @media (max-width: 760px) {
-      .lightbox-dialog {
-        grid-template-columns: 1fr;
-      }
+      .lightbox-dialog { grid-template-columns: 1fr; }
     }
 
     .lightbox-media {
@@ -1107,7 +968,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .lightbox-close:hover {
@@ -1140,7 +1000,7 @@
   </style>
 </head>
 <body>
-  <!-- 1. HEADER / STICKY NAVIGATION -->
+  <!-- 1. HEADER -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-logo-link" aria-label="Garsea Tattoo">
@@ -1153,11 +1013,11 @@
 
       <div class="header-right">
         <nav class="desktop-nav" aria-label="Primary Navigation">
-          <a href="#portfolio" class="nav-link" data-i18n="nav.portfolio">Portfolio</a>
-          <a href="#about" class="nav-link" data-i18n="nav.about">Studio</a>
-          <a href="#process" class="nav-link" data-i18n="nav.process">Process</a>
+          <a href="#portfolio" class="nav-link" data-i18n="nav.portfolio">Archivo</a>
+          <a href="#about" class="nav-link" data-i18n="nav.about">Estudio</a>
+          <a href="#opening" class="nav-link" data-i18n="nav.opening">Apertura</a>
           <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
-          <a href="#waitlist" class="nav-cta" data-i18n="nav.waitlist">Waitlist</a>
+          <a href="#waitlist" class="nav-cta" data-i18n="nav.waitlist">Lista</a>
         </nav>
 
         <div class="utility-controls">
@@ -1216,49 +1076,34 @@
   </header>
 
   <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
-    <a href="#portfolio" class="nav-link mobile-link" data-i18n="nav.portfolio">Portfolio</a>
-    <a href="#about" class="nav-link mobile-link" data-i18n="nav.about">Studio</a>
-    <a href="#process" class="nav-link mobile-link" data-i18n="nav.process">Process</a>
+    <a href="#portfolio" class="nav-link mobile-link" data-i18n="nav.portfolio">Archivo</a>
+    <a href="#about" class="nav-link mobile-link" data-i18n="nav.about">Estudio</a>
+    <a href="#opening" class="nav-link mobile-link" data-i18n="nav.opening">Apertura</a>
     <a href="#faq" class="nav-link mobile-link" data-i18n="nav.faq">FAQ</a>
-    <a href="#waitlist" class="btn btn-primary mobile-link" style="margin-top: 0.5rem;" data-i18n="hero.ctaSecondary">Waitlist</a>
+    <a href="#waitlist" class="btn btn-primary mobile-link" style="margin-top: 0.5rem;" data-i18n="hero.ctaSecondary">Lista</a>
   </nav>
 
   <main id="top">
-    <!-- 2. HERO SECTION -->
+    <!-- 2. HERO -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
           <div class="hero-eyebrow">
             <span class="hero-eyebrow-rule" aria-hidden="true"></span>
-            <span class="mono-label" data-i18n="hero.eyebrow">Blackwork &amp; Linework</span>
+            <span class="mono-label" data-i18n="hero.eyebrow">Blackwork y Linework</span>
           </div>
 
           <h1 class="hero-title" data-i18n-html="hero.title">
-            Blackwork &amp; <em>linework</em> across the body.
+            Blackwork &amp; <em>linework</em>.
           </h1>
 
           <p class="hero-copy" data-i18n="hero.copy">
-            Black-and-grey tattoos focused on linework, shading, and full-body placement.
+            Garsea Tattoo es un nuevo estudio en Aragón enfocado en tatuajes en negro y gris, linework, sombreado y piezas de cuerpo completo.
           </p>
 
           <div class="hero-actions">
-            <a href="#portfolio" class="btn btn-primary" data-i18n="hero.ctaPrimary">Archive</a>
-            <a href="#waitlist" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Waitlist</a>
-          </div>
-
-          <div class="hero-meta-bar">
-            <div class="hero-meta-item">
-              <span class="mono-label" data-i18n="hero.meta1Label">Studio</span>
-              <span class="hero-meta-value" data-i18n="hero.meta1Val">Private</span>
-            </div>
-            <div class="hero-meta-item">
-              <span class="mono-label" data-i18n="hero.meta2Label">Style</span>
-              <span class="hero-meta-value" data-i18n="hero.meta2Val">Black &amp; Linework</span>
-            </div>
-            <div class="hero-meta-item">
-              <span class="mono-label" data-i18n="hero.meta3Label">Booking</span>
-              <span class="hero-meta-value" data-i18n="hero.meta3Val">Soon</span>
-            </div>
+            <a href="#portfolio" class="btn btn-primary" data-i18n="hero.ctaPrimary">Ver trabajo</a>
+            <a href="#waitlist" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Lista de espera</a>
           </div>
         </div>
 
@@ -1272,20 +1117,20 @@
             />
           </div>
           <figcaption class="hero-media-caption">
-            <span class="hero-media-title" data-i18n="hero.plateTitle">Shoulder</span>
-            <span class="mono-label" data-i18n="hero.plateMeta">01</span>
+            <span class="hero-media-title" data-i18n="hero.plateTitle">Hombro</span>
+            <span class="mono-label">01</span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- 3. FILTERABLE PORTFOLIO GALLERY -->
+    <!-- 3. PORTFOLIO -->
     <section id="portfolio" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="mono-label" data-i18n="portfolio.eyebrow">Archive</span>
-            <h2 class="section-title" data-i18n="portfolio.title">Work</h2>
+            <span class="mono-label" data-i18n="portfolio.eyebrow">Archivo</span>
+            <h2 class="section-title" data-i18n="portfolio.title">Trabajo</h2>
           </div>
 
           <div id="filterBar" class="filter-bar" role="tablist" aria-label="Filter work"></div>
@@ -1295,7 +1140,7 @@
       </div>
     </section>
 
-    <!-- 4. ABOUT / THE STUDIO -->
+    <!-- 4. STUDIO -->
     <section id="about" class="section section--surface">
       <div class="container about-grid">
         <div class="about-media">
@@ -1318,80 +1163,40 @@
         </div>
 
         <div class="about-copy">
-          <span class="mono-label" data-i18n="about.eyebrow">Studio</span>
+          <span class="mono-label" data-i18n="about.eyebrow">El estudio</span>
           <h2 class="section-title" style="margin-bottom: 1.75rem;" data-i18n="about.title">
-            A calm gallery room for serious black-and-grey work.
+            Negro y gris, linework y sombreado.
           </h2>
           <p data-i18n="about.p1">
-            Mostly black ink and linework fitted to natural anatomy.
+            Nuestro estudio se centra sobre todo en tatuajes en negro y gris: linework, sombreado y colocación en todo el cuerpo.
           </p>
           <p data-i18n="about.p2">
-            One client at a time, no walk-in rush.
+            Hacemos tanto piezas serias como ideas más desenfadadas o divertidas. Nos da igual si es un proyecto grande o un diseño pequeño y directo: lo tratamos todo con la misma profesionalidad, cuidado e higiene.
           </p>
-
-          <div class="studio-specs">
-            <div>
-              <span class="mono-label" data-i18n="about.spec1Label">Light</span>
-              <div class="spec-title" data-i18n="about.spec1Val">Daylight</div>
-            </div>
-            <div>
-              <span class="mono-label" data-i18n="about.spec2Label">Ink</span>
-              <div class="spec-title" data-i18n="about.spec2Val">Black &amp; Grey</div>
-            </div>
-            <div>
-              <span class="mono-label" data-i18n="about.spec3Label">Room</span>
-              <div class="spec-title" data-i18n="about.spec3Val">Private</div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. PROCESS -->
-    <section id="process" class="section">
+    <!-- 5. OPENING SOON -->
+    <section id="opening" class="section">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="mono-label" data-i18n="process.eyebrow">Booking</span>
-            <h2 class="section-title" data-i18n="process.title">Process</h2>
-          </div>
-        </div>
-
-        <div class="process-grid">
-          <article class="process-step">
-            <span class="process-index">01</span>
-            <h3 class="process-title" data-i18n="process.s1Title">Placement</h3>
-            <p class="process-desc" data-i18n="process.s1Desc">
-              Pick the area, size, and references.
-            </p>
-          </article>
-
-          <article class="process-step">
-            <span class="process-index">02</span>
-            <h3 class="process-title" data-i18n="process.s2Title">Stencil</h3>
-            <p class="process-desc" data-i18n="process.s2Desc">
-              Test the fit on skin before starting.
-            </p>
-          </article>
-
-          <article class="process-step">
-            <span class="process-index">03</span>
-            <h3 class="process-title" data-i18n="process.s3Title">Sessions</h3>
-            <p class="process-desc" data-i18n="process.s3Desc">
-              Tattoo in clean sittings with simple aftercare.
-            </p>
-          </article>
+        <div class="opening-box">
+          <span class="mono-label" data-i18n="opening.eyebrow">Próxima apertura</span>
+          <h2 class="section-title" data-i18n="opening.title">Abriendo muy pronto</h2>
+          <p class="opening-copy" data-i18n="opening.copy">
+            Somos un estudio nuevo y estamos casi listos para abrir. Buscamos abrir en los próximos meses y lo haremos con precios especiales de apertura, sobre todo para sesiones largas.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- 6. FAQ ACCORDION -->
+    <!-- 6. FAQ -->
     <section id="faq" class="section section--surface">
       <div class="container">
         <div class="section-header" style="justify-content: center; text-align: center;">
           <div>
             <span class="mono-label" data-i18n="faq.eyebrow">Info</span>
-            <h2 class="section-title" data-i18n="faq.title">FAQ</h2>
+            <h2 class="section-title" data-i18n="faq.title">Preguntas frecuentes</h2>
           </div>
         </div>
 
@@ -1403,44 +1208,44 @@
     <section id="waitlist" class="section">
       <div class="container">
         <div class="waitlist-box">
-          <span class="mono-label" data-i18n="waitlist.eyebrow">Booking</span>
-          <h2 class="section-title" style="margin-top: 0.5rem;" data-i18n="waitlist.title">Waitlist</h2>
+          <span class="mono-label" data-i18n="waitlist.eyebrow">Contacto</span>
+          <h2 class="section-title" style="margin-top: 0.5rem;" data-i18n="waitlist.title">Lista de espera</h2>
           <p style="margin-top: 1rem; max-width: 54ch; color: var(--ink-muted);" data-i18n="waitlist.desc">
-            Leave your name, email, and placement.
+            Deja tu nombre, correo y la idea o zona que tienes en mente.
           </p>
 
           <form id="waitlistForm" class="waitlist-form" novalidate>
             <div class="form-row">
               <div class="form-group">
-                <label for="wlName" class="mono-label" data-i18n="waitlist.labelName">Name</label>
+                <label for="wlName" class="mono-label" data-i18n="waitlist.labelName">Nombre</label>
                 <input id="wlName" name="name" type="text" class="form-input" required />
-                <span id="errName" class="form-error" data-i18n="waitlist.errName">Name required.</span>
+                <span id="errName" class="form-error" data-i18n="waitlist.errName">Falta el nombre.</span>
               </div>
 
               <div class="form-group">
-                <label for="wlEmail" class="mono-label" data-i18n="waitlist.labelEmail">Email</label>
+                <label for="wlEmail" class="mono-label" data-i18n="waitlist.labelEmail">Correo</label>
                 <input id="wlEmail" name="email" type="email" class="form-input" required />
-                <span id="errEmail" class="form-error" data-i18n="waitlist.errEmail">Valid email required.</span>
+                <span id="errEmail" class="form-error" data-i18n="waitlist.errEmail">Correo no válido.</span>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="wlIdea" class="mono-label" data-i18n="waitlist.labelIdea">Placement</label>
+              <label for="wlIdea" class="mono-label" data-i18n="waitlist.labelIdea">Idea / Zona</label>
               <textarea id="wlIdea" name="idea" class="form-textarea" required></textarea>
-              <span id="errIdea" class="form-error" data-i18n="waitlist.errIdea">Add a short note.</span>
+              <span id="errIdea" class="form-error" data-i18n="waitlist.errIdea">Añade una nota corta.</span>
             </div>
 
             <div style="padding-top: 0.35rem;">
-              <button type="submit" class="btn btn-primary" data-i18n="waitlist.submit">Join</button>
+              <button type="submit" class="btn btn-primary" data-i18n="waitlist.submit">Apuntarse</button>
             </div>
           </form>
 
           <div id="waitlistSuccess" class="form-success" role="status" aria-live="polite">
             <span class="mono-label" style="display: block; margin-bottom: 0.35rem; color: var(--ink-deep);" data-i18n="waitlist.successTitle">
-              Sent
+              Enviado
             </span>
             <span data-i18n="waitlist.successBody">
-              You’re on the list.
+              Estás en la lista.
             </span>
           </div>
         </div>
@@ -1454,19 +1259,19 @@
       <div>
         <div class="footer-brand">Garsea Tattoo</div>
         <div class="mono-label" style="color: var(--accent-bone); margin-top: 0.25rem;" data-i18n="footer.sub">
-          Spain
+          Aragón, España
         </div>
       </div>
 
       <div class="footer-meta">
         <a href="https://instagram.com/garseatattoo" target="_blank" rel="noopener noreferrer">@garseatattoo</a>
         <span>© 2027</span>
-        <a href="#top" data-i18n="footer.top">Top ↑</a>
+        <a href="#top" data-i18n="footer.top">Arriba ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- LIGHTBOX MODAL -->
+  <!-- LIGHTBOX -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
     <div class="lightbox-dialog">
       <button type="button" id="lbClose" class="lightbox-close" aria-label="Close">×</button>
@@ -1481,22 +1286,16 @@
           <h3 id="lbTitle" class="font-display" style="font-size: 2.3rem; line-height: 1.1; color: var(--ink-deep); margin-top: 0.4rem;">
             Title
           </h3>
-          <p id="lbNote" style="margin-top: 1.15rem; font-size: 0.96rem; color: var(--ink-primary);"></p>
-
           <div class="lightbox-specs">
             <div class="lightbox-spec-row">
-              <span data-i18n="lb.placement">Area</span>
+              <span data-i18n="lb.placement">Zona</span>
               <span id="lbPlacement">—</span>
-            </div>
-            <div class="lightbox-spec-row">
-              <span data-i18n="lb.sessions">Sessions</span>
-              <span id="lbSessions">—</span>
             </div>
           </div>
         </div>
 
         <a href="#waitlist" id="lbCta" class="btn btn-primary" style="width: 100%;" data-i18n="lb.cta">
-          Waitlist
+          Lista de espera
         </a>
       </div>
     </div>
@@ -1525,256 +1324,226 @@
       const i18n = {
         es: {
           pageTitle: 'Garsea Tattoo — Blackwork y Linework',
-          nav: { portfolio: 'Archivo', about: 'Estudio', process: 'Proceso', faq: 'FAQ', waitlist: 'Lista' },
+          nav: { portfolio: 'Archivo', about: 'Estudio', opening: 'Apertura', faq: 'FAQ', waitlist: 'Lista' },
           hero: {
             eyebrow: 'Blackwork y Linework',
-            title: 'Blackwork y <em>linework</em> en todo el cuerpo.',
-            copy: 'Tatuajes en negro y gris centrados en línea, sombra y colocación.',
-            ctaPrimary: 'Archivo', ctaSecondary: 'Lista',
-            meta1Label: 'Estudio', meta1Val: 'Privado',
-            meta2Label: 'Estilo', meta2Val: 'Negro y Línea',
-            meta3Label: 'Agenda', meta3Val: 'Pronto',
-            plateTitle: 'Hombro', plateMeta: '01'
+            title: 'Blackwork &amp; <em>linework</em>.',
+            copy: 'Garsea Tattoo es un nuevo estudio en Aragón enfocado en tatuajes en negro y gris, linework, sombreado y piezas de cuerpo completo.',
+            ctaPrimary: 'Ver trabajo', ctaSecondary: 'Lista de espera',
+            plateTitle: 'Hombro'
           },
           portfolio: { eyebrow: 'Archivo', title: 'Trabajo' },
           filters: { all: 'Todo', back: 'Espalda y hombro', limbs: 'Pecho y brazos', pieces: 'Piezas' },
           about: {
-            eyebrow: 'Estudio',
-            title: 'Una sala serena de galería para el trabajo en negro y gris.',
-            p1: 'Sobre todo tinta negra y linework adaptado a la anatomía.',
-            p2: 'Una persona por cita, sin prisas.',
-            spec1Label: 'Luz', spec1Val: 'Natural',
-            spec2Label: 'Tinta', spec2Val: 'Negro y gris',
-            spec3Label: 'Sala', spec3Val: 'Privada'
+            eyebrow: 'El estudio',
+            title: 'Negro y gris, linework y sombreado.',
+            p1: 'Nuestro estudio se centra sobre todo en tatuajes en negro y gris: linework, sombreado y colocación en todo el cuerpo.',
+            p2: 'Hacemos tanto piezas serias como ideas más desenfadadas o divertidas. Nos da igual si es un proyecto grande o un diseño pequeño y directo: lo tratamos todo con la misma profesionalidad, cuidado e higiene.'
           },
-          process: {
-            eyebrow: 'Reservas', title: 'Proceso',
-            s1Title: 'Zona', s1Desc: 'Definimos área, tamaño y referencias.',
-            s2Title: 'Esténcil', s2Desc: 'Probamos el encaje en piel antes de empezar.',
-            s3Title: 'Sesiones', s3Desc: 'Trabajo por sesiones y cuidados simples.'
+          opening: {
+            eyebrow: 'Próxima apertura',
+            title: 'Abriendo muy pronto',
+            copy: 'Somos un estudio nuevo y estamos casi listos para abrir. Buscamos abrir en los próximos meses y lo haremos con precios especiales de apertura, sobre todo para sesiones largas.'
           },
           faq: {
-            eyebrow: 'Info', title: 'FAQ',
+            eyebrow: 'Info', title: 'Preguntas frecuentes',
             items: [
-              { q: '¿Cómo se dividen las piezas grandes?', a: 'En sesiones según la zona y el aguante.' },
-              { q: '¿Qué estilo trabajas?', a: 'Principalmente blackwork, linework y sombreado en negro y gris.' },
-              { q: '¿Cuándo abres agenda?', a: 'Avisaré por la lista de espera.' }
+              { q: '¿Cuándo vais a abrir?', a: 'Muy pronto, ahora mismo solo estamos buscando el espacio.' },
+              { q: '¿Qué estilo hacéis?', a: 'Hacemos de todo: distintos estilos, nombres, letras y cualquier idea que traigas.' },
+              { q: '¿Estáis certificados?', a: 'Sí, todo está certificado.' },
+              { q: '¿Duele?', a: 'Depende de la zona, pero se nos da bien hacerlo llevadero.' }
             ]
           },
           waitlist: {
-            eyebrow: 'Reservas', title: 'Lista de espera', desc: 'Nombre, correo y zona.',
+            eyebrow: 'Contacto', title: 'Lista de espera', desc: 'Deja tu nombre, correo y la idea o zona que tienes en mente.',
             labelName: 'Nombre', phName: 'Nombre', errName: 'Falta el nombre.',
             labelEmail: 'Correo', phEmail: 'correo@ejemplo.com', errEmail: 'Correo no válido.',
-            labelIdea: 'Zona', phIdea: 'Espalda, hombro, brazo, pecho...', errIdea: 'Añade una nota.',
+            labelIdea: 'Idea / Zona', phIdea: 'Espalda, hombro, brazo, pecho...', errIdea: 'Añade una nota corta.',
             submit: 'Apuntarse', successTitle: 'Enviado', successBody: 'Estás en la lista.'
           },
-          footer: { sub: 'España', top: 'Arriba ↑' },
-          lb: { placement: 'Zona', sessions: 'Sesiones', cta: 'Lista de espera' }
+          footer: { sub: 'Aragón, España', top: 'Arriba ↑' },
+          lb: { placement: 'Zona', cta: 'Lista de espera' }
         },
         ca: {
           pageTitle: 'Garsea Tattoo — Blackwork i Linework',
-          nav: { portfolio: 'Arxiu', about: 'Estudi', process: 'Procés', faq: 'FAQ', waitlist: 'Llista' },
+          nav: { portfolio: 'Arxiu', about: 'Estudi', opening: 'Obertura', faq: 'FAQ', waitlist: 'Llista' },
           hero: {
             eyebrow: 'Blackwork i Linework',
-            title: 'Blackwork i <em>linework</em> arreu del cos.',
-            copy: 'Tatuatges en negre i gris centrats en línia, ombra i col·locació.',
-            ctaPrimary: 'Arxiu', ctaSecondary: 'Llista',
-            meta1Label: 'Estudi', meta1Val: 'Privat',
-            meta2Label: 'Estil', meta2Val: 'Negre i Línia',
-            meta3Label: 'Agenda', meta3Val: 'Aviat',
-            plateTitle: 'Espatlla', plateMeta: '01'
+            title: 'Blackwork &amp; <em>linework</em>.',
+            copy: 'Garsea Tattoo és un nou estudi a l’Aragó enfocat en tatuatges en negre i gris, linework, ombrejat i peces de cos complet.',
+            ctaPrimary: 'Veure treball', ctaSecondary: 'Llista d’espera',
+            plateTitle: 'Espatlla'
           },
           portfolio: { eyebrow: 'Arxiu', title: 'Treball' },
           filters: { all: 'Tot', back: 'Esquena i espatlla', limbs: 'Pit i braços', pieces: 'Peces' },
           about: {
-            eyebrow: 'Estudi',
-            title: 'Una sala serena de galeria per al treball en negre i gris.',
-            p1: 'Sobretot tinta negra i linework adaptat a l’anatomia.',
-            p2: 'Una persona per cita, sense presses.',
-            spec1Label: 'Llum', spec1Val: 'Natural',
-            spec2Label: 'Tinta', spec2Val: 'Negre i gris',
-            spec3Label: 'Sala', spec3Val: 'Privada'
+            eyebrow: 'L’estudi',
+            title: 'Negre i gris, linework i ombrejat.',
+            p1: 'El nostre estudi se centra sobretot en tatuatges en negre i gris: linework, ombrejat i col·locació a tot el cos.',
+            p2: 'Fem tant peces serioses com idees més desenfadades. Tant fa si és un projecte gran o un disseny petit: ho tractem tot amb la mateixa professionalitat, cura i higiene.'
           },
-          process: {
-            eyebrow: 'Reserves', title: 'Procés',
-            s1Title: 'Zona', s1Desc: 'Definim àrea, mida i referències.',
-            s2Title: 'Estèncil', s2Desc: 'Provem l’encaix a la pell abans de començar.',
-            s3Title: 'Sessions', s3Desc: 'Treball per sessions i cures senzilles.'
+          opening: {
+            eyebrow: 'Pròxima obertura',
+            title: 'Obrint molt aviat',
+            copy: 'Som un estudi nou i estem gairebé llestos per obrir. Volem obrir en els pròxims mesos i ho farem amb preus especials d’obertura, sobretot per a sessions llargues.'
           },
           faq: {
-            eyebrow: 'Info', title: 'FAQ',
+            eyebrow: 'Info', title: 'Preguntes freqüents',
             items: [
-              { q: 'Com es divideixen les peces grans?', a: 'En sessions segons la zona i el ritme.' },
-              { q: 'Quin estil fas?', a: 'Principalment blackwork, linework i ombrejat en negre i gris.' },
-              { q: 'Quan obres agenda?', a: 'Avisaré per la llista d’espera.' }
+              { q: 'Quan obrireu?', a: 'Molt aviat, ara mateix només estem buscant l’espai.' },
+              { q: 'Quin estil feu?', a: 'Fem de tot: diferents estils, noms, lletres i qualsevol idea que portis.' },
+              { q: 'Esteu certificats?', a: 'Sí, tot està certificat.' },
+              { q: 'Fa mal?', a: 'Depèn de la zona, però se’ns dona bé fer-ho suportable.' }
             ]
           },
           waitlist: {
-            eyebrow: 'Reserves', title: 'Llista d’espera', desc: 'Nom, correu i zona.',
+            eyebrow: 'Contacte', title: 'Llista d’espera', desc: 'Deixa el teu nom, correu i la idea o zona.',
             labelName: 'Nom', phName: 'Nom', errName: 'Falta el nom.',
             labelEmail: 'Correu', phEmail: 'correu@exemple.com', errEmail: 'Correu no vàlid.',
-            labelIdea: 'Zona', phIdea: 'Esquena, espatlla, braç, pit...', errIdea: 'Afegeix una nota.',
+            labelIdea: 'Idea / Zona', phIdea: 'Esquena, espatlla, braç, pit...', errIdea: 'Afegeix una nota curta.',
             submit: 'Apuntar-se', successTitle: 'Enviat', successBody: 'Ets a la llista.'
           },
-          footer: { sub: 'Espanya', top: 'Amunt ↑' },
-          lb: { placement: 'Zona', sessions: 'Sessions', cta: 'Llista d’espera' }
+          footer: { sub: 'Aragó, Espanya', top: 'Amunt ↑' },
+          lb: { placement: 'Zona', cta: 'Llista d’espera' }
         },
         eu: {
           pageTitle: 'Garsea Tattoo — Blackwork eta Linework',
-          nav: { portfolio: 'Artxiboa', about: 'Estudioa', process: 'Prozesua', faq: 'FAQ', waitlist: 'Zerrenda' },
+          nav: { portfolio: 'Artxiboa', about: 'Estudioa', opening: 'Irekiera', faq: 'FAQ', waitlist: 'Zerrenda' },
           hero: {
             eyebrow: 'Blackwork eta Linework',
-            title: 'Blackwork eta <em>linework</em> gorputz osoan.',
-            copy: 'Lerroan, itzalean eta kokapenean oinarritutako zuri-beltzeko tatuajeak.',
-            ctaPrimary: 'Artxiboa', ctaSecondary: 'Zerrenda',
-            meta1Label: 'Estudioa', meta1Val: 'Pribatua',
-            meta2Label: 'Estiloa', meta2Val: 'Beltza eta Lerroa',
-            meta3Label: 'Agenda', meta3Val: 'Laster',
-            plateTitle: 'Sorbalda', plateMeta: '01'
+            title: 'Blackwork &amp; <em>linework</em>.',
+            copy: 'Garsea Tattoo Aragoiko estudio berria da, zuri-beltzeko tatuajeetan, linework-ean, itzalduran eta gorputz osoko piezetan oinarritua.',
+            ctaPrimary: 'Ikusi lana', ctaSecondary: 'Itxaron-zerrenda',
+            plateTitle: 'Sorbalda'
           },
           portfolio: { eyebrow: 'Artxiboa', title: 'Lana' },
           filters: { all: 'Dena', back: 'Bizkarra eta sorbalda', limbs: 'Bularra eta besoak', pieces: 'Piezak' },
           about: {
             eyebrow: 'Estudioa',
-            title: 'Galeria giro lasaia zuri-beltzeko lan serioetarako.',
-            p1: 'Batez ere tinta beltza eta linework anatomiara egokituta.',
-            p2: 'Pertsona bakarra saio bakoitzeko, presarik gabe.',
-            spec1Label: 'Argia', spec1Val: 'Naturala',
-            spec2Label: 'Tinta', spec2Val: 'Beltza eta grisa',
-            spec3Label: 'Aretoa', spec3Val: 'Pribatua'
+            title: 'Zuri-beltza, linework eta itzaldura.',
+            p1: 'Gure estudioa batez ere zuri-beltzeko tatuajeetan zentratzen da: linework, itzaldura eta gorputz osoko kokapena.',
+            p2: 'Lan serioak zein ideia arinagoak egiten ditugu. Proiektu handia edo diseinu txikia izan, dena profesionaltasun eta higiene berberarekin lantzen dugu.'
           },
-          process: {
-            eyebrow: 'Erreserbak', title: 'Prozesua',
-            s1Title: 'Zona', s1Desc: 'Eremua, tamaina eta erreferentziak zehazten ditugu.',
-            s2Title: 'Estentzila', s2Desc: 'Azalean probatzen dugu hasi aurretik.',
-            s3Title: 'Saioak', s3Desc: 'Saio garbiak eta zaintza erraza.'
+          opening: {
+            eyebrow: 'Laster irekiko da',
+            title: 'Oso laster irekiko dugu',
+            copy: 'Estudio berria gara eta ia prest gaude irekitzeko. Datozen hilabeteetan irekitzea espero dugu, irekierako prezio bereziekin, batez ere saio luzeetarako.'
           },
           faq: {
-            eyebrow: 'Info', title: 'FAQ',
+            eyebrow: 'Info', title: 'Ohiko galderak',
             items: [
-              { q: 'Nola banatzen dira pieza handiak?', a: 'Saioetan, zonaren eta erritmoaren arabera.' },
-              { q: 'Zer estilo egiten duzu?', a: 'Blackwork, linework eta zuri-beltzeko itzaldura.' },
-              { q: 'Noiz irekiko da agenda?', a: 'Itxaron-zerrendatik abisatuko dut.' }
+              { q: 'Noiz irekiko duzue?', a: 'Oso laster, orain espazioa bilatzen ari gara besterik ez.' },
+              { q: 'Zer estilo egiten duzue?', a: 'Denetarik egiten dugu: estiloak, izenak, letrak eta ekartzen duzun edozein ideia.' },
+              { q: 'Ziurtatuta zaudete?', a: 'Bai, dena ziurtatuta dago.' },
+              { q: 'Min ematen du?', a: 'Zonaren araberakoa da, baina ondo egiten dugu eramangarria izateko.' }
             ]
           },
           waitlist: {
-            eyebrow: 'Erreserbak', title: 'Itxaron-zerrenda', desc: 'Izena, posta eta zona.',
+            eyebrow: 'Kontaktua', title: 'Itxaron-zerrenda', desc: 'Utzi zure izena, posta eta buruan duzun ideia edo zona.',
             labelName: 'Izena', phName: 'Izena', errName: 'Izena falta da.',
             labelEmail: 'Posta', phEmail: 'posta@adibidea.com', errEmail: 'Posta ez da baliozkoa.',
-            labelIdea: 'Zona', phIdea: 'Bizkarra, sorbalda, besoa, bularra...', errIdea: 'Gehitu ohar bat.',
+            labelIdea: 'Ideia / Zona', phIdea: 'Bizkarra, sorbalda, besoa, bularra...', errIdea: 'Gehitu ohar labur bat.',
             submit: 'Izena eman', successTitle: 'Bidalita', successBody: 'Zerrendan zaude.'
           },
-          footer: { sub: 'Espainia', top: 'Gora ↑' },
-          lb: { placement: 'Zona', sessions: 'Saioak', cta: 'Itxaron-zerrenda' }
+          footer: { sub: 'Aragoi, Espainia', top: 'Gora ↑' },
+          lb: { placement: 'Zona', cta: 'Itxaron-zerrenda' }
         },
         fr: {
           pageTitle: 'Garsea Tattoo — Blackwork & Linework',
-          nav: { portfolio: 'Archive', about: 'Studio', process: 'Processus', faq: 'FAQ', waitlist: 'Liste' },
+          nav: { portfolio: 'Archive', about: 'Studio', opening: 'Ouverture', faq: 'FAQ', waitlist: 'Liste' },
           hero: {
             eyebrow: 'Blackwork & Linework',
-            title: 'Blackwork &amp; <em>linework</em> sur tout le corps.',
-            copy: 'Tatouages noir et gris centrés sur la ligne, l’ombre et le placement.',
-            ctaPrimary: 'Archive', ctaSecondary: 'Liste',
-            meta1Label: 'Studio', meta1Val: 'Privé',
-            meta2Label: 'Style', meta2Val: 'Noir & Ligne',
-            meta3Label: 'Agenda', meta3Val: 'Bientôt',
-            plateTitle: 'Épaule', plateMeta: '01'
+            title: 'Blackwork &amp; <em>linework</em>.',
+            copy: 'Garsea Tattoo est un tout nouveau studio en Aragon dédié au noir et gris, au linework, à l’ombrage et aux pièces sur tout le corps.',
+            ctaPrimary: 'Voir les travaux', ctaSecondary: 'Liste d’attente',
+            plateTitle: 'Épaule'
           },
           portfolio: { eyebrow: 'Archive', title: 'Travaux' },
           filters: { all: 'Tout', back: 'Dos & épaule', limbs: 'Torse & bras', pieces: 'Pièces' },
           about: {
-            eyebrow: 'Studio',
-            title: 'Une salle de galerie apaisée pour le travail noir et gris.',
-            p1: 'Surtout de l’encre noire et du linework adapté à l’anatomie.',
-            p2: 'Une personne à la fois, sans précipitation.',
-            spec1Label: 'Lumière', spec1Val: 'Naturelle',
-            spec2Label: 'Encre', spec2Val: 'Noir & gris',
-            spec3Label: 'Salle', spec3Val: 'Privée'
+            eyebrow: 'Le studio',
+            title: 'Noir et gris, linework et ombrage.',
+            p1: 'Notre studio se concentre surtout sur le noir et gris : linework, ombrage et placement sur tout le corps.',
+            p2: 'Nous réalisons aussi bien des projets sérieux que des idées plus légères. Grand format ou petite pièce, tout est traité avec le même professionnalisme et la même hygiène.'
           },
-          process: {
-            eyebrow: 'Réservations', title: 'Processus',
-            s1Title: 'Zone', s1Desc: 'Choix de l’emplacement, taille et références.',
-            s2Title: 'Stencil', s2Desc: 'Essai sur peau avant de commencer.',
-            s3Title: 'Séances', s3Desc: 'Séances structurées et soins simples.'
+          opening: {
+            eyebrow: 'Ouverture prochaine',
+            title: 'Ouverture très bientôt',
+            copy: 'Nous sommes un nouveau studio presque prêt à ouvrir. Nous visons les prochains mois, avec des tarifs spéciaux d’ouverture, surtout pour les longues séances.'
           },
           faq: {
-            eyebrow: 'Infos', title: 'FAQ',
+            eyebrow: 'Infos', title: 'Questions fréquentes',
             items: [
-              { q: 'Comment se passent les grandes pièces ?', a: 'En plusieurs séances selon la zone.' },
-              { q: 'Quel style pratiquez-vous ?', a: 'Surtout blackwork, linework et ombrage noir et gris.' },
-              { q: 'Quand ouvre l’agenda ?', a: 'Notification via la liste d’attente.' }
+              { q: 'Quand ouvrirez-vous ?', a: 'Très bientôt, nous cherchons simplement le local.' },
+              { q: 'Quel style faites-vous ?', a: 'Un peu de tout : différents styles, prénoms, lettrages et autres idées.' },
+              { q: 'Êtes-vous certifiés ?', a: 'Oui, tout est certifié.' },
+              { q: 'Est-ce que ça fait mal ?', a: 'Ça dépend de la zone, mais on maîtrise bien le geste.' }
             ]
           },
           waitlist: {
-            eyebrow: 'Réservations', title: 'Liste d’attente', desc: 'Nom, e-mail et zone.',
+            eyebrow: 'Contact', title: 'Liste d’attente', desc: 'Laissez votre nom, e-mail et l’emplacement ou l’idée envisagée.',
             labelName: 'Nom', phName: 'Nom', errName: 'Nom requis.',
             labelEmail: 'E-mail', phEmail: 'nom@exemple.com', errEmail: 'E-mail invalide.',
-            labelIdea: 'Zone', phIdea: 'Dos, épaule, bras, torse...', errIdea: 'Ajoutez une note.',
+            labelIdea: 'Idée / Zone', phIdea: 'Dos, épaule, bras, torse...', errIdea: 'Ajoutez une courte note.',
             submit: 'S’inscrire', successTitle: 'Envoyé', successBody: 'Vous êtes sur la liste.'
           },
-          footer: { sub: 'Espagne', top: 'Haut ↑' },
-          lb: { placement: 'Zone', sessions: 'Séances', cta: 'Liste d’attente' }
+          footer: { sub: 'Aragon, Espagne', top: 'Haut ↑' },
+          lb: { placement: 'Zone', cta: 'Liste d’attente' }
         },
         en: {
           pageTitle: 'Garsea Tattoo — Blackwork & Linework',
-          nav: { portfolio: 'Portfolio', about: 'Studio', process: 'Process', faq: 'FAQ', waitlist: 'Waitlist' },
+          nav: { portfolio: 'Portfolio', about: 'Studio', opening: 'Opening', faq: 'FAQ', waitlist: 'Waitlist' },
           hero: {
             eyebrow: 'Blackwork & Linework',
-            title: 'Blackwork &amp; <em>linework</em> across the body.',
-            copy: 'Black-and-grey tattoos focused on linework, shading, and full-body placement.',
-            ctaPrimary: 'Archive', ctaSecondary: 'Waitlist',
-            meta1Label: 'Studio', meta1Val: 'Private',
-            meta2Label: 'Style', meta2Val: 'Black & Linework',
-            meta3Label: 'Booking', meta3Val: 'Soon',
-            plateTitle: 'Shoulder', plateMeta: '01'
+            title: 'Blackwork &amp; <em>linework</em>.',
+            copy: 'Garsea Tattoo is a brand-new studio in Aragón focused on black-and-grey tattoos—linework, shading, and full-body placement.',
+            ctaPrimary: 'View work', ctaSecondary: 'Waitlist',
+            plateTitle: 'Shoulder'
           },
           portfolio: { eyebrow: 'Archive', title: 'Work' },
           filters: { all: 'All', back: 'Back & Shoulder', limbs: 'Chest & Arms', pieces: 'Pieces' },
           about: {
-            eyebrow: 'Studio',
-            title: 'A calm gallery room for serious black-and-grey work.',
-            p1: 'Mostly black ink and linework fitted to natural anatomy.',
-            p2: 'One client at a time, no walk-in rush.',
-            spec1Label: 'Light', spec1Val: 'Daylight',
-            spec2Label: 'Ink', spec2Val: 'Black & Grey',
-            spec3Label: 'Room', spec3Val: 'Private'
+            eyebrow: 'The studio',
+            title: 'Black and grey, linework and shading.',
+            p1: 'Our studio focuses mostly on black-and-grey tattoos—linework, shading, and full-body placement.',
+            p2: 'We take on both serious pieces and lighter, fun ideas. Big projects or smaller designs, everything gets the same professionalism, care, and clean work.'
           },
-          process: {
-            eyebrow: 'Booking', title: 'Process',
-            s1Title: 'Placement', s1Desc: 'Pick the area, size, and references.',
-            s2Title: 'Stencil', s2Desc: 'Test the fit on skin before starting.',
-            s3Title: 'Sessions', s3Desc: 'Tattoo in clean sittings with simple aftercare.'
+          opening: {
+            eyebrow: 'Opening soon',
+            title: 'Almost open',
+            copy: 'We are a brand-new studio getting ready to open. We are aiming to open within the coming months with special opening prices, especially for long sessions.'
           },
           faq: {
             eyebrow: 'Info', title: 'FAQ',
             items: [
-              { q: 'How are large pieces paced?', a: 'Across sessions based on placement and comfort.' },
-              { q: 'What style do you do?', a: 'Mostly blackwork, linework, and black-and-grey shading.' },
-              { q: 'When do books open?', a: 'Waitlist gets notified first.' }
+              { q: 'When will you open?', a: 'Very soon—we are just looking for a space.' },
+              { q: 'What style do you do?', a: 'Pretty much anything, including different styles, names, lettering, and custom ideas.' },
+              { q: 'Are you certified?', a: 'Yes, everything is certified.' },
+              { q: 'Does it hurt?', a: 'Depends on the area, but we are good at it.' }
             ]
           },
           waitlist: {
-            eyebrow: 'Booking', title: 'Waitlist', desc: 'Leave your name, email, and placement.',
+            eyebrow: 'Contact', title: 'Waitlist', desc: 'Leave your name, email, and what you have in mind.',
             labelName: 'Name', phName: 'Name', errName: 'Name required.',
             labelEmail: 'Email', phEmail: 'you@example.com', errEmail: 'Valid email required.',
-            labelIdea: 'Placement', phIdea: 'Back, shoulder, arm, chest...', errIdea: 'Add a short note.',
+            labelIdea: 'Idea / Placement', phIdea: 'Back, shoulder, arm, chest...', errIdea: 'Add a short note.',
             submit: 'Join', successTitle: 'Sent', successBody: 'You’re on the list.'
           },
-          footer: { sub: 'Spain', top: 'Top ↑' },
-          lb: { placement: 'Area', sessions: 'Sessions', cta: 'Waitlist' }
+          footer: { sub: 'Aragón, Spain', top: 'Top ↑' },
+          lb: { placement: 'Area', cta: 'Waitlist' }
         }
       };
 
       const portfolioData = [
-        { id: 1, title: 'Shoulder', categoryKey: 'back', placement: 'Shoulder', sessions: '—', pos: 'center 45%', img: './shoulder.jpg' },
-        { id: 2, title: 'Full Back', categoryKey: 'back', placement: 'Full Back', sessions: '—', pos: 'center 35%', img: './full-back.jpg' },
-        { id: 3, title: 'Left Back', categoryKey: 'back', placement: 'Left Back', sessions: '—', pos: 'center 50%', img: './left-back.jpg' },
-        { id: 4, title: 'Right Back', categoryKey: 'back', placement: 'Right Back', sessions: '—', pos: 'center 45%', img: './right-back.jpg' },
-        { id: 5, title: 'Chest', categoryKey: 'limbs', placement: 'Chest', sessions: '—', pos: 'center 55%', img: './chest.jpg' },
-        { id: 6, title: 'Arm', categoryKey: 'limbs', placement: 'Arm', sessions: '—', pos: 'center 55%', img: './arm.jpg' },
-        { id: 7, title: 'Fish', categoryKey: 'pieces', placement: 'Arm', sessions: '—', pos: 'center 50%', img: './fish.jpg' },
-        { id: 8, title: 'Honey Badger', categoryKey: 'pieces', placement: 'Arm', sessions: '—', pos: 'center 45%', img: './honey-badger.jpg' },
-        { id: 9, title: 'Time Avenger', categoryKey: 'pieces', placement: 'Arm', sessions: '—', pos: 'center 55%', img: './time-avenger.jpg' }
+        { id: 1, title: 'Shoulder', categoryKey: 'back', placement: 'Shoulder', pos: 'center 45%', img: './shoulder.jpg' },
+        { id: 2, title: 'Full Back', categoryKey: 'back', placement: 'Full Back', pos: 'center 35%', img: './full-back.jpg' },
+        { id: 3, title: 'Left Back', categoryKey: 'back', placement: 'Left Back', pos: 'center 50%', img: './left-back.jpg' },
+        { id: 4, title: 'Right Back', categoryKey: 'back', placement: 'Right Back', pos: 'center 45%', img: './right-back.jpg' },
+        { id: 5, title: 'Chest', categoryKey: 'limbs', placement: 'Chest', pos: 'center 55%', img: './chest.jpg' },
+        { id: 6, title: 'Arm', categoryKey: 'limbs', placement: 'Arm', pos: 'center 55%', img: './arm.jpg' },
+        { id: 7, title: 'Fish', categoryKey: 'pieces', placement: 'Arm', pos: 'center 50%', img: './fish.jpg' },
+        { id: 8, title: 'Honey Badger', categoryKey: 'pieces', placement: 'Arm', pos: 'center 45%', img: './honey-badger.jpg' },
+        { id: 9, title: 'Time Avenger', categoryKey: 'pieces', placement: 'Arm', pos: 'center 55%', img: './time-avenger.jpg' }
       ];
 
       let currentLang = localStorage.getItem('garsea-lang') || 'es';
@@ -1931,9 +1700,7 @@
       const lbImg = document.getElementById('lbImg');
       const lbCategory = document.getElementById('lbCategory');
       const lbTitle = document.getElementById('lbTitle');
-      const lbNote = document.getElementById('lbNote');
       const lbPlacement = document.getElementById('lbPlacement');
-      const lbSessions = document.getElementById('lbSessions');
       const lbClose = document.getElementById('lbClose');
       const lbCta = document.getElementById('lbCta');
 
@@ -1946,9 +1713,7 @@
         lbImg.alt = item.title;
         lbCategory.textContent = t.filters[item.categoryKey];
         lbTitle.textContent = item.title;
-        lbNote.textContent = '';
         lbPlacement.textContent = item.placement;
-        lbSessions.textContent = item.sessions;
 
         lightbox.classList.add('open');
         document.body.style.overflow = 'hidden';
