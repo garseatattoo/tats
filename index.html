@@ -237,9 +237,7 @@
       transition: width 0.3s ease;
     }
 
-    .nav-link:hover::after {
-      width: 100%;
-    }
+    .nav-link:hover::after { width: 100%; }
 
     .nav-cta {
       font-family: var(--font-mono);
@@ -290,9 +288,7 @@
       line-height: 1;
     }
 
-    .lang-select:hover {
-      border-color: var(--ink-primary);
-    }
+    .lang-select:hover { border-color: var(--ink-primary); }
 
     .lang-select option {
       background-color: var(--bg-canvas);
@@ -328,11 +324,7 @@
       color: var(--ink-deep);
     }
 
-    .theme-icon {
-      width: 14px;
-      height: 14px;
-    }
-
+    .theme-icon { width: 14px; height: 14px; }
     .icon-sun { display: none; }
     .icon-moon { display: block; }
     [data-theme="dark"] .icon-sun { display: block; }
@@ -366,6 +358,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 0.55rem;
       font-family: var(--font-mono);
       font-size: 0.74rem;
       letter-spacing: 0.14em;
@@ -397,6 +390,11 @@
     .btn-secondary:hover {
       border-color: var(--ink-deep);
       color: var(--ink-deep);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
     }
 
     /* HERO */
@@ -442,14 +440,32 @@
       font-size: clamp(1rem, 1.3vw, 1.12rem);
       color: var(--ink-primary);
       max-width: 52ch;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.85rem;
       align-items: center;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line-hair);
+    }
+
+    .hero-meta-item span { display: block; }
+
+    .hero-meta-value {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--ink-deep);
+      margin-top: 0.15rem;
     }
 
     .hero-media-frame {
@@ -492,13 +508,11 @@
 
     /* SECTIONS */
     .section {
-      padding-block: clamp(4.5rem, 8vw, 7.5rem);
+      padding-block: clamp(4.5rem, 8vw, 7rem);
       border-bottom: 1px solid var(--line-hair);
     }
 
-    .section--surface {
-      background-color: var(--bg-surface);
-    }
+    .section--surface { background-color: var(--bg-surface); }
 
     .section-header {
       display: flex;
@@ -506,15 +520,15 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 2rem;
-      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
     }
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2.5rem, 4.6vw, 3.85rem);
+      font-size: clamp(2.4rem, 4.4vw, 3.75rem);
       line-height: 1.06;
       color: var(--ink-deep);
-      margin-top: 0.5rem;
+      margin-top: 0.45rem;
     }
 
     /* PORTFOLIO */
@@ -580,17 +594,9 @@
       animation: plateFadeIn 0.35s ease both;
     }
 
-    .portfolio-card:hover {
-      border-color: var(--ink-deep);
-    }
-
-    .portfolio-card:hover .editorial-photo {
-      transform: scale(1.03);
-    }
-
-    .portfolio-card:hover .card-overlay {
-      opacity: 1;
-    }
+    .portfolio-card:hover { border-color: var(--ink-deep); }
+    .portfolio-card:hover .editorial-photo { transform: scale(1.03); }
+    .portfolio-card:hover .card-overlay { opacity: 1; }
 
     .card-media {
       position: relative;
@@ -676,9 +682,7 @@
       padding: 0.65rem;
     }
 
-    .about-img-box--offset {
-      margin-top: 2.5rem;
-    }
+    .about-img-box--offset { margin-top: 2.5rem; }
 
     .about-img-box img {
       width: 100%;
@@ -697,21 +701,97 @@
       .about-grid { grid-template-columns: 1fr; }
     }
 
-    /* OPENING SOON BANNER */
+    /* OPENING + HOW BOOKING WORKS */
     .opening-box {
-      max-width: 780px;
-      margin-inline: auto;
       border-top: 1px solid var(--ink-deep);
-      border-bottom: 1px solid var(--ink-deep);
-      padding-block: clamp(2.5rem, 5vw, 3.75rem);
-      text-align: center;
+      border-bottom: 1px solid var(--line-hair);
+      padding-block: clamp(2.25rem, 4vw, 3.25rem);
+      margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
     }
 
     .opening-copy {
-      max-width: 58ch;
-      margin: 1.25rem auto 0;
-      font-size: 1.08rem;
+      max-width: 56ch;
+      margin-top: 0.85rem;
+      font-size: 1.05rem;
       color: var(--ink-primary);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .step-card {
+      border-top: 1px solid var(--line-hair);
+      padding-top: 1.5rem;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      line-height: 1.1;
+      color: var(--ink-deep);
+      margin-top: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .step-desc {
+      font-size: 0.96rem;
+      color: var(--ink-primary);
+    }
+
+    @media (max-width: 820px) {
+      .steps-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+    }
+
+    /* PREP & AFTERCARE GRID */
+    .care-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    .care-col {
+      border-top: 1px solid var(--ink-deep);
+      padding-top: 1.5rem;
+    }
+
+    .care-col-title {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      color: var(--ink-deep);
+      margin-top: 0.35rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .care-list {
+      list-style: none;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .care-list li {
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--line-hair);
+      font-size: 0.96rem;
+      display: flex;
+      gap: 0.9rem;
+      align-items: baseline;
+    }
+
+    .care-list li span.mono-label {
+      flex-shrink: 0;
+      min-width: 24px;
+    }
+
+    @media (max-width: 780px) {
+      .care-grid { grid-template-columns: 1fr; }
     }
 
     /* FAQ */
@@ -721,15 +801,13 @@
       border-top: 1px solid var(--line-hair);
     }
 
-    .faq-item {
-      border-bottom: 1px solid var(--line-hair);
-    }
+    .faq-item { border-bottom: 1px solid var(--line-hair); }
 
     .faq-trigger {
       width: 100%;
       background: transparent;
       border: 0;
-      padding: 1.65rem 0;
+      padding: 1.5rem 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -740,14 +818,12 @@
 
     .faq-question {
       font-family: var(--font-display);
-      font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+      font-size: clamp(1.4rem, 2.2vw, 1.75rem);
       color: var(--ink-deep);
       transition: color 0.2s ease;
     }
 
-    .faq-trigger:hover .faq-question {
-      color: var(--ink-muted);
-    }
+    .faq-trigger:hover .faq-question { color: var(--ink-muted); }
 
     .faq-icon {
       font-family: var(--font-mono);
@@ -757,9 +833,7 @@
       flex-shrink: 0;
     }
 
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
 
     .faq-panel {
       display: grid;
@@ -767,39 +841,67 @@
       transition: grid-template-rows 0.35s ease;
     }
 
-    .faq-item.open .faq-panel {
-      grid-template-rows: 1fr;
-    }
-
+    .faq-item.open .faq-panel { grid-template-rows: 1fr; }
     .faq-panel-inner { overflow: hidden; }
 
     .faq-answer {
-      padding-bottom: 1.75rem;
+      padding-bottom: 1.65rem;
       padding-right: 2.5rem;
       color: var(--ink-primary);
       font-size: 0.98rem;
       max-width: 66ch;
     }
 
-    /* WAITLIST */
+    /* BOOKING / CONTACT SPLIT */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .direct-contact-card {
+      border: 1px solid var(--line-hair);
+      background-color: var(--bg-surface);
+      padding: clamp(1.75rem, 3.5vw, 2.5rem);
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .contact-row {
+      padding-top: 1rem;
+      border-top: 1px solid var(--line-hair);
+    }
+
+    .contact-value {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-deep);
+      margin-top: 0.25rem;
+      display: block;
+    }
+
     .waitlist-box {
-      max-width: 760px;
-      margin-inline: auto;
       border: 1px solid var(--line-hair);
       background-color: var(--bg-canvas);
-      padding: clamp(2.25rem, 5vw, 4rem);
+      padding: clamp(1.75rem, 4vw, 3rem);
     }
 
     .waitlist-form {
-      margin-top: 2.25rem;
+      margin-top: 1.75rem;
       display: grid;
-      gap: 1.35rem;
+      gap: 1.2rem;
     }
 
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.35rem;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 900px) {
+      .booking-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
@@ -809,13 +911,13 @@
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .form-input,
     .form-textarea {
       width: 100%;
-      padding: 0.9rem 1rem;
+      padding: 0.85rem 0.95rem;
       border: 1px solid var(--line-hair);
       border-radius: var(--radius);
       background-color: var(--bg-canvas);
@@ -830,26 +932,59 @@
     }
 
     .form-textarea {
-      min-height: 110px;
+      min-height: 120px;
       resize: vertical;
     }
 
     .form-error {
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--accent-error);
       display: none;
     }
 
     .form-success {
       display: none;
-      margin-top: 1.5rem;
+      margin-top: 1.25rem;
       padding: 1.25rem 1.5rem;
       border: 1px solid var(--ink-deep);
       background-color: var(--bg-surface);
       font-size: 0.95rem;
       color: var(--ink-deep);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      padding-top: 0.25rem;
+    }
+
+    /* FLOATING WHATSAPP SHORTCUT */
+    .wa-float {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 35;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.05rem;
+      background-color: var(--ink-deep);
+      color: var(--bg-canvas);
+      border: 1px solid var(--line-hair);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .wa-float:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
     }
 
     /* FOOTER */
@@ -891,9 +1026,7 @@
       border-bottom: 1px solid transparent;
     }
 
-    .footer-meta a:hover {
-      border-bottom-color: var(--footer-ink);
-    }
+    .footer-meta a:hover { border-bottom-color: var(--footer-ink); }
 
     /* LIGHTBOX */
     .lightbox {
@@ -994,9 +1127,7 @@
       text-transform: uppercase;
     }
 
-    .lightbox-spec-row span:first-child {
-      color: var(--ink-muted);
-    }
+    .lightbox-spec-row span:first-child { color: var(--ink-muted); }
   </style>
 </head>
 <body>
@@ -1015,9 +1146,10 @@
         <nav class="desktop-nav" aria-label="Primary Navigation">
           <a href="#portfolio" class="nav-link" data-i18n="nav.portfolio">Archivo</a>
           <a href="#about" class="nav-link" data-i18n="nav.about">Estudio</a>
-          <a href="#opening" class="nav-link" data-i18n="nav.opening">Apertura</a>
+          <a href="#opening" class="nav-link" data-i18n="nav.opening">Cómo reservar</a>
+          <a href="#care" class="nav-link" data-i18n="nav.care">Cuidados</a>
           <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
-          <a href="#waitlist" class="nav-cta" data-i18n="nav.waitlist">Lista</a>
+          <a href="#waitlist" class="nav-cta" data-i18n="nav.waitlist">Reservar</a>
         </nav>
 
         <div class="utility-controls">
@@ -1078,9 +1210,10 @@
   <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
     <a href="#portfolio" class="nav-link mobile-link" data-i18n="nav.portfolio">Archivo</a>
     <a href="#about" class="nav-link mobile-link" data-i18n="nav.about">Estudio</a>
-    <a href="#opening" class="nav-link mobile-link" data-i18n="nav.opening">Apertura</a>
+    <a href="#opening" class="nav-link mobile-link" data-i18n="nav.opening">Cómo reservar</a>
+    <a href="#care" class="nav-link mobile-link" data-i18n="nav.care">Cuidados</a>
     <a href="#faq" class="nav-link mobile-link" data-i18n="nav.faq">FAQ</a>
-    <a href="#waitlist" class="btn btn-primary mobile-link" style="margin-top: 0.5rem;" data-i18n="hero.ctaSecondary">Lista</a>
+    <a href="#waitlist" class="btn btn-primary mobile-link" style="margin-top: 0.5rem;" data-i18n="hero.ctaSecondary">Reservar cita</a>
   </nav>
 
   <main id="top">
@@ -1097,13 +1230,33 @@
             Blackwork &amp; <em>linework</em>.
           </h1>
 
-          <p class="hero-copy" data-i18n="hero.copy">
-            Nuevo estudio de tatuaje en Aragón. Trabajamos sobre todo en negro y gris: línea, sombra y composiciones pensadas para la forma de cada cuerpo.
-          </p>
+          <p class="hero-copy" data-i18n="hero.copy"></p>
 
           <div class="hero-actions">
-            <a href="#portfolio" class="btn btn-primary" data-i18n="hero.ctaPrimary">Ver trabajo</a>
-            <a href="#waitlist" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Lista de espera</a>
+            <a
+              id="heroWaBtn"
+              href="https://wa.me/34614918976"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              data-i18n="hero.waCta"
+            >Reservar cita</a>
+            <a href="#portfolio" class="btn btn-secondary" data-i18n="hero.ctaPrimary">Ver trabajo</a>
+          </div>
+
+          <div class="hero-meta-bar">
+            <div class="hero-meta-item">
+              <span class="mono-label" data-i18n="hero.meta1Label">Ubicación</span>
+              <span class="hero-meta-value" data-i18n="hero.meta1Val">Aragón</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="mono-label" data-i18n="hero.meta2Label">Estado</span>
+              <span class="hero-meta-value" data-i18n="hero.meta2Val">Próxima apertura</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="mono-label" data-i18n="hero.meta3Label">WhatsApp</span>
+              <span class="hero-meta-value">+34 614 918 976</span>
+            </div>
           </div>
         </div>
 
@@ -1167,31 +1320,74 @@
           <h2 class="section-title" style="margin-bottom: 1.75rem;" data-i18n="about.title">
             Negro y gris, linework y sombreado.
           </h2>
-          <p data-i18n="about.p1">
-            Nuestra base es el negro y gris: linework para definir, sombreado para dar volumen y una colocación que acompaña la anatomía.
-          </p>
-          <p data-i18n="about.p2">
-            También hacemos nombres, lettering e ideas más desenfadadas. Un detalle pequeño recibe el mismo cuidado y la misma higiene que una espalda entera.
-          </p>
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
         </div>
       </div>
     </section>
 
-    <!-- 5. OPENING SOON -->
+    <!-- 5. OPENING SOON + HOW BOOKING WORKS -->
     <section id="opening" class="section">
       <div class="container">
         <div class="opening-box">
-          <span class="mono-label" data-i18n="opening.eyebrow">Próxima apertura</span>
-          <h2 class="section-title" data-i18n="opening.title">Abriendo muy pronto</h2>
-          <p class="opening-copy" data-i18n="opening.copy">
-            Estamos buscando local y queremos abrir en los próximos meses. Habrá precios especiales de apertura, sobre todo para sesiones largas.
-          </p>
+          <div>
+            <span class="mono-label" data-i18n="opening.eyebrow">Próxima apertura</span>
+            <h2 class="section-title" data-i18n="opening.title">Cómo reservar</h2>
+            <p class="opening-copy" data-i18n="opening.copy"></p>
+          </div>
+          <a
+            id="openingWaBtn"
+            href="https://wa.me/34614918976"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+            data-i18n="opening.waCta"
+          >Escribir por WhatsApp</a>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="mono-label">01</span>
+            <h3 class="step-title" data-i18n="steps.s1Title">Idea y zona</h3>
+            <p class="step-desc" data-i18n="steps.s1Desc">Envíanos el diseño o referencias, la zona y el tamaño aproximado en cm.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="mono-label">02</span>
+            <h3 class="step-title" data-i18n="steps.s2Title">Presupuesto y fecha</h3>
+            <p class="step-desc" data-i18n="steps.s2Desc">Te respondemos con una estimación de precio, duración y posibles fechas.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="mono-label">03</span>
+            <h3 class="step-title" data-i18n="steps.s3Title">Sesión</h3>
+            <p class="step-desc" data-i18n="steps.s3Desc">Probamos el esténcil en piel, ajustamos lo que haga falta y tatuamos.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 6. FAQ -->
-    <section id="faq" class="section section--surface">
+    <!-- 6. PREP & AFTERCARE -->
+    <section id="care" class="section section--surface">
+      <div class="container">
+        <div class="care-grid">
+          <div class="care-col">
+            <span class="mono-label" data-i18n="care.prepLabel">Preparación</span>
+            <h2 class="care-col-title" data-i18n="care.prepTitle">Antes de tu cita</h2>
+            <ul class="care-list" id="prepList"></ul>
+          </div>
+
+          <div class="care-col">
+            <span class="mono-label" data-i18n="care.afterLabel">Post-sesión</span>
+            <h2 class="care-col-title" data-i18n="care.afterTitle">Cuidados</h2>
+            <ul class="care-list" id="afterList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="section">
       <div class="container">
         <div class="section-header" style="justify-content: center; text-align: center;">
           <div>
@@ -1204,56 +1400,125 @@
       </div>
     </section>
 
-    <!-- 7. WAITLIST -->
-    <section id="waitlist" class="section">
+    <!-- 8. BOOKING FORM (WEB3FORMS) + DIRECT WHATSAPP -->
+    <section id="waitlist" class="section section--surface">
       <div class="container">
-        <div class="waitlist-box">
-          <span class="mono-label" data-i18n="waitlist.eyebrow">Contacto</span>
-          <h2 class="section-title" style="margin-top: 0.5rem;" data-i18n="waitlist.title">Lista de espera</h2>
-          <p style="margin-top: 1rem; max-width: 54ch; color: var(--ink-muted);" data-i18n="waitlist.desc">
-            Cuéntanos qué quieres tatuarte, en qué zona y el tamaño aproximado.
-          </p>
+        <div class="booking-grid">
+          <aside class="direct-contact-card">
+            <div>
+              <span class="mono-label" data-i18n="contact.eyebrow">Contacto directo</span>
+              <h2 class="section-title" style="font-size: clamp(2.1rem, 3.5vw, 2.85rem);" data-i18n="contact.title">
+                Reserva tu cita
+              </h2>
+              <p style="margin-top: 0.75rem; font-size: 0.96rem; color: var(--ink-primary);" data-i18n="contact.desc">
+                Si prefieres ir rápido, escríbenos por WhatsApp con tu idea y referencias.
+              </p>
+            </div>
 
-          <form id="waitlistForm" class="waitlist-form" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="wlName" class="mono-label" data-i18n="waitlist.labelName">Nombre</label>
-                <input id="wlName" name="name" type="text" class="form-input" required />
-                <span id="errName" class="form-error" data-i18n="waitlist.errName">Falta el nombre.</span>
+            <a
+              id="contactWaBtn"
+              href="https://wa.me/34614918976"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              style="width: 100%;"
+              data-i18n="contact.waCta"
+            >Reservar por WhatsApp</a>
+
+            <div class="contact-row">
+              <span class="mono-label" data-i18n="contact.phoneLabel">Teléfono / WhatsApp</span>
+              <a href="tel:+34614918976" class="contact-value">+34 614 918 976</a>
+            </div>
+
+            <div class="contact-row">
+              <span class="mono-label" data-i18n="contact.zoneLabel">Ubicación</span>
+              <span class="contact-value" data-i18n="contact.zoneVal">Aragón, España</span>
+            </div>
+
+            <div class="contact-row">
+              <span class="mono-label" data-i18n="contact.igLabel">Instagram</span>
+              <a href="https://instagram.com/garseatattoo" target="_blank" rel="noopener noreferrer" class="contact-value">@garseatattoo</a>
+            </div>
+          </aside>
+
+          <div class="waitlist-box">
+            <span class="mono-label" data-i18n="waitlist.eyebrow">Formulario</span>
+            <h2 class="section-title" style="margin-top: 0.4rem;" data-i18n="waitlist.title">Enviar solicitud</h2>
+            <p style="margin-top: 0.75rem; max-width: 54ch; color: var(--ink-muted);" data-i18n="waitlist.desc"></p>
+
+            <!-- WEB3FORMS CONNECTED -->
+            <form
+              id="waitlistForm"
+              class="waitlist-form"
+              action="https://api.web3forms.com/submit"
+              method="POST"
+            >
+              <input type="hidden" name="access_key" value="fccd5867-3893-44bf-b767-cbd22930323e" />
+              <input type="hidden" name="subject" value="Nueva solicitud — Garsea Tattoo" />
+              <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="wlName" class="mono-label" data-i18n="waitlist.labelName">Nombre</label>
+                  <input id="wlName" name="name" type="text" class="form-input" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="wlEmail" class="mono-label" data-i18n="waitlist.labelEmail">Correo</label>
+                  <input id="wlEmail" name="email" type="email" class="form-input" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="wlPlacement" class="mono-label" data-i18n="waitlist.labelPlacement">Zona (opcional)</label>
+                  <input id="wlPlacement" name="placement" type="text" class="form-input" />
+                </div>
+
+                <div class="form-group">
+                  <label for="wlSize" class="mono-label" data-i18n="waitlist.labelSize">Tamaño aprox. (opcional)</label>
+                  <input id="wlSize" name="size" type="text" class="form-input" />
+                </div>
               </div>
 
               <div class="form-group">
-                <label for="wlEmail" class="mono-label" data-i18n="waitlist.labelEmail">Correo</label>
-                <input id="wlEmail" name="email" type="email" class="form-input" required />
-                <span id="errEmail" class="form-error" data-i18n="waitlist.errEmail">Correo no válido.</span>
+                <label for="wlMessage" class="mono-label" data-i18n="waitlist.labelIdea">Idea / Mensaje</label>
+                <textarea id="wlMessage" name="message" class="form-textarea" required></textarea>
               </div>
-            </div>
 
-            <div class="form-group">
-              <label for="wlIdea" class="mono-label" data-i18n="waitlist.labelIdea">Idea / Zona</label>
-              <textarea id="wlIdea" name="idea" class="form-textarea" required></textarea>
-              <span id="errIdea" class="form-error" data-i18n="waitlist.errIdea">Añade una nota corta.</span>
-            </div>
+              <span id="formError" class="form-error"></span>
 
-            <div style="padding-top: 0.35rem;">
-              <button type="submit" class="btn btn-primary" data-i18n="waitlist.submit">Apuntarse</button>
-            </div>
-          </form>
+              <div class="form-actions">
+                <button id="submitBtn" type="submit" class="btn btn-primary" data-i18n="waitlist.submit">Enviar</button>
+              </div>
+            </form>
 
-          <div id="waitlistSuccess" class="form-success" role="status" aria-live="polite">
-            <span class="mono-label" style="display: block; margin-bottom: 0.35rem; color: var(--ink-deep);" data-i18n="waitlist.successTitle">
-              Enviado
-            </span>
-            <span data-i18n="waitlist.successBody">
-              Estás en la lista.
-            </span>
+            <div id="waitlistSuccess" class="form-success" role="status" aria-live="polite">
+              <span class="mono-label" style="display: block; margin-bottom: 0.35rem; color: var(--ink-deep);" data-i18n="waitlist.successTitle">
+                Enviado
+              </span>
+              <span data-i18n="waitlist.successBody">
+                Hemos recibido tu mensaje. Te responderemos pronto.
+              </span>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 8. FOOTER -->
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a
+    id="floatWaBtn"
+    href="https://wa.me/34614918976"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="WhatsApp"
+    data-i18n="hero.waCta"
+  >Reservar cita</a>
+
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
@@ -1264,6 +1529,7 @@
       </div>
 
       <div class="footer-meta">
+        <a href="https://wa.me/34614918976" target="_blank" rel="noopener noreferrer">+34 614 918 976</a>
         <a href="https://instagram.com/garseatattoo" target="_blank" rel="noopener noreferrer">@garseatattoo</a>
         <span>© 2027</span>
         <a href="#top" data-i18n="footer.top">Arriba ↑</a>
@@ -1295,7 +1561,7 @@
         </div>
 
         <a href="#waitlist" id="lbCta" class="btn btn-primary" style="width: 100%;" data-i18n="lb.cta">
-          Lista de espera
+          Reservar cita
         </a>
       </div>
     </div>
@@ -1324,192 +1590,306 @@
       const i18n = {
         es: {
           pageTitle: 'Garsea Tattoo — Blackwork y Linework',
-          nav: { portfolio: 'Archivo', about: 'Estudio', opening: 'Apertura', faq: 'FAQ', waitlist: 'Lista' },
+          waMessage: 'Hola, quiero reservar una cita en Garsea Tattoo.',
+          nav: { portfolio: 'Archivo', about: 'Estudio', opening: 'Cómo reservar', care: 'Cuidados', faq: 'FAQ', waitlist: 'Reservar' },
           hero: {
             eyebrow: 'Blackwork y Linework',
             title: 'Blackwork &amp; <em>linework</em>.',
             copy: '',
-            ctaPrimary: 'Ver trabajo', ctaSecondary: 'Lista de espera',
+            waCta: 'Reservar cita', ctaPrimary: 'Ver trabajo', ctaSecondary: 'Reservar cita',
+            meta1Label: 'Ubicación', meta1Val: 'Aragón',
+            meta2Label: 'Estado', meta2Val: 'Próxima apertura',
+            meta3Label: 'WhatsApp',
             plateTitle: 'Hombro'
           },
           portfolio: { eyebrow: 'Archivo', title: 'Trabajo' },
           filters: { all: 'Todo', back: 'Espalda y hombro', limbs: 'Pecho y brazos', pieces: 'Piezas' },
-          about: {
-            eyebrow: 'El estudio',
-            title: 'Negro y gris, linework y sombreado.',
-            p1: '',
-            p2: ''
+          about: { eyebrow: 'El estudio', title: 'Negro y gris, linework y sombreado.', p1: '', p2: '' },
+          opening: { eyebrow: 'Próxima apertura', title: 'Cómo reservar', copy: '', waCta: 'Escribir por WhatsApp' },
+          steps: {
+            s1Title: 'Idea y zona', s1Desc: 'Envíanos el diseño o referencias, la zona y el tamaño aproximado en cm.',
+            s2Title: 'Presupuesto y fecha', s2Desc: 'Te respondemos con una estimación de precio, duración y posibles fechas.',
+            s3Title: 'Sesión', s3Desc: 'Probamos el esténcil en piel, ajustamos lo que haga falta y tatuamos.'
           },
-          opening: {
-            eyebrow: 'Próxima apertura',
-            title: 'Abriendo muy pronto',
-            copy: ''
+          care: {
+            prepLabel: 'Preparación', prepTitle: 'Antes de tu cita',
+            prep: [
+              'Come bien y bebe agua antes de venir.',
+              'Duerme lo suficiente la noche anterior.',
+              'Lleva ropa cómoda que deje libre la zona a tatuar.',
+              'Evita alcohol 24 horas antes y trae tu DNI/NIE.'
+            ],
+            afterLabel: 'Post-sesión', afterTitle: 'Cuidados',
+            after: [
+              'Retira el film cuando se te indique y lava suavemente con agua tibia y jabón neutro.',
+              'Seca dando toques con papel de cocina limpio.',
+              'Aplica una capa fina de crema recomendada 2–3 veces al día.',
+              'Evita sol directo, piscinas y gimnasio durante al menos dos semanas.'
+            ]
           },
-          faq: {
-            eyebrow: 'Info', title: 'Preguntas frecuentes',
-            items: []
+          contact: {
+            eyebrow: 'Contacto directo', title: 'Reserva tu cita',
+            desc: 'Si prefieres ir rápido, escríbenos por WhatsApp con tu idea y referencias.',
+            waCta: 'Reservar por WhatsApp', phoneLabel: 'Teléfono / WhatsApp',
+            zoneLabel: 'Ubicación', zoneVal: 'Aragón, España', igLabel: 'Instagram'
           },
+          faq: { eyebrow: 'Info', title: 'Preguntas frecuentes', items: [] },
           waitlist: {
-            eyebrow: 'Contacto', title: 'Lista de espera', desc: '',
-            labelName: 'Nombre', phName: 'Nombre', errName: 'Falta el nombre.',
-            labelEmail: 'Correo', phEmail: 'correo@ejemplo.com', errEmail: 'Correo no válido.',
-            labelIdea: 'Idea / Zona', phIdea: 'Espalda, hombro, brazo, pecho...', errIdea: 'Añade una nota corta.',
-            submit: 'Apuntarse', successTitle: 'Enviado', successBody: 'Estás en la lista.'
+            eyebrow: 'Formulario', title: 'Enviar solicitud', desc: '',
+            labelName: 'Nombre', phName: 'Tu nombre',
+            labelEmail: 'Correo', phEmail: 'correo@ejemplo.com',
+            labelPlacement: 'Zona (opcional)', phPlacement: 'Espalda, brazo, hombro...',
+            labelSize: 'Tamaño aprox. (opcional)', phSize: 'Ej. 15 cm',
+            labelIdea: 'Idea / Mensaje', phIdea: 'Describe tu idea, zona y disponibilidad...',
+            submit: 'Enviar', sending: 'Enviando...',
+            errSend: 'No se pudo enviar. Inténtalo de nuevo o escribe por WhatsApp.',
+            successTitle: 'Enviado', successBody: 'Hemos recibido tu mensaje. Te responderemos pronto.'
           },
           footer: { sub: 'Aragón, España', top: 'Arriba ↑' },
-          lb: { placement: 'Zona', cta: 'Lista de espera' }
+          lb: { placement: 'Zona', cta: 'Reservar cita' }
         },
         ca: {
           pageTitle: 'Garsea Tattoo — Blackwork i Linework',
-          nav: { portfolio: 'Arxiu', about: 'Estudi', opening: 'Obertura', faq: 'FAQ', waitlist: 'Llista' },
+          waMessage: 'Hola, vull reservar una cita a Garsea Tattoo.',
+          nav: { portfolio: 'Arxiu', about: 'Estudi', opening: 'Com reservar', care: 'Cures', faq: 'FAQ', waitlist: 'Reservar' },
           hero: {
             eyebrow: 'Blackwork i Linework',
             title: 'Blackwork &amp; <em>linework</em>.',
             copy: '',
-            ctaPrimary: 'Veure treball', ctaSecondary: 'Llista d’espera',
+            waCta: 'Reservar cita', ctaPrimary: 'Veure treball', ctaSecondary: 'Reservar cita',
+            meta1Label: 'Ubicació', meta1Val: 'Aragó',
+            meta2Label: 'Estat', meta2Val: 'Pròxima obertura',
+            meta3Label: 'WhatsApp',
             plateTitle: 'Espatlla'
           },
           portfolio: { eyebrow: 'Arxiu', title: 'Treball' },
           filters: { all: 'Tot', back: 'Esquena i espatlla', limbs: 'Pit i braços', pieces: 'Peces' },
-          about: {
-            eyebrow: 'L’estudi',
-            title: 'Negre i gris, linework i ombrejat.',
-            p1: '',
-            p2: ''
+          about: { eyebrow: 'L’estudi', title: 'Negre i gris, linework i ombrejat.', p1: '', p2: '' },
+          opening: { eyebrow: 'Pròxima obertura', title: 'Com reservar', copy: '', waCta: 'Escriure per WhatsApp' },
+          steps: {
+            s1Title: 'Idea i zona', s1Desc: 'Envia’ns el disseny o referències, la zona i la mida aproximada en cm.',
+            s2Title: 'Pressupost i data', s2Desc: 'Et responem amb una estimació de preu, durada i possibles dates.',
+            s3Title: 'Sessió', s3Desc: 'Provem l’estèncil a la pell, ajustem el que calgui i tatuem.'
           },
-          opening: {
-            eyebrow: 'Pròxima obertura',
-            title: 'Obrint molt aviat',
-            copy: ''
+          care: {
+            prepLabel: 'Preparació', prepTitle: 'Abans de la cita',
+            prep: [
+              'Menja bé i beu aigua abans de venir.',
+              'Dorm prou la nit anterior.',
+              'Porta roba còmoda que deixi lliure la zona.',
+              'Evita alcohol 24 hores abans i porta el DNI/NIE.'
+            ],
+            afterLabel: 'Post-sessió', afterTitle: 'Cures',
+            after: [
+              'Retira el film quan t’indiquem i renta amb aigua tèbia i sabó neutre.',
+              'Eixuga amb tocs suaus de paper de cuina net.',
+              'Aplica una capa fina de crema recomanada 2–3 cops al dia.',
+              'Evita sol directe, piscines i gimnàs almenys dues setmanes.'
+            ]
           },
-          faq: {
-            eyebrow: 'Info', title: 'Preguntes freqüents',
-            items: []
+          contact: {
+            eyebrow: 'Contacte directe', title: 'Reserva la teva cita',
+            desc: 'Si prefereixes anar ràpid, escriu-nos per WhatsApp amb la teva idea.',
+            waCta: 'Reservar per WhatsApp', phoneLabel: 'Telèfon / WhatsApp',
+            zoneLabel: 'Ubicació', zoneVal: 'Aragó, Espanya', igLabel: 'Instagram'
           },
+          faq: { eyebrow: 'Info', title: 'Preguntes freqüents', items: [] },
           waitlist: {
-            eyebrow: 'Contacte', title: 'Llista d’espera', desc: '',
-            labelName: 'Nom', phName: 'Nom', errName: 'Falta el nom.',
-            labelEmail: 'Correu', phEmail: 'correu@exemple.com', errEmail: 'Correu no vàlid.',
-            labelIdea: 'Idea / Zona', phIdea: 'Esquena, espatlla, braç, pit...', errIdea: 'Afegeix una nota curta.',
-            submit: 'Apuntar-se', successTitle: 'Enviat', successBody: 'Ets a la llista.'
+            eyebrow: 'Formulari', title: 'Enviar sol·licitud', desc: '',
+            labelName: 'Nom', phName: 'El teu nom',
+            labelEmail: 'Correu', phEmail: 'correu@exemple.com',
+            labelPlacement: 'Zona (opcional)', phPlacement: 'Esquena, braç, espatlla...',
+            labelSize: 'Mida aprox. (opcional)', phSize: 'Ex. 15 cm',
+            labelIdea: 'Idea / Missatge', phIdea: 'Explica la teva idea, zona i disponibilitat...',
+            submit: 'Enviar', sending: 'Enviant...',
+            errSend: 'No s’ha pogut enviar. Torna-ho a provar o escriu per WhatsApp.',
+            successTitle: 'Enviat', successBody: 'Hem rebut el teu missatge. Et respondrem aviat.'
           },
           footer: { sub: 'Aragó, Espanya', top: 'Amunt ↑' },
-          lb: { placement: 'Zona', cta: 'Llista d’espera' }
+          lb: { placement: 'Zona', cta: 'Reservar cita' }
         },
         eu: {
           pageTitle: 'Garsea Tattoo — Blackwork eta Linework',
-          nav: { portfolio: 'Artxiboa', about: 'Estudioa', opening: 'Irekiera', faq: 'FAQ', waitlist: 'Zerrenda' },
+          waMessage: 'Kaixo, hitzordua hartu nahi dut Garsea Tattoon.',
+          nav: { portfolio: 'Artxiboa', about: 'Estudioa', opening: 'Nola erreserbatu', care: 'Zaintza', faq: 'FAQ', waitlist: 'Erreserbatu' },
           hero: {
             eyebrow: 'Blackwork eta Linework',
             title: 'Blackwork &amp; <em>linework</em>.',
             copy: '',
-            ctaPrimary: 'Ikusi lana', ctaSecondary: 'Itxaron-zerrenda',
+            waCta: 'Hitzordua hartu', ctaPrimary: 'Ikusi lana', ctaSecondary: 'Hitzordua hartu',
+            meta1Label: 'Kokapena', meta1Val: 'Aragoi',
+            meta2Label: 'Egoera', meta2Val: 'Laster irekiko da',
+            meta3Label: 'WhatsApp',
             plateTitle: 'Sorbalda'
           },
           portfolio: { eyebrow: 'Artxiboa', title: 'Lana' },
           filters: { all: 'Dena', back: 'Bizkarra eta sorbalda', limbs: 'Bularra eta besoak', pieces: 'Piezak' },
-          about: {
-            eyebrow: 'Estudioa',
-            title: 'Zuri-beltza, linework eta itzaldura.',
-            p1: '',
-            p2: ''
+          about: { eyebrow: 'Estudioa', title: 'Zuri-beltza, linework eta itzaldura.', p1: '', p2: '' },
+          opening: { eyebrow: 'Laster irekiko da', title: 'Nola erreserbatu', copy: '', waCta: 'Idatzi WhatsApp bidez' },
+          steps: {
+            s1Title: 'Ideia eta zona', s1Desc: 'Bidali diseinua edo erreferentziak, zona eta gutxi gorabeherako tamaina.',
+            s2Title: 'Aurrekontua eta data', s2Desc: 'Prezio estimazioa, iraupena eta datak bidaliko dizkizugu.',
+            s3Title: 'Saioa', s3Desc: 'Estentzila azalean probatu, doitu eta tatuatzen dugu.'
           },
-          opening: {
-            eyebrow: 'Laster irekiko da',
-            title: 'Oso laster irekiko dugu',
-            copy: ''
+          care: {
+            prepLabel: 'Prestaketa', prepTitle: 'Hitzordua baino lehen',
+            prep: [
+              'Jan ondo eta edan ura etorri aurretik.',
+              'Lo egin behar bezala aurreko gauean.',
+              'Ekarri zona libre uzten duen arropa erosoa.',
+              'Saihestu alkohola 24 ordu lehenago eta ekarri NAN/AIZ.'
+            ],
+            afterLabel: 'Saioaren ondoren', afterTitle: 'Zaintza',
+            after: [
+              'Kendu filma esandakoan eta garbitu ur epelarekin eta xaboi neutroarekin.',
+              'Lehortu sukaldeko paper garbiarekin kolpe txikiz.',
+              'Eman gomendatutako krema geruza fin bat egunean 2–3 aldiz.',
+              'Saihestu eguzki zuzena, igerilekuak eta gimnasioa bi astez gutxienez.'
+            ]
           },
-          faq: {
-            eyebrow: 'Info', title: 'Ohiko galderak',
-            items: []
+          contact: {
+            eyebrow: 'Harreman zuzena', title: 'Hartu hitzordua',
+            desc: 'Azkar joan nahi baduzu, idatzi WhatsApp bidez zure ideiarekin.',
+            waCta: 'Erreserbatu WhatsApp bidez', phoneLabel: 'Telefonoa / WhatsApp',
+            zoneLabel: 'Kokapena', zoneVal: 'Aragoi, Espainia', igLabel: 'Instagram'
           },
+          faq: { eyebrow: 'Info', title: 'Ohiko galderak', items: [] },
           waitlist: {
-            eyebrow: 'Kontaktua', title: 'Itxaron-zerrenda', desc: '',
-            labelName: 'Izena', phName: 'Izena', errName: 'Izena falta da.',
-            labelEmail: 'Posta', phEmail: 'posta@adibidea.com', errEmail: 'Posta ez da baliozkoa.',
-            labelIdea: 'Ideia / Zona', phIdea: 'Bizkarra, sorbalda, besoa, bularra...', errIdea: 'Gehitu ohar labur bat.',
-            submit: 'Izena eman', successTitle: 'Bidalita', successBody: 'Zerrendan zaude.'
+            eyebrow: 'Formularioa', title: 'Eskaera bidali', desc: '',
+            labelName: 'Izena', phName: 'Zure izena',
+            labelEmail: 'Posta', phEmail: 'posta@adibidea.com',
+            labelPlacement: 'Zona (aukerakoa)', phPlacement: 'Bizkarra, besoa, sorbalda...',
+            labelSize: 'Tamaina (aukerakoa)', phSize: 'Adib. 15 cm',
+            labelIdea: 'Ideia / Mezua', phIdea: 'Azaldu zure ideia, zona eta erabilgarritasuna...',
+            submit: 'Bidali', sending: 'Bidaltzen...',
+            errSend: 'Ezin izan da bidali. Saiatu berriro edo idatzi WhatsApp bidez.',
+            successTitle: 'Bidalita', successBody: 'Zure mezua jaso dugu. Laster erantzungo dizugu.'
           },
           footer: { sub: 'Aragoi, Espainia', top: 'Gora ↑' },
-          lb: { placement: 'Zona', cta: 'Itxaron-zerrenda' }
+          lb: { placement: 'Zona', cta: 'Hitzordua hartu' }
         },
         fr: {
           pageTitle: 'Garsea Tattoo — Blackwork & Linework',
-          nav: { portfolio: 'Archive', about: 'Studio', opening: 'Ouverture', faq: 'FAQ', waitlist: 'Liste' },
+          waMessage: 'Bonjour, je souhaite prendre rendez-vous chez Garsea Tattoo.',
+          nav: { portfolio: 'Archive', about: 'Studio', opening: 'Réserver', care: 'Soins', faq: 'FAQ', waitlist: 'Rendez-vous' },
           hero: {
             eyebrow: 'Blackwork & Linework',
             title: 'Blackwork &amp; <em>linework</em>.',
             copy: '',
-            ctaPrimary: 'Voir les travaux', ctaSecondary: 'Liste d’attente',
+            waCta: 'Prendre rendez-vous', ctaPrimary: 'Voir les travaux', ctaSecondary: 'Prendre rendez-vous',
+            meta1Label: 'Lieu', meta1Val: 'Aragon',
+            meta2Label: 'Statut', meta2Val: 'Ouverture proche',
+            meta3Label: 'WhatsApp',
             plateTitle: 'Épaule'
           },
           portfolio: { eyebrow: 'Archive', title: 'Travaux' },
           filters: { all: 'Tout', back: 'Dos & épaule', limbs: 'Torse & bras', pieces: 'Pièces' },
-          about: {
-            eyebrow: 'Le studio',
-            title: 'Noir et gris, linework et ombrage.',
-            p1: '',
-            p2: ''
+          about: { eyebrow: 'Le studio', title: 'Noir et gris, linework et ombrage.', p1: '', p2: '' },
+          opening: { eyebrow: 'Ouverture prochaine', title: 'Comment réserver', copy: '', waCta: 'Écrire sur WhatsApp' },
+          steps: {
+            s1Title: 'Idée & zone', s1Desc: 'Envoyez vos références, l’emplacement et la taille approximative en cm.',
+            s2Title: 'Devis & date', s2Desc: 'Nous répondons avec une estimation du prix, de la durée et des dates.',
+            s3Title: 'Séance', s3Desc: 'Pose du stencil sur la peau, ajustements puis tatouage.'
           },
-          opening: {
-            eyebrow: 'Ouverture prochaine',
-            title: 'Ouverture très bientôt',
-            copy: ''
+          care: {
+            prepLabel: 'Préparation', prepTitle: 'Avant la séance',
+            prep: [
+              'Mangez bien et buvez de l’eau avant de venir.',
+              'Dormez suffisamment la veille.',
+              'Portez des vêtements confortables dégageant la zone.',
+              'Évitez l’alcool 24 h avant et apportez votre pièce d’identité.'
+            ],
+            afterLabel: 'Après la séance', afterTitle: 'Soins',
+            after: [
+              'Retirez le film comme indiqué et lavez doucement à l’eau tiède et savon neutre.',
+              'Séchez en tamponnant avec un essuie-tout propre.',
+              'Appliquez une fine couche de crème recommandée 2 à 3 fois par jour.',
+              'Évitez soleil direct, piscine et sport pendant au moins deux semaines.'
+            ]
           },
-          faq: {
-            eyebrow: 'Infos', title: 'Questions fréquentes',
-            items: []
+          contact: {
+            eyebrow: 'Contact direct', title: 'Prendre rendez-vous',
+            desc: 'Pour aller plus vite, écrivez-nous sur WhatsApp avec votre idée.',
+            waCta: 'Réserver sur WhatsApp', phoneLabel: 'Téléphone / WhatsApp',
+            zoneLabel: 'Lieu', zoneVal: 'Aragon, Espagne', igLabel: 'Instagram'
           },
+          faq: { eyebrow: 'Infos', title: 'Questions fréquentes', items: [] },
           waitlist: {
-            eyebrow: 'Contact', title: 'Liste d’attente', desc: '',
-            labelName: 'Nom', phName: 'Nom', errName: 'Nom requis.',
-            labelEmail: 'E-mail', phEmail: 'nom@exemple.com', errEmail: 'E-mail invalide.',
-            labelIdea: 'Idée / Zone', phIdea: 'Dos, épaule, bras, torse...', errIdea: 'Ajoutez une courte note.',
-            submit: 'S’inscrire', successTitle: 'Envoyé', successBody: 'Vous êtes sur la liste.'
+            eyebrow: 'Formulaire', title: 'Envoyer une demande', desc: '',
+            labelName: 'Nom', phName: 'Votre nom',
+            labelEmail: 'E-mail', phEmail: 'nom@exemple.com',
+            labelPlacement: 'Zone (optionnel)', phPlacement: 'Dos, bras, épaule...',
+            labelSize: 'Taille approx. (optionnel)', phSize: 'Ex. 15 cm',
+            labelIdea: 'Idée / Message', phIdea: 'Décrivez votre idée, la zone et vos disponibilités...',
+            submit: 'Envoyer', sending: 'Envoi...',
+            errSend: 'Échec de l’envoi. Réessayez ou écrivez sur WhatsApp.',
+            successTitle: 'Envoyé', successBody: 'Message bien reçu. Nous vous répondrons bientôt.'
           },
           footer: { sub: 'Aragon, Espagne', top: 'Haut ↑' },
-          lb: { placement: 'Zone', cta: 'Liste d’attente' }
+          lb: { placement: 'Zone', cta: 'Prendre rendez-vous' }
         },
         en: {
           pageTitle: 'Garsea Tattoo — Blackwork & Linework',
-          nav: { portfolio: 'Portfolio', about: 'Studio', opening: 'Opening', faq: 'FAQ', waitlist: 'Waitlist' },
+          waMessage: 'Hi, I would like to book an appointment at Garsea Tattoo.',
+          nav: { portfolio: 'Portfolio', about: 'Studio', opening: 'Booking', care: 'Aftercare', faq: 'FAQ', waitlist: 'Book' },
           hero: {
             eyebrow: 'Blackwork & Linework',
             title: 'Blackwork &amp; <em>linework</em>.',
             copy: '',
-            ctaPrimary: 'View work', ctaSecondary: 'Waitlist',
+            waCta: 'Book an appointment', ctaPrimary: 'View work', ctaSecondary: 'Book an appointment',
+            meta1Label: 'Location', meta1Val: 'Aragón',
+            meta2Label: 'Status', meta2Val: 'Opening soon',
+            meta3Label: 'WhatsApp',
             plateTitle: 'Shoulder'
           },
           portfolio: { eyebrow: 'Archive', title: 'Work' },
           filters: { all: 'All', back: 'Back & Shoulder', limbs: 'Chest & Arms', pieces: 'Pieces' },
-          about: {
-            eyebrow: 'The studio',
-            title: 'Black and grey, linework and shading.',
-            p1: '',
-            p2: ''
+          about: { eyebrow: 'The studio', title: 'Black and grey, linework and shading.', p1: '', p2: '' },
+          opening: { eyebrow: 'Opening soon', title: 'How booking works', copy: '', waCta: 'Message on WhatsApp' },
+          steps: {
+            s1Title: 'Idea & placement', s1Desc: 'Send references, placement, and rough size in cm.',
+            s2Title: 'Quote & date', s2Desc: 'We reply with a price estimate, time needed, and open dates.',
+            s3Title: 'Session', s3Desc: 'Stencil check on skin, final adjustments, and tattooing.'
           },
-          opening: {
-            eyebrow: 'Opening soon',
-            title: 'Almost open',
-            copy: ''
+          care: {
+            prepLabel: 'Preparation', prepTitle: 'Before your session',
+            prep: [
+              'Eat a proper meal and drink water beforehand.',
+              'Get a full night of sleep.',
+              'Wear comfortable clothes that give easy access to the area.',
+              'Skip alcohol 24 hours prior and bring your ID.'
+            ],
+            afterLabel: 'Post-session', afterTitle: 'Aftercare',
+            after: [
+              'Remove the wrap as instructed and wash gently with lukewarm water and mild soap.',
+              'Pat dry with clean paper towel.',
+              'Apply a thin layer of recommended ointment 2–3 times a day.',
+              'Avoid direct sun, pools, and heavy workouts for at least two weeks.'
+            ]
           },
-          faq: {
-            eyebrow: 'Info', title: 'FAQ',
-            items: []
+          contact: {
+            eyebrow: 'Direct contact', title: 'Book an appointment',
+            desc: 'Fastest way is WhatsApp—send your idea and any references.',
+            waCta: 'Book on WhatsApp', phoneLabel: 'Phone / WhatsApp',
+            zoneLabel: 'Location', zoneVal: 'Aragón, Spain', igLabel: 'Instagram'
           },
+          faq: { eyebrow: 'Info', title: 'FAQ', items: [] },
           waitlist: {
-            eyebrow: 'Contact', title: 'Waitlist', desc: '',
-            labelName: 'Name', phName: 'Name', errName: 'Name required.',
-            labelEmail: 'Email', phEmail: 'you@example.com', errEmail: 'Valid email required.',
-            labelIdea: 'Idea / Placement', phIdea: 'Back, shoulder, arm, chest...', errIdea: 'Add a short note.',
-            submit: 'Join', successTitle: 'Sent', successBody: 'You’re on the list.'
+            eyebrow: 'Form', title: 'Send a request', desc: '',
+            labelName: 'Name', phName: 'Your name',
+            labelEmail: 'Email', phEmail: 'you@example.com',
+            labelPlacement: 'Placement (optional)', phPlacement: 'Back, arm, shoulder...',
+            labelSize: 'Approx. size (optional)', phSize: 'e.g. 15 cm',
+            labelIdea: 'Idea / Message', phIdea: 'Tell us your idea, placement and availability...',
+            submit: 'Submit', sending: 'Sending...',
+            errSend: 'Could not send. Try again or message us on WhatsApp.',
+            successTitle: 'Sent', successBody: 'We got your message and will reply soon.'
           },
           footer: { sub: 'Aragón, Spain', top: 'Top ↑' },
-          lb: { placement: 'Area', cta: 'Waitlist' }
+          lb: { placement: 'Area', cta: 'Book an appointment' }
         }
       };
 
-      // NEW COPY: paste just above "const portfolioData = ["
       const copy = {
         "es": {
           "hero": "Nuevo estudio de tatuaje en Aragón. Trabajamos sobre todo en negro y gris: línea, sombra y composiciones pensadas para la forma de cada cuerpo.",
@@ -1518,22 +1898,10 @@
           "opening": "Estamos buscando local y queremos abrir en los próximos meses. Habrá precios especiales de apertura, sobre todo para sesiones largas.",
           "desc": "Cuéntanos qué quieres tatuarte, en qué zona y el tamaño aproximado.",
           "faq": [
-            {
-              "q": "¿Cuándo vais a abrir?",
-              "a": "Esperamos abrir en los próximos meses. Ahora mismo estamos buscando local."
-            },
-            {
-              "q": "¿Qué estilos hacéis?",
-              "a": "Sobre todo negro y gris, linework y sombreado. También nombres, lettering y diseños personalizados."
-            },
-            {
-              "q": "¿Qué certificación tenéis?",
-              "a": "La formación higiénico-sanitaria para aplicadores de tatuaje exigida en Aragón (Decreto 160/2002)."
-            },
-            {
-              "q": "¿Duele?",
-              "a": "Algo, sí. Depende de la zona, la duración y cada persona. Puedes pedir pausas cuando las necesites."
-            }
+            { "q": "¿Cuándo vais a abrir?", "a": "Esperamos abrir en los próximos meses. Ahora mismo estamos buscando local." },
+            { "q": "¿Qué estilos hacéis?", "a": "Sobre todo negro y gris, linework y sombreado. También nombres, lettering y diseños personalizados." },
+            { "q": "¿Qué certificación tenéis?", "a": "La formación higiénico-sanitaria para aplicadores de tatuaje exigida en Aragón (Decreto 160/2002)." },
+            { "q": "¿Duele?", "a": "Algo, sí. Depende de la zona, la duración y cada persona. Puedes pedir pausas cuando las necesites." }
           ]
         },
         "ca": {
@@ -1543,22 +1911,10 @@
           "opening": "Estem buscant local i volem obrir en els pròxims mesos. Hi haurà preus especials d’obertura, sobretot per a sessions llargues.",
           "desc": "Explica’ns què et vols tatuar, a quina zona i la mida aproximada.",
           "faq": [
-            {
-              "q": "Quan obrireu?",
-              "a": "Esperem obrir en els pròxims mesos. Ara mateix estem buscant local."
-            },
-            {
-              "q": "Quins estils feu?",
-              "a": "Sobretot negre i gris, linework i ombrejat. També noms, lettering i dissenys personalitzats."
-            },
-            {
-              "q": "Quina certificació teniu?",
-              "a": "La formació higienicosanitària per a aplicadors de tatuatge exigida a l’Aragó (Decret 160/2002)."
-            },
-            {
-              "q": "Fa mal?",
-              "a": "Una mica, sí. Depèn de la zona, la durada i cada persona. Pots demanar pauses quan calgui."
-            }
+            { "q": "Quan obrireu?", "a": "Esperem obrir en els pròxims mesos. Ara mateix estem buscant local." },
+            { "q": "Quins estils feu?", "a": "Sobretot negre i gris, linework i ombrejat. També noms, lettering i dissenys personalitzats." },
+            { "q": "Quina certificació teniu?", "a": "La formació higienicosanitària per a aplicadors de tatuatge exigida a l’Aragó (Decret 160/2002)." },
+            { "q": "Fa mal?", "a": "Una mica, sí. Depèn de la zona, la durada i cada persona. Pots demanar pauses quan calgui." }
           ]
         },
         "eu": {
@@ -1568,22 +1924,10 @@
           "opening": "Lokala bilatzen ari gara eta datozen hilabeteetan ireki nahi dugu. Irekierako prezio bereziak egongo dira, batez ere saio luzeetarako.",
           "desc": "Kontatu zer tatuatu nahi duzun, non eta gutxi gorabeherako neurria.",
           "faq": [
-            {
-              "q": "Noiz irekiko duzue?",
-              "a": "Datozen hilabeteetan irekitzea espero dugu. Orain lokala bilatzen ari gara."
-            },
-            {
-              "q": "Zer estilo egiten dituzue?",
-              "a": "Batez ere zuri-beltza, linework-a eta itzaldura. Baita izenak, letrak eta diseinu pertsonalizatuak ere."
-            },
-            {
-              "q": "Zer ziurtagiri duzue?",
-              "a": "Aragoin tatuatzaileei eskatzen zaien prestakuntza higieniko-sanitarioa (160/2002 Dekretua)."
-            },
-            {
-              "q": "Min ematen du?",
-              "a": "Pixka bat, bai. Zonaren, iraupenaren eta pertsonaren araberakoa da. Etenak eska ditzakezu."
-            }
+            { "q": "Noiz irekiko duzue?", "a": "Datozen hilabeteetan irekitzea espero dugu. Orain lokala bilatzen ari gara." },
+            { "q": "Zer estilo egiten dituzue?", "a": "Batez ere zuri-beltza, linework-a eta itzaldura. Baita izenak, letrak eta diseinu pertsonalizatuak ere." },
+            { "q": "Zer ziurtagiri duzue?", "a": "Aragoin tatuatzaileei eskatzen zaien prestakuntza higieniko-sanitarioa (160/2002 Dekretua)." },
+            { "q": "Min ematen du?", "a": "Pixka bat, bai. Zonaren, iraupenaren eta pertsonaren araberakoa da. Etenak eska ditzakezu." }
           ]
         },
         "fr": {
@@ -1593,22 +1937,10 @@
           "opening": "Nous cherchons un local et souhaitons ouvrir dans les prochains mois, avec des tarifs d’ouverture, surtout pour les longues séances.",
           "desc": "Décrivez votre idée, l’emplacement et la taille approximative.",
           "faq": [
-            {
-              "q": "Quand ouvrirez-vous ?",
-              "a": "Dans les prochains mois, nous l’espérons. Nous cherchons actuellement un local."
-            },
-            {
-              "q": "Quels styles proposez-vous ?",
-              "a": "Surtout le noir et gris, le linework et l’ombrage. Aussi des prénoms, du lettrage et des créations personnalisées."
-            },
-            {
-              "q": "Quelle certification avez-vous ?",
-              "a": "La formation d’hygiène pour tatoueurs exigée en Aragon (décret 160/2002)."
-            },
-            {
-              "q": "Est-ce que ça fait mal ?",
-              "a": "Un peu, oui. Cela dépend de la zone, de la durée et de chacun. Vous pouvez demander des pauses."
-            }
+            { "q": "Quand ouvrirez-vous ?", "a": "Dans les prochains mois, nous l’espérons. Nous cherchons actuellement un local." },
+            { "q": "Quels styles proposez-vous ?", "a": "Surtout le noir et gris, le linework et l’ombrage. Aussi des prénoms, du lettrage et des créations personnalisées." },
+            { "q": "Quelle certification avez-vous ?", "a": "La formation d’hygiène pour tatoueurs exigée en Aragon (décret 160/2002)." },
+            { "q": "Est-ce que ça fait mal ?", "a": "Un peu, oui. Cela dépend de la zone, de la durée et de chacun. Vous pouvez demander des pauses." }
           ]
         },
         "en": {
@@ -1618,22 +1950,10 @@
           "opening": "We are looking for a space and aim to open in the coming months, with opening prices, especially for long sessions.",
           "desc": "Tell us what you want, where you want it and roughly what size.",
           "faq": [
-            {
-              "q": "When will you open?",
-              "a": "We hope to open in the coming months. Right now we are looking for a space."
-            },
-            {
-              "q": "What styles do you do?",
-              "a": "Mainly black and grey, linework and shading. Also names, lettering and custom designs."
-            },
-            {
-              "q": "What certification do you have?",
-              "a": "The health and hygiene training required of tattoo artists in Aragón (Decree 160/2002)."
-            },
-            {
-              "q": "Does it hurt?",
-              "a": "Somewhat, yes. It depends on the area, session length and you. You can ask for breaks."
-            }
+            { "q": "When will you open?", "a": "We hope to open in the coming months. Right now we are looking for a space." },
+            { "q": "What styles do you do?", "a": "Mainly black and grey, linework and shading. Also names, lettering and custom designs." },
+            { "q": "What certification do you have?", "a": "The health and hygiene training required of tattoo artists in Aragón (Decree 160/2002)." },
+            { "q": "Does it hurt?", "a": "Somewhat, yes. It depends on the area, session length and you. You can ask for breaks." }
           ]
         }
       };
@@ -1669,6 +1989,8 @@
       const filterBar = document.getElementById('filterBar');
       const grid = document.getElementById('portfolioGrid');
       const faqList = document.getElementById('faqList');
+      const prepList = document.getElementById('prepList');
+      const afterList = document.getElementById('afterList');
 
       function getNested(obj, path) {
         return path.split('.').reduce((acc, k) => (acc ? acc[k] : undefined), obj);
@@ -1743,6 +2065,16 @@
         });
       }
 
+      function renderCare() {
+        const t = i18n[currentLang];
+        prepList.innerHTML = t.care.prep
+          .map((line, i) => `<li><span class="mono-label">0${i + 1}</span><span>${line}</span></li>`)
+          .join('');
+        afterList.innerHTML = t.care.after
+          .map((line, i) => `<li><span class="mono-label">0${i + 1}</span><span>${line}</span></li>`)
+          .join('');
+      }
+
       function renderFAQ() {
         const t = i18n[currentLang];
         faqList.innerHTML = t.faq.items
@@ -1798,18 +2130,28 @@
           if (val !== undefined) el.innerHTML = val;
         });
 
+        const waUrl = `https://wa.me/34614918976?text=${encodeURIComponent(t.waMessage)}`;
+        ['heroWaBtn', 'openingWaBtn', 'contactWaBtn', 'floatWaBtn'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = waUrl;
+        });
+
         document.getElementById('wlName').placeholder = t.waitlist.phName;
         document.getElementById('wlEmail').placeholder = t.waitlist.phEmail;
-        document.getElementById('wlIdea').placeholder = t.waitlist.phIdea;
+        document.getElementById('wlPlacement').placeholder = t.waitlist.phPlacement;
+        document.getElementById('wlSize').placeholder = t.waitlist.phSize;
+        document.getElementById('wlMessage').placeholder = t.waitlist.phIdea;
 
         renderFilters();
         renderPortfolio();
+        renderCare();
         renderFAQ();
       }
 
       langSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
       applyLanguage(currentLang);
 
+      /* LIGHTBOX */
       const lightbox = document.getElementById('lightbox');
       const lbImg = document.getElementById('lbImg');
       const lbCategory = document.getElementById('lbCategory');
@@ -1854,6 +2196,7 @@
         }
       });
 
+      /* MOBILE MENU */
       const mobileToggle = document.getElementById('mobileToggle');
       const mobileMenu = document.getElementById('mobileMenu');
       mobileToggle.addEventListener('click', () => {
@@ -1867,35 +2210,47 @@
         });
       });
 
+      /* WEB3FORMS AJAX SUBMISSION */
       const form = document.getElementById('waitlistForm');
-      const wlName = document.getElementById('wlName');
-      const wlEmail = document.getElementById('wlEmail');
-      const wlIdea = document.getElementById('wlIdea');
-      const errName = document.getElementById('errName');
-      const errEmail = document.getElementById('errEmail');
-      const errIdea = document.getElementById('errIdea');
+      const submitBtn = document.getElementById('submitBtn');
+      const formError = document.getElementById('formError');
       const successBox = document.getElementById('waitlistSuccess');
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        let valid = true;
+        const t = i18n[currentLang];
+        formError.style.display = 'none';
 
-        const nameOk = wlName.value.trim().length > 0;
-        errName.style.display = nameOk ? 'none' : 'block';
-        if (!nameOk) valid = false;
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
 
-        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(wlEmail.value.trim());
-        errEmail.style.display = emailOk ? 'none' : 'block';
-        if (!emailOk) valid = false;
+        submitBtn.disabled = true;
+        submitBtn.textContent = t.waitlist.sending;
 
-        const ideaOk = wlIdea.value.trim().length > 2;
-        errIdea.style.display = ideaOk ? 'none' : 'block';
-        if (!ideaOk) valid = false;
+        try {
+          const formData = new FormData(form);
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: formData
+          });
+          const data = await response.json();
 
-        if (!valid) return;
-
-        form.style.display = 'none';
-        successBox.style.display = 'block';
+          if (data.success) {
+            form.style.display = 'none';
+            successBox.style.display = 'block';
+          } else {
+            formError.textContent = data.message || t.waitlist.errSend;
+            formError.style.display = 'block';
+          }
+        } catch (err) {
+          formError.textContent = t.waitlist.errSend;
+          formError.style.display = 'block';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t.waitlist.submit;
+        }
       });
     })();
   </script>
