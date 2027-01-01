@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garsea Tattoo — Blackwork Escultórico &amp; Realismo</title>
+  <title>Garsea Tattoo — Blackwork &amp; Linework</title>
 
   <!-- Favicon Suite (folder in root: favicon_io) -->
   <link rel="apple-touch-icon" sizes="180x180" href="./favicon_io/apple-touch-icon.png" />
@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
@@ -49,15 +49,15 @@
        1. DESIGN TOKENS — Cool Stone & Ink Wash (Light Default)
        ===================================================================== */
     :root {
-      --bg-canvas: #F5F5F3;     /* Gallery Chalk */
-      --bg-surface: #E4E4E0;    /* Mist Stone */
-      --header-bg: rgba(245, 245, 243, 0.92);
-      --ink-primary: #262624;   /* Raw Graphite */
-      --ink-deep: #141413;      /* Deep Charcoal */
-      --ink-muted: #6E6E6A;     /* Diluted Wash */
-      --accent-bone: #B8AFA6;   /* Bone Accent */
-      --line-hair: #D4D3CE;     /* Hairline Borders */
-      --accent-error: #8E2A2A;  /* Form Error Accent */
+      --bg-canvas: #F5F5F3;
+      --bg-surface: #E4E4E0;
+      --header-bg: rgba(245, 245, 243, 0.94);
+      --ink-primary: #262624;
+      --ink-deep: #141413;
+      --ink-muted: #6E6E6A;
+      --accent-bone: #B8AFA6;
+      --line-hair: #D4D3CE;
+      --accent-error: #8E2A2A;
       --footer-bg: #141413;
       --footer-ink: #F5F5F3;
       --img-bg: #DCDCD8;
@@ -67,20 +67,19 @@
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
       --container-max: 1240px;
-      --nav-height: 76px;
+      --nav-height: 84px;
       --radius: 0px;
     }
 
-    /* Dark Mode Overrides — Warm Obsidian & Bone */
     [data-theme="dark"] {
-      --bg-canvas: #141413;     /* Deep Charcoal */
-      --bg-surface: #1C1C1A;    /* Elevated Stone */
-      --header-bg: rgba(20, 20, 19, 0.92);
-      --ink-primary: #D9D8D3;   /* Soft Chalk */
-      --ink-deep: #F5F5F3;      /* Gallery Chalk */
-      --ink-muted: #96948E;     /* Warm Ash */
-      --accent-bone: #7D766F;   /* Muted Bone */
-      --line-hair: #2E2E2B;     /* Dark Hairline */
+      --bg-canvas: #141413;
+      --bg-surface: #1C1C1A;
+      --header-bg: rgba(20, 20, 19, 0.94);
+      --ink-primary: #D9D8D3;
+      --ink-deep: #F5F5F3;
+      --ink-muted: #96948E;
+      --accent-bone: #7D766F;
+      --line-hair: #2E2E2B;
       --accent-error: #A83838;
       --footer-bg: #0D0D0C;
       --footer-ink: #F5F5F3;
@@ -165,11 +164,11 @@
       height: 100%;
       object-fit: cover;
       object-position: center center;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* =====================================================================
-       2. HEADER / NAVIGATION & TASTEFUL CORNER LOGO
+       2. HEADER / NAVIGATION & LOGO
        ===================================================================== */
     .site-header {
       position: sticky;
@@ -195,28 +194,23 @@
       display: inline-flex;
       align-items: center;
       flex-shrink: 0;
-      overflow: hidden;
       padding-block: 4px;
     }
 
     .brand-logo-img {
-      height: clamp(32px, 3.6vw, 44px);
+      height: clamp(44px, 5vw, 58px);
       width: auto;
       display: block;
       object-fit: contain;
       mix-blend-mode: multiply;
-      opacity: 0.94;
+      opacity: 1;
       transition: opacity 0.25s ease, filter 0.28s ease;
     }
 
-    .brand-logo-link:hover .brand-logo-img {
-      opacity: 1;
-    }
-
     [data-theme="dark"] .brand-logo-img {
-      filter: invert(1) contrast(1.08);
+      filter: invert(1) contrast(1.25) brightness(1.1);
       mix-blend-mode: screen;
-      opacity: 0.92;
+      opacity: 1;
     }
 
     .header-right {
@@ -799,7 +793,7 @@
     }
 
     /* =====================================================================
-       8. COLLABORATIVE 3-STEP PROCESS
+       8. PROCESS
        ===================================================================== */
     .process-grid {
       display: grid;
@@ -913,7 +907,7 @@
     }
 
     /* =====================================================================
-       10. WAITLIST / BOOKING OPENS SOON
+       10. WAITLIST
        ===================================================================== */
     .waitlist-box {
       max-width: 760px;
@@ -1035,7 +1029,7 @@
     }
 
     /* =====================================================================
-       12. LIGHTBOX MODAL
+       12. LIGHTBOX MODAL (FULL UN-CROPPED IMAGE)
        ===================================================================== */
     .lightbox {
       position: fixed;
@@ -1045,7 +1039,7 @@
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-      background-color: rgba(14, 14, 13, 0.86);
+      background-color: rgba(14, 14, 13, 0.9);
       backdrop-filter: blur(4px);
     }
 
@@ -1056,13 +1050,13 @@
     .lightbox-dialog {
       position: relative;
       width: 100%;
-      max-width: 940px;
-      max-height: 90vh;
+      max-width: 1020px;
+      max-height: 92vh;
       overflow-y: auto;
       background-color: var(--bg-canvas);
       border: 1px solid var(--line-hair);
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.35fr 0.65fr;
     }
 
     @media (max-width: 760px) {
@@ -1073,19 +1067,24 @@
 
     .lightbox-media {
       background-color: var(--bg-surface);
-      aspect-ratio: 4 / 5;
-      max-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      min-height: 320px;
+      max-height: 86vh;
     }
 
     .lightbox-media img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      max-height: 80vh;
+      object-fit: contain;
       object-position: center center;
     }
 
     .lightbox-content {
-      padding: clamp(1.75rem, 3vw, 2.75rem);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1144,7 +1143,7 @@
   <!-- 1. HEADER / STICKY NAVIGATION -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand-logo-link" aria-label="Garsea Tattoo — Inicio">
+      <a href="#top" class="brand-logo-link" aria-label="Garsea Tattoo">
         <img
           src="./logo-horizontal.jpeg"
           alt="Garsea Tattoo"
@@ -1154,18 +1153,13 @@
 
       <div class="header-right">
         <nav class="desktop-nav" aria-label="Primary Navigation">
-          <a href="#portfolio" class="nav-link" data-i18n="nav.portfolio">Portafolio</a>
-          <a href="#about" class="nav-link" data-i18n="nav.about">Estudio</a>
-          <a href="#process" class="nav-link" data-i18n="nav.process">Proceso</a>
+          <a href="#portfolio" class="nav-link" data-i18n="nav.portfolio">Portfolio</a>
+          <a href="#about" class="nav-link" data-i18n="nav.about">Studio</a>
+          <a href="#process" class="nav-link" data-i18n="nav.process">Process</a>
           <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
-          <!-- Future multi-page GitHub Pages folder links (no .html extensions):
-          <a href="./booking/" class="nav-link">Reservas</a>
-          <a href="./aftercare/" class="nav-link">Cuidados</a>
-          -->
-          <a href="#waitlist" class="nav-cta" data-i18n="nav.waitlist">Lista</a>
+          <a href="#waitlist" class="nav-cta" data-i18n="nav.waitlist">Waitlist</a>
         </nav>
 
-        <!-- Discreet Rectangular Language Dropdown + Dark/Light Mode Toggle -->
         <div class="utility-controls">
           <div class="lang-select-wrap">
             <select id="langSelect" class="lang-select" aria-label="Language">
@@ -1222,11 +1216,11 @@
   </header>
 
   <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
-    <a href="#portfolio" class="nav-link mobile-link" data-i18n="nav.portfolio">Portafolio</a>
-    <a href="#about" class="nav-link mobile-link" data-i18n="nav.about">Estudio</a>
-    <a href="#process" class="nav-link mobile-link" data-i18n="nav.process">Proceso</a>
+    <a href="#portfolio" class="nav-link mobile-link" data-i18n="nav.portfolio">Portfolio</a>
+    <a href="#about" class="nav-link mobile-link" data-i18n="nav.about">Studio</a>
+    <a href="#process" class="nav-link mobile-link" data-i18n="nav.process">Process</a>
     <a href="#faq" class="nav-link mobile-link" data-i18n="nav.faq">FAQ</a>
-    <a href="#waitlist" class="btn btn-primary mobile-link" style="margin-top: 0.5rem;" data-i18n="hero.ctaSecondary">Lista de espera</a>
+    <a href="#waitlist" class="btn btn-primary mobile-link" style="margin-top: 0.5rem;" data-i18n="hero.ctaSecondary">Waitlist</a>
   </nav>
 
   <main id="top">
@@ -1236,34 +1230,34 @@
         <div>
           <div class="hero-eyebrow">
             <span class="hero-eyebrow-rule" aria-hidden="true"></span>
-            <span class="mono-label" data-i18n="hero.eyebrow">Blackwork Escultórico &amp; Realismo</span>
+            <span class="mono-label" data-i18n="hero.eyebrow">Blackwork &amp; Linework</span>
           </div>
 
           <h1 class="hero-title" data-i18n-html="hero.title">
-            Escala arquitectónica, sostenida con <em>serena</em> confianza.
+            Blackwork &amp; <em>linework</em> across the body.
           </h1>
 
           <p class="hero-copy" data-i18n="hero.copy">
-            Un estudio independiente dedicado a piezas en blanco y negro de gran formato que unen el realismo de línea fina con un blackwork contenido. Pensado para mujeres que buscan obras ambiciosas, lejos de los clichés del salón motero o de lo floral excesivamente delicado.
+            Black-and-grey tattoos focused on linework, shading, and full-body placement.
           </p>
 
           <div class="hero-actions">
-            <a href="#portfolio" class="btn btn-primary" data-i18n="hero.ctaPrimary">Ver archivo</a>
-            <a href="#waitlist" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Lista de espera</a>
+            <a href="#portfolio" class="btn btn-primary" data-i18n="hero.ctaPrimary">Archive</a>
+            <a href="#waitlist" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Waitlist</a>
           </div>
 
           <div class="hero-meta-bar">
             <div class="hero-meta-item">
-              <span class="mono-label" data-i18n="hero.meta1Label">Práctica</span>
-              <span class="hero-meta-value" data-i18n="hero.meta1Val">Estudio privado</span>
+              <span class="mono-label" data-i18n="hero.meta1Label">Studio</span>
+              <span class="hero-meta-value" data-i18n="hero.meta1Val">Private</span>
             </div>
             <div class="hero-meta-item">
-              <span class="mono-label" data-i18n="hero.meta2Label">Enfoque</span>
-              <span class="hero-meta-value" data-i18n="hero.meta2Val">Espalda, columna y extremidades</span>
+              <span class="mono-label" data-i18n="hero.meta2Label">Style</span>
+              <span class="hero-meta-value" data-i18n="hero.meta2Val">Black &amp; Linework</span>
             </div>
             <div class="hero-meta-item">
-              <span class="mono-label" data-i18n="hero.meta3Label">Agenda</span>
-              <span class="hero-meta-value" data-i18n="hero.meta3Val">Próxima apertura</span>
+              <span class="mono-label" data-i18n="hero.meta3Label">Booking</span>
+              <span class="hero-meta-value" data-i18n="hero.meta3Val">Soon</span>
             </div>
           </div>
         </div>
@@ -1272,14 +1266,14 @@
           <div class="hero-image-wrap">
             <img
               src="./shoulder.jpg"
-              alt="Tatuaje en hombro"
+              alt="Shoulder tattoo"
               class="editorial-photo"
               onerror="this.src='https://placehold.co/720x900/E4E4E0/262624?text=Garsea+Tattoo'"
             />
           </div>
           <figcaption class="hero-media-caption">
-            <span class="hero-media-title" data-i18n="hero.plateTitle">Lámina 01 — Hombro</span>
-            <span class="mono-label" data-i18n="hero.plateMeta">Hombro · Archivo</span>
+            <span class="hero-media-title" data-i18n="hero.plateTitle">Shoulder</span>
+            <span class="mono-label" data-i18n="hero.plateMeta">01</span>
           </figcaption>
         </figure>
       </div>
@@ -1290,11 +1284,11 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="mono-label" data-i18n="portfolio.eyebrow">Archivo seleccionado</span>
-            <h2 class="section-title" data-i18n="portfolio.title">Portafolio &amp; Estudios</h2>
+            <span class="mono-label" data-i18n="portfolio.eyebrow">Archive</span>
+            <h2 class="section-title" data-i18n="portfolio.title">Work</h2>
           </div>
 
-          <div id="filterBar" class="filter-bar" role="tablist" aria-label="Filtrar obras"></div>
+          <div id="filterBar" class="filter-bar" role="tablist" aria-label="Filter work"></div>
         </div>
 
         <div id="portfolioGrid" class="portfolio-grid"></div>
@@ -1308,7 +1302,7 @@
           <div class="about-img-box about-img-box--offset">
             <img
               src="./left-back.jpg"
-              alt="Estudio de espalda izquierda"
+              alt="Left back tattoo"
               class="editorial-photo"
               onerror="this.src='https://placehold.co/540x720/F5F5F3/262624?text=Left+Back'"
             />
@@ -1316,7 +1310,7 @@
           <div class="about-img-box">
             <img
               src="./right-back.jpg"
-              alt="Estudio de espalda derecha"
+              alt="Right back tattoo"
               class="editorial-photo"
               onerror="this.src='https://placehold.co/540x720/F5F5F3/262624?text=Right+Back'"
             />
@@ -1324,73 +1318,67 @@
         </div>
 
         <div class="about-copy">
-          <span class="mono-label" data-i18n="about.eyebrow">El estudio</span>
+          <span class="mono-label" data-i18n="about.eyebrow">Studio</span>
           <h2 class="section-title" style="margin-bottom: 1.75rem;" data-i18n="about.title">
-            Una sala serena de galería para el trabajo en negro y gris.
+            A calm gallery room for serious black-and-grey work.
           </h2>
           <p data-i18n="about.p1">
-            Garsea Tattoo se sitúa deliberadamente entre dos extremos. Conserva el peso, la escala y la convicción tonal del realismo clásico en negro y gris, sin el ruido intimidante de un local de paso ni la fragilidad de las modas florales pasajeras.
+            Mostly black ink and linework fitted to natural anatomy.
           </p>
           <p data-i18n="about.p2">
-            Cada composición se diseña sobre la anatomía natural, la postura y el espacio negativo. El sombreado micro-realista aporta profundidad escultórica, mientras que los anclajes de blackwork garantizan longevidad estructural con el paso de los años.
-          </p>
-          <p data-i18n="about.p3">
-            Tanto si entras a un estudio por primera vez como si planeas una espalda en varias sesiones, las citas son individuales, sin prisas y guiadas por una comunicación clara.
+            One client at a time, no walk-in rush.
           </p>
 
           <div class="studio-specs">
             <div>
-              <span class="mono-label" data-i18n="about.spec1Label">Luz</span>
-              <div class="spec-title" data-i18n="about.spec1Val">Luz natural</div>
+              <span class="mono-label" data-i18n="about.spec1Label">Light</span>
+              <div class="spec-title" data-i18n="about.spec1Val">Daylight</div>
             </div>
             <div>
-              <span class="mono-label" data-i18n="about.spec2Label">Pigmento</span>
-              <div class="spec-title" data-i18n="about.spec2Val">Negro y aguadas</div>
+              <span class="mono-label" data-i18n="about.spec2Label">Ink</span>
+              <div class="spec-title" data-i18n="about.spec2Val">Black &amp; Grey</div>
             </div>
             <div>
-              <span class="mono-label" data-i18n="about.spec3Label">Formato</span>
-              <div class="spec-title" data-i18n="about.spec3Val">Sesiones 1 a 1</div>
+              <span class="mono-label" data-i18n="about.spec3Label">Room</span>
+              <div class="spec-title" data-i18n="about.spec3Val">Private</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. COLLABORATIVE 3-STEP PROCESS -->
+    <!-- 5. PROCESS -->
     <section id="process" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="mono-label" data-i18n="process.eyebrow">Cómo trabajamos</span>
-            <h2 class="section-title" data-i18n="process.title">Proceso colaborativo</h2>
+            <span class="mono-label" data-i18n="process.eyebrow">Booking</span>
+            <h2 class="section-title" data-i18n="process.title">Process</h2>
           </div>
-          <p class="mono-label" style="max-width: 34ch; line-height: 1.7;" data-i18n="process.note">
-            Pensado para ofrecer claridad antes de que la tinta toque la piel, especialmente en piezas grandes.
-          </p>
         </div>
 
         <div class="process-grid">
           <article class="process-step">
-            <span class="process-index" data-i18n="process.s1Index">01 / CONSULTA Y FLUJO</span>
-            <h3 class="process-title" data-i18n="process.s1Title">Consulta y flujo</h3>
+            <span class="process-index">01</span>
+            <h3 class="process-title" data-i18n="process.s1Title">Placement</h3>
             <p class="process-desc" data-i18n="process.s1Desc">
-              Revisamos juntos la zona, la escala deseada y tus referencias. No hace falta tener el diseño cerrado: definimos contrastes, respiración visual y cómo acompaña la pieza al cuerpo.
+              Pick the area, size, and references.
             </p>
           </article>
 
           <article class="process-step">
-            <span class="process-index" data-i18n="process.s2Index">02 / ESTUDIO Y COLOCACIÓN</span>
-            <h3 class="process-title" data-i18n="process.s2Title">Estudio y colocación</h3>
+            <span class="process-index">02</span>
+            <h3 class="process-title" data-i18n="process.s2Title">Stencil</h3>
             <p class="process-desc" data-i18n="process.s2Desc">
-              Preparo un estudio tonal a medida que equilibra realismo de línea fina y anclajes de grafito. Con el esténcil comprobamos la alineación con luz natural hasta que el encaje sea natural.
+              Test the fit on skin before starting.
             </p>
           </article>
 
           <article class="process-step">
-            <span class="process-index" data-i18n="process.s3Index">03 / SESIONES A TU RITMO</span>
-            <h3 class="process-title" data-i18n="process.s3Title">Sesiones a tu ritmo</h3>
+            <span class="process-index">03</span>
+            <h3 class="process-title" data-i18n="process.s3Title">Sessions</h3>
             <p class="process-desc" data-i18n="process.s3Desc">
-              Las composiciones amplias se dividen en sesiones estructuradas con paradas claras. Priorizamos la comodidad y la salud de la piel, con pautas sencillas de cuidado posterior.
+              Tattoo in clean sittings with simple aftercare.
             </p>
           </article>
         </div>
@@ -1402,8 +1390,8 @@
       <div class="container">
         <div class="section-header" style="justify-content: center; text-align: center;">
           <div>
-            <span class="mono-label" data-i18n="faq.eyebrow">Antes de reservar</span>
-            <h2 class="section-title" data-i18n="faq.title">Preguntas frecuentes</h2>
+            <span class="mono-label" data-i18n="faq.eyebrow">Info</span>
+            <h2 class="section-title" data-i18n="faq.title">FAQ</h2>
           </div>
         </div>
 
@@ -1411,68 +1399,48 @@
       </div>
     </section>
 
-    <!-- 7. WAITLIST / BOOKING OPENS SOON -->
+    <!-- 7. WAITLIST -->
     <section id="waitlist" class="section">
       <div class="container">
         <div class="waitlist-box">
-          <span class="mono-label" data-i18n="waitlist.eyebrow">Próxima apertura</span>
-          <h2 class="section-title" style="margin-top: 0.5rem;" data-i18n="waitlist.title">Únete a la lista de espera</h2>
+          <span class="mono-label" data-i18n="waitlist.eyebrow">Booking</span>
+          <h2 class="section-title" style="margin-top: 0.5rem;" data-i18n="waitlist.title">Waitlist</h2>
           <p style="margin-top: 1rem; max-width: 54ch; color: var(--ink-muted);" data-i18n="waitlist.desc">
-            Déjame tu nombre, correo y una breve nota sobre la zona o idea que tienes en mente. Te escribiré directamente en cuanto se abra el próximo periodo de consultas.
+            Leave your name, email, and placement.
           </p>
 
           <form id="waitlistForm" class="waitlist-form" novalidate>
             <div class="form-row">
               <div class="form-group">
-                <label for="wlName" class="mono-label" data-i18n="waitlist.labelName">Nombre</label>
-                <input
-                  id="wlName"
-                  name="name"
-                  type="text"
-                  class="form-input"
-                  placeholder="Tu nombre"
-                  required
-                />
-                <span id="errName" class="form-error" data-i18n="waitlist.errName">Por favor, introduce tu nombre.</span>
+                <label for="wlName" class="mono-label" data-i18n="waitlist.labelName">Name</label>
+                <input id="wlName" name="name" type="text" class="form-input" required />
+                <span id="errName" class="form-error" data-i18n="waitlist.errName">Name required.</span>
               </div>
 
               <div class="form-group">
-                <label for="wlEmail" class="mono-label" data-i18n="waitlist.labelEmail">Correo</label>
-                <input
-                  id="wlEmail"
-                  name="email"
-                  type="email"
-                  class="form-input"
-                  placeholder="tu@ejemplo.com"
-                  required
-                />
-                <span id="errEmail" class="form-error" data-i18n="waitlist.errEmail">Por favor, introduce un correo válido.</span>
+                <label for="wlEmail" class="mono-label" data-i18n="waitlist.labelEmail">Email</label>
+                <input id="wlEmail" name="email" type="email" class="form-input" required />
+                <span id="errEmail" class="form-error" data-i18n="waitlist.errEmail">Valid email required.</span>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="wlIdea" class="mono-label" data-i18n="waitlist.labelIdea">Zona / Idea</label>
-              <textarea
-                id="wlIdea"
-                name="idea"
-                class="form-textarea"
-                placeholder="Ej.: espalda alta escultórica, anclaje en antebrazo o composición en columna..."
-                required
-              ></textarea>
-              <span id="errIdea" class="form-error" data-i18n="waitlist.errIdea">Cuéntame brevemente tu idea o la zona.</span>
+              <label for="wlIdea" class="mono-label" data-i18n="waitlist.labelIdea">Placement</label>
+              <textarea id="wlIdea" name="idea" class="form-textarea" required></textarea>
+              <span id="errIdea" class="form-error" data-i18n="waitlist.errIdea">Add a short note.</span>
             </div>
 
             <div style="padding-top: 0.35rem;">
-              <button type="submit" class="btn btn-primary" data-i18n="waitlist.submit">Solicitar acceso anticipado</button>
+              <button type="submit" class="btn btn-primary" data-i18n="waitlist.submit">Join</button>
             </div>
           </form>
 
           <div id="waitlistSuccess" class="form-success" role="status" aria-live="polite">
             <span class="mono-label" style="display: block; margin-bottom: 0.35rem; color: var(--ink-deep);" data-i18n="waitlist.successTitle">
-              Recibido
+              Sent
             </span>
             <span data-i18n="waitlist.successBody">
-              Gracias por apuntarte. Te enviaré un correo en cuanto se abra el calendario de citas.
+              You’re on the list.
             </span>
           </div>
         </div>
@@ -1486,14 +1454,14 @@
       <div>
         <div class="footer-brand">Garsea Tattoo</div>
         <div class="mono-label" style="color: var(--accent-bone); margin-top: 0.25rem;" data-i18n="footer.sub">
-          Blackwork Escultórico &amp; Realismo · España
+          Spain
         </div>
       </div>
 
       <div class="footer-meta">
         <a href="https://instagram.com/garseatattoo" target="_blank" rel="noopener noreferrer">@garseatattoo</a>
-        <span>© 2027 Garsea Tattoo</span>
-        <a href="#top" data-i18n="footer.top">Volver arriba ↑</a>
+        <span>© 2027</span>
+        <a href="#top" data-i18n="footer.top">Top ↑</a>
       </div>
     </div>
   </footer>
@@ -1501,49 +1469,41 @@
   <!-- LIGHTBOX MODAL -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
     <div class="lightbox-dialog">
-      <button type="button" id="lbClose" class="lightbox-close" aria-label="Close Preview">×</button>
+      <button type="button" id="lbClose" class="lightbox-close" aria-label="Close">×</button>
 
       <div class="lightbox-media">
-        <img id="lbImg" src="" alt="" class="editorial-photo" />
+        <img id="lbImg" src="" alt="" />
       </div>
 
       <div class="lightbox-content">
         <div>
           <span id="lbCategory" class="mono-label">Category</span>
           <h3 id="lbTitle" class="font-display" style="font-size: 2.3rem; line-height: 1.1; color: var(--ink-deep); margin-top: 0.4rem;">
-            Piece Title
+            Title
           </h3>
-          <p id="lbNote" style="margin-top: 1.15rem; font-size: 0.96rem; color: var(--ink-primary);">
-            Notes
-          </p>
+          <p id="lbNote" style="margin-top: 1.15rem; font-size: 0.96rem; color: var(--ink-primary);"></p>
 
           <div class="lightbox-specs">
             <div class="lightbox-spec-row">
-              <span data-i18n="lb.placement">Zona</span>
+              <span data-i18n="lb.placement">Area</span>
               <span id="lbPlacement">—</span>
             </div>
             <div class="lightbox-spec-row">
-              <span data-i18n="lb.scale">Escala</span>
-              <span id="lbScale">—</span>
-            </div>
-            <div class="lightbox-spec-row">
-              <span data-i18n="lb.sessions">Sesiones</span>
+              <span data-i18n="lb.sessions">Sessions</span>
               <span id="lbSessions">—</span>
             </div>
           </div>
         </div>
 
         <a href="#waitlist" id="lbCta" class="btn btn-primary" style="width: 100%;" data-i18n="lb.cta">
-          Consultar en lista de espera
+          Waitlist
         </a>
       </div>
     </div>
   </div>
 
-  <!-- INTERACTIVITY + I18N + THEME SCRIPT -->
   <script>
     (function () {
-      /* ---------------- THEME (LIGHT / DARK) ---------------- */
       const rootEl = document.documentElement;
       const themeToggle = document.getElementById('themeToggle');
       const savedTheme = localStorage.getItem('garsea-theme');
@@ -1562,504 +1522,259 @@
         }
       });
 
-      /* ---------------- TRANSLATIONS (DEFAULT: ES) ---------------- */
       const i18n = {
         es: {
-          pageTitle: 'Garsea Tattoo — Blackwork Escultórico & Realismo',
-          nav: { portfolio: 'Portafolio', about: 'Estudio', process: 'Proceso', faq: 'FAQ', waitlist: 'Lista' },
+          pageTitle: 'Garsea Tattoo — Blackwork y Linework',
+          nav: { portfolio: 'Archivo', about: 'Estudio', process: 'Proceso', faq: 'FAQ', waitlist: 'Lista' },
           hero: {
-            eyebrow: 'Blackwork Escultórico & Realismo',
-            title: 'Escala arquitectónica, sostenida con <em>serena</em> confianza.',
-            copy: 'Un estudio independiente dedicado a piezas en blanco y negro de gran formato que unen el realismo de línea fina con un blackwork contenido. Pensado para mujeres que buscan obras ambiciosas, lejos de los clichés del salón motero o de lo floral excesivamente delicado.',
-            ctaPrimary: 'Ver archivo',
-            ctaSecondary: 'Lista de espera',
-            meta1Label: 'Práctica', meta1Val: 'Estudio privado',
-            meta2Label: 'Enfoque', meta2Val: 'Espalda, columna y extremidades',
-            meta3Label: 'Agenda', meta3Val: 'Próxima apertura',
-            plateTitle: 'Lámina 01 — Hombro',
-            plateMeta: 'Hombro · Archivo'
+            eyebrow: 'Blackwork y Linework',
+            title: 'Blackwork y <em>linework</em> en todo el cuerpo.',
+            copy: 'Tatuajes en negro y gris centrados en línea, sombra y colocación.',
+            ctaPrimary: 'Archivo', ctaSecondary: 'Lista',
+            meta1Label: 'Estudio', meta1Val: 'Privado',
+            meta2Label: 'Estilo', meta2Val: 'Negro y Línea',
+            meta3Label: 'Agenda', meta3Val: 'Pronto',
+            plateTitle: 'Hombro', plateMeta: '01'
           },
-          portfolio: { eyebrow: 'Archivo seleccionado', title: 'Portafolio & Estudios' },
-          filters: {
-            all: 'Todo',
-            back: 'Espalda y hombro',
-            limbs: 'Pecho y brazos',
-            realism: 'Realismo escultórico',
-            anchors: 'Anclajes grafito'
-          },
+          portfolio: { eyebrow: 'Archivo', title: 'Trabajo' },
+          filters: { all: 'Todo', back: 'Espalda y hombro', limbs: 'Pecho y brazos', pieces: 'Piezas' },
           about: {
-            eyebrow: 'El estudio',
+            eyebrow: 'Estudio',
             title: 'Una sala serena de galería para el trabajo en negro y gris.',
-            p1: 'Garsea Tattoo se sitúa deliberadamente entre dos extremos. Conserva el peso, la escala y la convicción tonal del realismo clásico en negro y gris, sin el ruido intimidante de un local de paso ni la fragilidad de las modas florales pasajeras.',
-            p2: 'Cada composición se diseña sobre la anatomía natural, la postura y el espacio negativo. El sombreado micro-realista aporta profundidad escultórica, mientras que los anclajes de blackwork garantizan longevidad estructural con el paso de los años.',
-            p3: 'Tanto si entras a un estudio por primera vez como si planeas una espalda en varias sesiones, las citas son individuales, sin prisas y guiadas por una comunicación clara.',
-            spec1Label: 'Luz', spec1Val: 'Luz natural',
-            spec2Label: 'Pigmento', spec2Val: 'Negro y aguadas',
-            spec3Label: 'Formato', spec3Val: 'Sesiones 1 a 1'
+            p1: 'Sobre todo tinta negra y linework adaptado a la anatomía.',
+            p2: 'Una persona por cita, sin prisas.',
+            spec1Label: 'Luz', spec1Val: 'Natural',
+            spec2Label: 'Tinta', spec2Val: 'Negro y gris',
+            spec3Label: 'Sala', spec3Val: 'Privada'
           },
           process: {
-            eyebrow: 'Cómo trabajamos',
-            title: 'Proceso colaborativo',
-            note: 'Pensado para ofrecer claridad antes de que la tinta toque la piel, especialmente en piezas grandes.',
-            s1Index: '01 / CONSULTA Y FLUJO', s1Title: 'Consulta y flujo',
-            s1Desc: 'Revisamos juntos la zona, la escala deseada y tus referencias. No hace falta tener el diseño cerrado: definimos contrastes, respiración visual y cómo acompaña la pieza al cuerpo.',
-            s2Index: '02 / ESTUDIO Y COLOCACIÓN', s2Title: 'Estudio y colocación',
-            s2Desc: 'Preparo un estudio tonal a medida que equilibra realismo de línea fina y anclajes de grafito. Con el esténcil comprobamos la alineación con luz natural hasta que el encaje sea natural.',
-            s3Index: '03 / SESIONES A TU RITMO', s3Title: 'Sesiones a tu ritmo',
-            s3Desc: 'Las composiciones amplias se dividen en sesiones estructuradas con paradas claras. Priorizamos la comodidad y la salud de la piel, con pautas sencillas de cuidado posterior.'
+            eyebrow: 'Reservas', title: 'Proceso',
+            s1Title: 'Zona', s1Desc: 'Definimos área, tamaño y referencias.',
+            s2Title: 'Esténcil', s2Desc: 'Probamos el encaje en piel antes de empezar.',
+            s3Title: 'Sesiones', s3Desc: 'Trabajo por sesiones y cuidados simples.'
           },
           faq: {
-            eyebrow: 'Antes de reservar',
-            title: 'Preguntas frecuentes',
+            eyebrow: 'Info', title: 'FAQ',
             items: [
-              { q: 'Me pone nerviosa mi primera pieza grande, ¿cómo la planteamos?', a: 'Nunca forzamos maratones. Cada sesión se organiza en ventanas realistas de comodidad: primero el mapeo estructural y los anclajes principales, y en visitas posteriores el sombreado tonal una vez cicatrizada la piel.' },
-              { q: '¿Qué diferencia a este estilo del blackwork tradicional?', a: 'En lugar de contornos pesados o estéticas agresivas, combino aguadas suaves de realismo con anclajes oscuros y minimalistas. El resultado se siente escultórico, contemporáneo y sereno.' },
-              { q: '¿Cómo es la curación de una pieza grande en negro y gris?', a: 'Al finalizar cada cita te llevas una guía impresa y concreta según la zona. Hidratación ligera, limpieza suave y evitar el sol directo las primeras semanas mantienen las aguadas limpias y uniformes.' },
-              { q: '¿Cuándo se abrirán las reservas?', a: 'Esta web funciona actualmente como archivo del estudio mientras ultiman los preparativos. Apuntándote a la lista de espera recibirás aviso prioritario antes de abrir agenda al público.' }
+              { q: '¿Cómo se dividen las piezas grandes?', a: 'En sesiones según la zona y el aguante.' },
+              { q: '¿Qué estilo trabajas?', a: 'Principalmente blackwork, linework y sombreado en negro y gris.' },
+              { q: '¿Cuándo abres agenda?', a: 'Avisaré por la lista de espera.' }
             ]
           },
           waitlist: {
-            eyebrow: 'Próxima apertura',
-            title: 'Únete a la lista de espera',
-            desc: 'Déjame tu nombre, correo y una breve nota sobre la zona o idea que tienes en mente. Te escribiré directamente en cuanto se abra el próximo periodo de consultas.',
-            labelName: 'Nombre', phName: 'Tu nombre', errName: 'Por favor, introduce tu nombre.',
-            labelEmail: 'Correo', phEmail: 'tu@ejemplo.com', errEmail: 'Por favor, introduce un correo válido.',
-            labelIdea: 'Zona / Idea', phIdea: 'Ej.: espalda alta escultórica, anclaje en antebrazo o composición en columna...', errIdea: 'Cuéntame brevemente tu idea o la zona.',
-            submit: 'Solicitar acceso anticipado',
-            successTitle: 'Recibido',
-            successBody: 'Gracias por apuntarte. Te enviaré un correo en cuanto se abra el calendario de citas.'
+            eyebrow: 'Reservas', title: 'Lista de espera', desc: 'Nombre, correo y zona.',
+            labelName: 'Nombre', phName: 'Nombre', errName: 'Falta el nombre.',
+            labelEmail: 'Correo', phEmail: 'correo@ejemplo.com', errEmail: 'Correo no válido.',
+            labelIdea: 'Zona', phIdea: 'Espalda, hombro, brazo, pecho...', errIdea: 'Añade una nota.',
+            submit: 'Apuntarse', successTitle: 'Enviado', successBody: 'Estás en la lista.'
           },
-          footer: { sub: 'Blackwork Escultórico & Realismo · España', top: 'Volver arriba ↑' },
-          lb: { placement: 'Zona', scale: 'Escala', sessions: 'Sesiones', cta: 'Consultar en lista de espera', hoverPlacement: 'Zona' }
+          footer: { sub: 'España', top: 'Arriba ↑' },
+          lb: { placement: 'Zona', sessions: 'Sesiones', cta: 'Lista de espera' }
         },
         ca: {
-          pageTitle: 'Garsea Tattoo — Blackwork Escultòric & Realisme',
-          nav: { portfolio: 'Portafoli', about: 'Estudi', process: 'Procés', faq: 'FAQ', waitlist: 'Llista' },
+          pageTitle: 'Garsea Tattoo — Blackwork i Linework',
+          nav: { portfolio: 'Arxiu', about: 'Estudi', process: 'Procés', faq: 'FAQ', waitlist: 'Llista' },
           hero: {
-            eyebrow: 'Blackwork Escultòric & Realisme',
-            title: 'Escala arquitectònica, sostinguda amb <em>serena</em> confiança.',
-            copy: 'Un estudi independent dedicat a peces en blanc i negre de gran format que uneixen el realisme de línia fina amb un blackwork contingut. Pensat per a dones que busquen obres ambicioses, lluny dels tòpics clàssics o del floral massa delicat.',
-            ctaPrimary: 'Veure arxiu',
-            ctaSecondary: 'Llista d’espera',
-            meta1Label: 'Pràctica', meta1Val: 'Estudi privat',
-            meta2Label: 'Enfocament', meta2Val: 'Esquena, columna i extremitats',
-            meta3Label: 'Agenda', meta3Val: 'Pròxima obertura',
-            plateTitle: 'Làmina 01 — Espatlla',
-            plateMeta: 'Espatlla · Arxiu'
+            eyebrow: 'Blackwork i Linework',
+            title: 'Blackwork i <em>linework</em> arreu del cos.',
+            copy: 'Tatuatges en negre i gris centrats en línia, ombra i col·locació.',
+            ctaPrimary: 'Arxiu', ctaSecondary: 'Llista',
+            meta1Label: 'Estudi', meta1Val: 'Privat',
+            meta2Label: 'Estil', meta2Val: 'Negre i Línia',
+            meta3Label: 'Agenda', meta3Val: 'Aviat',
+            plateTitle: 'Espatlla', plateMeta: '01'
           },
-          portfolio: { eyebrow: 'Arxiu seleccionat', title: 'Portafoli & Estudis' },
-          filters: {
-            all: 'Tot',
-            back: 'Esquena i espatlla',
-            limbs: 'Pit i braços',
-            realism: 'Realisme escultòric',
-            anchors: 'Ancoratges grafit'
-          },
+          portfolio: { eyebrow: 'Arxiu', title: 'Treball' },
+          filters: { all: 'Tot', back: 'Esquena i espatlla', limbs: 'Pit i braços', pieces: 'Peces' },
           about: {
-            eyebrow: 'L’estudi',
+            eyebrow: 'Estudi',
             title: 'Una sala serena de galeria per al treball en negre i gris.',
-            p1: 'Garsea Tattoo se situa deliberadament entre dos extrems. Conserva el pes, l’escala i la convicció tonal del realisme clàssic en negre i gris, sense el soroll d’un local de pas ni la fragilitat de les modes passatgeres.',
-            p2: 'Cada composició es dissenya sobre l’anatomia natural, la postura i l’espai negatiu. L’ombrejat micro-realista aporta profunditat escultòrica, mentre que els ancoratges de blackwork asseguren longevitat.',
-            p3: 'Tant si entres a un estudi per primera vegada com si planeges una esquena en diverses sessions, les cites són individuals, tranquil·les i amb comunicació clara.',
-            spec1Label: 'Llum', spec1Val: 'Llum natural',
-            spec2Label: 'Pigment', spec2Val: 'Negre i aiguades',
-            spec3Label: 'Format', spec3Val: 'Sessions 1 a 1'
+            p1: 'Sobretot tinta negra i linework adaptat a l’anatomia.',
+            p2: 'Una persona per cita, sense presses.',
+            spec1Label: 'Llum', spec1Val: 'Natural',
+            spec2Label: 'Tinta', spec2Val: 'Negre i gris',
+            spec3Label: 'Sala', spec3Val: 'Privada'
           },
           process: {
-            eyebrow: 'Com treballem',
-            title: 'Procés col·laboratiu',
-            note: 'Pensat per oferir claredat abans que la tinta toqui la pell, especialment en peces grans.',
-            s1Index: '01 / CONSULTA I FLUX', s1Title: 'Consulta i flux',
-            s1Desc: 'Revisem plegats la zona, l’escala i les referències. No cal tenir el disseny tancat: definim contrastos, espai i com acompanya la peça el cos.',
-            s2Index: '02 / ESTUDI I COL·LOCACIÓ', s2Title: 'Estudi i col·locació',
-            s2Desc: 'Preparo un estudi tonal a mida que equilibra realisme de línia fina i ancoratges de grafit. Amb l’estèncil comprovem l’encaix amb llum natural.',
-            s3Index: '03 / SESSIONS AL TEU RITME', s3Title: 'Sessions al teu ritme',
-            s3Desc: 'Les composicions àmplies es divideixen en sessions estructurades amb pauses clares i pautes senzilles de curació.'
+            eyebrow: 'Reserves', title: 'Procés',
+            s1Title: 'Zona', s1Desc: 'Definim àrea, mida i referències.',
+            s2Title: 'Estèncil', s2Desc: 'Provem l’encaix a la pell abans de començar.',
+            s3Title: 'Sessions', s3Desc: 'Treball per sessions i cures senzilles.'
           },
           faq: {
-            eyebrow: 'Abans de reservar',
-            title: 'Preguntes freqüents',
+            eyebrow: 'Info', title: 'FAQ',
             items: [
-              { q: 'Em posa nerviosa la meva primera peça gran, com la plantegem?', a: 'Mai forcem maratons. Planifiquem finestres realistes de comoditat: primer el mapeig estructural i els ancoratges, i després l’ombrejat tonal.' },
-              { q: 'Què diferencia aquest estil del blackwork tradicional?', a: 'En lloc de contorns pesants, combino aiguades suaus de realisme amb ancoratges foscos i minimalistes.' },
-              { q: 'Com és la curació d’una peça gran en negre i gris?', a: 'En acabar cada cita t’emportes una guia impresa adaptada a la zona. Hidratació suau i evitar el sol directe mantenen les aiguades netes.' },
-              { q: 'Quan s’obriran les reserves?', a: 'Aquesta web funciona ara com a arxiu. Apuntant-te a la llista d’espera rebràs avís prioritari abans d’obrir agenda.' }
+              { q: 'Com es divideixen les peces grans?', a: 'En sessions segons la zona i el ritme.' },
+              { q: 'Quin estil fas?', a: 'Principalment blackwork, linework i ombrejat en negre i gris.' },
+              { q: 'Quan obres agenda?', a: 'Avisaré per la llista d’espera.' }
             ]
           },
           waitlist: {
-            eyebrow: 'Pròxima obertura',
-            title: 'Uneix-te a la llista d’espera',
-            desc: 'Deixa’m el nom, correu i una breu nota sobre la zona o idea. T’escriuré quan s’obri el pròxim període de consultes.',
-            labelName: 'Nom', phName: 'El teu nom', errName: 'Si us plau, introdueix el teu nom.',
-            labelEmail: 'Correu', phEmail: 'tu@exemple.com', errEmail: 'Introdueix un correu vàlid.',
-            labelIdea: 'Zona / Idea', phIdea: 'Ex.: esquena alta escultòrica, ancoratge a l’avantbraç o columna...', errIdea: 'Explica breument la teva idea o la zona.',
-            submit: 'Sol·licitar accés anticipat',
-            successTitle: 'Rebut',
-            successBody: 'Gràcies per apuntar-te. T’enviaré un correu quan s’obri el calendari de cites.'
+            eyebrow: 'Reserves', title: 'Llista d’espera', desc: 'Nom, correu i zona.',
+            labelName: 'Nom', phName: 'Nom', errName: 'Falta el nom.',
+            labelEmail: 'Correu', phEmail: 'correu@exemple.com', errEmail: 'Correu no vàlid.',
+            labelIdea: 'Zona', phIdea: 'Esquena, espatlla, braç, pit...', errIdea: 'Afegeix una nota.',
+            submit: 'Apuntar-se', successTitle: 'Enviat', successBody: 'Ets a la llista.'
           },
-          footer: { sub: 'Blackwork Escultòric & Realisme · Espanya', top: 'Tornar amunt ↑' },
-          lb: { placement: 'Zona', scale: 'Escala', sessions: 'Sessions', cta: 'Consultar a la llista d’espera', hoverPlacement: 'Zona' }
+          footer: { sub: 'Espanya', top: 'Amunt ↑' },
+          lb: { placement: 'Zona', sessions: 'Sessions', cta: 'Llista d’espera' }
         },
         eu: {
-          pageTitle: 'Garsea Tattoo — Blackwork Eskultorikoa & Errealismoa',
-          nav: { portfolio: 'Portafolioa', about: 'Estudioa', process: 'Prozesua', faq: 'FAQ', waitlist: 'Zerrenda' },
+          pageTitle: 'Garsea Tattoo — Blackwork eta Linework',
+          nav: { portfolio: 'Artxiboa', about: 'Estudioa', process: 'Prozesua', faq: 'FAQ', waitlist: 'Zerrenda' },
           hero: {
-            eyebrow: 'Blackwork Eskultorikoa & Errealismoa',
-            title: 'Eskala arkitektonikoa, konfiantza <em>lasaiarekin</em> eutsia.',
-            copy: 'Zuri-beltzeko formatu handiko lanetan espezializatutako estudio independentea, lerro fineko errealismoa eta blackwork neurtua uztartzen dituena. Pieza handiak bilatzen dituzten emakumeentzat pentsatua.',
-            ctaPrimary: 'Ikusi artxiboa',
-            ctaSecondary: 'Itxaron-zerrenda',
-            meta1Label: 'Praktika', meta1Val: 'Estudio pribatua',
-            meta2Label: 'Ikuspegia', meta2Val: 'Bizkarra, bizkarrezurra eta gorputz-adarrak',
-            meta3Label: 'Agenda', meta3Val: 'Laster irekiko da',
-            plateTitle: '01 Lamina — Sorbalda',
-            plateMeta: 'Sorbalda · Artxiboa'
+            eyebrow: 'Blackwork eta Linework',
+            title: 'Blackwork eta <em>linework</em> gorputz osoan.',
+            copy: 'Lerroan, itzalean eta kokapenean oinarritutako zuri-beltzeko tatuajeak.',
+            ctaPrimary: 'Artxiboa', ctaSecondary: 'Zerrenda',
+            meta1Label: 'Estudioa', meta1Val: 'Pribatua',
+            meta2Label: 'Estiloa', meta2Val: 'Beltza eta Lerroa',
+            meta3Label: 'Agenda', meta3Val: 'Laster',
+            plateTitle: 'Sorbalda', plateMeta: '01'
           },
-          portfolio: { eyebrow: 'Aukeratutako artxiboa', title: 'Portafolioa & Azterketak' },
-          filters: {
-            all: 'Dena',
-            back: 'Bizkarra eta sorbalda',
-            limbs: 'Bularra eta besoak',
-            realism: 'Errealismo eskultorikoa',
-            anchors: 'Grafito aingurak'
-          },
+          portfolio: { eyebrow: 'Artxiboa', title: 'Lana' },
+          filters: { all: 'Dena', back: 'Bizkarra eta sorbalda', limbs: 'Bularra eta besoak', pieces: 'Piezak' },
           about: {
             eyebrow: 'Estudioa',
             title: 'Galeria giro lasaia zuri-beltzeko lan serioetarako.',
-            p1: 'Garsea Tattoo bi muturren artean kokatzen da nahita. Errealismo klasikoaren pisua eta sendotasun tonala gordetzen ditu, lokal zaratatsuen estetikarik gabe.',
-            p2: 'Konposizio bakoitza anatomia naturalean, jarreran eta espazio negatiboan oinarritzen da. Itzaldura mikro-errealistak sakontasuna ematen dio, eta blackwork aingurek iraupena bermatzen dute.',
-            p3: 'Lehenengo aldiz zatozen edo bizkar oso bat planifikatzen ari zaren, saioak banakakoak, lasaiak eta komunikazio argian oinarrituak dira.',
-            spec1Label: 'Argia', spec1Val: 'Argi naturala',
-            spec2Label: 'Pigmentua', spec2Val: 'Beltza eta grisak',
-            spec3Label: 'Formatua', spec3Val: '1etik 1era saioak'
+            p1: 'Batez ere tinta beltza eta linework anatomiara egokituta.',
+            p2: 'Pertsona bakarra saio bakoitzeko, presarik gabe.',
+            spec1Label: 'Argia', spec1Val: 'Naturala',
+            spec2Label: 'Tinta', spec2Val: 'Beltza eta grisa',
+            spec3Label: 'Aretoa', spec3Val: 'Pribatua'
           },
           process: {
-            eyebrow: 'Nola lan egiten dugun',
-            title: 'Elkarlaneko prozesua',
-            note: 'Tintak azala ukitu aurretik argitasuna emateko diseinatua, batez ere pieza handietan.',
-            s1Index: '01 / KONTSULTA ETA JARIOA', s1Title: 'Kontsulta eta jarioa',
-            s1Desc: 'Elkarrekin aztertzen ditugu kokapena, eskala eta erreferentziak, kontrasteak eta gorputzarekiko mugimendua definituz.',
-            s2Index: '02 / AZTERKETA ETA KOKAPENA', s2Title: 'Azterketa eta kokapena',
-            s2Desc: 'Neurrirako azterketa tonala prestatzen dut. Estentzilarekin argi naturalean egiaztatzen dugu kokapena.',
-            s3Index: '03 / SAIOAK ZURE ERRITMOAN', s3Title: 'Saioak zure erritmoan',
-            s3Desc: 'Konposizio zabalak saio egituratuetan banatzen dira, atsedenaldi argiekin eta zaintza jarraibide errazekin.'
+            eyebrow: 'Erreserbak', title: 'Prozesua',
+            s1Title: 'Zona', s1Desc: 'Eremua, tamaina eta erreferentziak zehazten ditugu.',
+            s2Title: 'Estentzila', s2Desc: 'Azalean probatzen dugu hasi aurretik.',
+            s3Title: 'Saioak', s3Desc: 'Saio garbiak eta zaintza erraza.'
           },
           faq: {
-            eyebrow: 'Erreserbatu aurretik',
-            title: 'Ohiko galderak',
+            eyebrow: 'Info', title: 'FAQ',
             items: [
-              { q: 'Urduri nago lehen pieza handiarekin, nola antolatzen dugu?', a: 'Ez dugu maratoirik behartzen. Erosoak diren saioetan banatzen dugu: lehenengo egitura eta aingurak, gero itzaldura tonala.' },
-              { q: 'Zerk bereizten du estilo hau ohiko blackwork-etik?', a: 'Ertz astunen ordez, errealismo aguada leunak eta aingura beltz minimalistak uztartzen ditut.' },
-              { q: 'Nola sendatzen da pieza handi bat?', a: 'Saio bakoitzaren amaieran inprimatutako gida zehatza jasoko duzu. Hidratazio leunak eta eguzkitik babesteak tonuak garbi mantentzen dituzte.' },
-              { q: 'Noiz irekiko dira erreserbak?', a: 'Webgune hau artxibo gisa dago momentuz. Itxaron-zerrendan izena emanez lehentasunezko abisua jasoko duzu.' }
+              { q: 'Nola banatzen dira pieza handiak?', a: 'Saioetan, zonaren eta erritmoaren arabera.' },
+              { q: 'Zer estilo egiten duzu?', a: 'Blackwork, linework eta zuri-beltzeko itzaldura.' },
+              { q: 'Noiz irekiko da agenda?', a: 'Itxaron-zerrendatik abisatuko dut.' }
             ]
           },
           waitlist: {
-            eyebrow: 'Laster irekiko da',
-            title: 'Sartu itxaron-zerrendan',
-            desc: 'Utzi izena, posta elektronikoa eta buruan duzun ideia edo zona. Kontsulta epea irekitzean zuzenean idatziko dizut.',
-            labelName: 'Izena', phName: 'Zure izena', errName: 'Mesedez, idatzi zure izena.',
-            labelEmail: 'Posta', phEmail: 'zu@adibidea.com', errEmail: 'Mesedez, idatzi baliozko posta bat.',
-            labelIdea: 'Zona / Ideia', phIdea: 'Adib.: goiko bizkar eskultorikoa, besaurreko aingura...', errIdea: 'Azaldu labur zure ideia edo zona.',
-            submit: 'Sarbide goiztiarra eskatu',
-            successTitle: 'Jasota',
-            successBody: 'Eskerrik asko izena emateagatik. Hitzordu egutegia irekitzean idatziko dizut.'
+            eyebrow: 'Erreserbak', title: 'Itxaron-zerrenda', desc: 'Izena, posta eta zona.',
+            labelName: 'Izena', phName: 'Izena', errName: 'Izena falta da.',
+            labelEmail: 'Posta', phEmail: 'posta@adibidea.com', errEmail: 'Posta ez da baliozkoa.',
+            labelIdea: 'Zona', phIdea: 'Bizkarra, sorbalda, besoa, bularra...', errIdea: 'Gehitu ohar bat.',
+            submit: 'Izena eman', successTitle: 'Bidalita', successBody: 'Zerrendan zaude.'
           },
-          footer: { sub: 'Blackwork Eskultorikoa & Errealismoa · Espainia', top: 'Gora itzuli ↑' },
-          lb: { placement: 'Zona', scale: 'Eskala', sessions: 'Saioak', cta: 'Itxaron-zerrendan galdetu', hoverPlacement: 'Zona' }
+          footer: { sub: 'Espainia', top: 'Gora ↑' },
+          lb: { placement: 'Zona', sessions: 'Saioak', cta: 'Itxaron-zerrenda' }
         },
         fr: {
-          pageTitle: 'Garsea Tattoo — Blackwork Sculptural & Réalisme',
-          nav: { portfolio: 'Portfolio', about: 'Studio', process: 'Processus', faq: 'FAQ', waitlist: 'Liste' },
+          pageTitle: 'Garsea Tattoo — Blackwork & Linework',
+          nav: { portfolio: 'Archive', about: 'Studio', process: 'Processus', faq: 'FAQ', waitlist: 'Liste' },
           hero: {
-            eyebrow: 'Blackwork Sculptural & Réalisme',
-            title: 'Échelle architecturale, portée avec une assurance <em>paisible</em>.',
-            copy: 'Un studio indépendant dédié aux grandes pièces en noir et gris mêlant réalisme fin et blackwork maîtrisé. Pensé pour les femmes recherchant des œuvres ambitieuses, loin des clichés motards ou des motifs floraux trop fragiles.',
-            ctaPrimary: 'Voir l’archive',
-            ctaSecondary: 'Liste d’attente',
-            meta1Label: 'Pratique', meta1Val: 'Studio privé',
-            meta2Label: 'Approche', meta2Val: 'Dos, colonne & membres',
-            meta3Label: 'Agenda', meta3Val: 'Ouverture prochaine',
-            plateTitle: 'Planche 01 — Épaule',
-            plateMeta: 'Épaule · Archive'
+            eyebrow: 'Blackwork & Linework',
+            title: 'Blackwork &amp; <em>linework</em> sur tout le corps.',
+            copy: 'Tatouages noir et gris centrés sur la ligne, l’ombre et le placement.',
+            ctaPrimary: 'Archive', ctaSecondary: 'Liste',
+            meta1Label: 'Studio', meta1Val: 'Privé',
+            meta2Label: 'Style', meta2Val: 'Noir & Ligne',
+            meta3Label: 'Agenda', meta3Val: 'Bientôt',
+            plateTitle: 'Épaule', plateMeta: '01'
           },
-          portfolio: { eyebrow: 'Archive choisie', title: 'Portfolio & Études' },
-          filters: {
-            all: 'Tout',
-            back: 'Dos & épaule',
-            limbs: 'Torse & bras',
-            realism: 'Réalisme sculptural',
-            anchors: 'Ancrages graphite'
-          },
+          portfolio: { eyebrow: 'Archive', title: 'Travaux' },
+          filters: { all: 'Tout', back: 'Dos & épaule', limbs: 'Torse & bras', pieces: 'Pièces' },
           about: {
-            eyebrow: 'Le studio',
+            eyebrow: 'Studio',
             title: 'Une salle de galerie apaisée pour le travail noir et gris.',
-            p1: 'Garsea Tattoo se situe volontairement entre deux extrêmes. Le studio garde la force, l’échelle et la tenue tonale du réalisme classique, sans l’agitation d’un salon de passage.',
-            p2: 'Chaque composition épouse l’anatomie naturelle, la posture et les espaces négatifs. Les ombrages fins apportent du volume, tandis que les ancrages noirs assurent la longévité.',
-            p3: 'Que ce soit pour une première pièce ou un grand projet sur plusieurs séances, les rendez-vous sont individuels, calmes et fondés sur l’écoute.',
-            spec1Label: 'Lumière', spec1Val: 'Lumière naturelle',
-            spec2Label: 'Pigment', spec2Val: 'Noir & lavis',
-            spec3Label: 'Format', spec3Val: 'Séances 1 à 1'
+            p1: 'Surtout de l’encre noire et du linework adapté à l’anatomie.',
+            p2: 'Une personne à la fois, sans précipitation.',
+            spec1Label: 'Lumière', spec1Val: 'Naturelle',
+            spec2Label: 'Encre', spec2Val: 'Noir & gris',
+            spec3Label: 'Salle', spec3Val: 'Privée'
           },
           process: {
-            eyebrow: 'Notre méthode',
-            title: 'Processus collaboratif',
-            note: 'Pensé pour apporter de la clarté avant que l’encre ne touche la peau, surtout sur les grands formats.',
-            s1Index: '01 / CONSULTATION & FLUX', s1Title: 'Consultation & flux',
-            s1Desc: 'Nous revoyons ensemble l’emplacement, l’échelle et vos références afin de définir les contrastes et la respiration de la pièce.',
-            s2Index: '02 / ÉTUDE & PLACEMENT', s2Title: 'Étude & placement',
-            s2Desc: 'Je prépare une étude tonale sur mesure. Lors de la pose du stencil, nous ajustons l’alignement à la lumière naturelle.',
-            s3Index: '03 / SÉANCES À VOTRE RYTHME', s3Title: 'Séances à votre rythme',
-            s3Desc: 'Les grandes compositions sont réparties en séances structurées avec des pauses régulières et des conseils de cicatrisation simples.'
+            eyebrow: 'Réservations', title: 'Processus',
+            s1Title: 'Zone', s1Desc: 'Choix de l’emplacement, taille et références.',
+            s2Title: 'Stencil', s2Desc: 'Essai sur peau avant de commencer.',
+            s3Title: 'Séances', s3Desc: 'Séances structurées et soins simples.'
           },
           faq: {
-            eyebrow: 'Avant de réserver',
-            title: 'Questions fréquentes',
+            eyebrow: 'Infos', title: 'FAQ',
             items: [
-              { q: 'Je suis nerveuse pour ma première grande pièce, comment procède-t-on ?', a: 'Pas de marathon forcé. Nous avançons par étapes confortables : structure et ancrages d’abord, puis les dégradés lors de séances suivantes.' },
-              { q: 'Quelle est la différence avec le blackwork traditionnel ?', a: 'Au lieu de contours lourds, je mêle des lavis réalistes doux à des ancrages sombres minimalistes.' },
-              { q: 'Comment se passe la cicatrisation d’une grande pièce ?', a: 'Vous repartez avec une fiche de soins claire adaptée à la zone. Une hydratation douce et la protection solaire préservent la finesse des gris.' },
-              { q: 'Quand les réservations ouvriront-elles ?', a: 'Ce site présente actuellement l’archive. La liste d’attente vous donne un accès prioritaire avant l’ouverture publique.' }
+              { q: 'Comment se passent les grandes pièces ?', a: 'En plusieurs séances selon la zone.' },
+              { q: 'Quel style pratiquez-vous ?', a: 'Surtout blackwork, linework et ombrage noir et gris.' },
+              { q: 'Quand ouvre l’agenda ?', a: 'Notification via la liste d’attente.' }
             ]
           },
           waitlist: {
-            eyebrow: 'Ouverture prochaine',
-            title: 'Rejoindre la liste d’attente',
-            desc: 'Indiquez votre nom, votre e-mail et une courte note sur l’emplacement ou l’idée envisagée. Je vous contacterai dès l’ouverture des consultations.',
-            labelName: 'Nom', phName: 'Votre nom', errName: 'Veuillez indiquer votre nom.',
-            labelEmail: 'E-mail', phEmail: 'vous@exemple.com', errEmail: 'Veuillez indiquer un e-mail valide.',
-            labelIdea: 'Zone / Idée', phIdea: 'Ex. : haut du dos sculptural, ancrage avant-bras ou colonne...', errIdea: 'Décrivez brièvement votre idée ou la zone.',
-            submit: 'Demander un accès anticipé',
-            successTitle: 'Bien reçu',
-            successBody: 'Merci pour votre inscription. Je vous écrirai dès l’ouverture du calendrier.'
+            eyebrow: 'Réservations', title: 'Liste d’attente', desc: 'Nom, e-mail et zone.',
+            labelName: 'Nom', phName: 'Nom', errName: 'Nom requis.',
+            labelEmail: 'E-mail', phEmail: 'nom@exemple.com', errEmail: 'E-mail invalide.',
+            labelIdea: 'Zone', phIdea: 'Dos, épaule, bras, torse...', errIdea: 'Ajoutez une note.',
+            submit: 'S’inscrire', successTitle: 'Envoyé', successBody: 'Vous êtes sur la liste.'
           },
-          footer: { sub: 'Blackwork Sculptural & Réalisme · Espagne', top: 'Haut de page ↑' },
-          lb: { placement: 'Zone', scale: 'Échelle', sessions: 'Séances', cta: 'Se renseigner sur la liste', hoverPlacement: 'Zone' }
+          footer: { sub: 'Espagne', top: 'Haut ↑' },
+          lb: { placement: 'Zone', sessions: 'Séances', cta: 'Liste d’attente' }
         },
         en: {
-          pageTitle: 'Garsea Tattoo — Sculptural Blackwork & Realism',
-          nav: { portfolio: 'Portfolio', about: 'About', process: 'Process', faq: 'FAQ', waitlist: 'Waitlist' },
+          pageTitle: 'Garsea Tattoo — Blackwork & Linework',
+          nav: { portfolio: 'Portfolio', about: 'Studio', process: 'Process', faq: 'FAQ', waitlist: 'Waitlist' },
           hero: {
-            eyebrow: 'Sculptural Blackwork & Realism',
-            title: 'Architectural scale, held with <em>quiet</em> confidence.',
-            copy: 'An independent studio specializing in large-scale black-and-grey work that bridges fine-line realism with controlled blackwork. Thoughtfully built for women seeking ambitious pieces—free from biker-parlor grit or delicate floral clichés.',
-            ctaPrimary: 'View Archive',
-            ctaSecondary: 'Join Waitlist',
-            meta1Label: 'Practice', meta1Val: 'Private Studio',
-            meta2Label: 'Focus', meta2Val: 'Back, Spine & Limb Flow',
-            meta3Label: 'Booking Status', meta3Val: 'Opening Soon',
-            plateTitle: 'Plate 01 — Shoulder',
-            plateMeta: 'Shoulder · Archive'
+            eyebrow: 'Blackwork & Linework',
+            title: 'Blackwork &amp; <em>linework</em> across the body.',
+            copy: 'Black-and-grey tattoos focused on linework, shading, and full-body placement.',
+            ctaPrimary: 'Archive', ctaSecondary: 'Waitlist',
+            meta1Label: 'Studio', meta1Val: 'Private',
+            meta2Label: 'Style', meta2Val: 'Black & Linework',
+            meta3Label: 'Booking', meta3Val: 'Soon',
+            plateTitle: 'Shoulder', plateMeta: '01'
           },
-          portfolio: { eyebrow: 'Selected Archive', title: 'Portfolio & Studies' },
-          filters: {
-            all: 'All',
-            back: 'Back & Shoulder',
-            limbs: 'Chest & Arms',
-            realism: 'Sculpted Realism',
-            anchors: 'Graphite Anchors'
-          },
+          portfolio: { eyebrow: 'Archive', title: 'Work' },
+          filters: { all: 'All', back: 'Back & Shoulder', limbs: 'Chest & Arms', pieces: 'Pieces' },
           about: {
-            eyebrow: 'The Studio',
+            eyebrow: 'Studio',
             title: 'A calm gallery room for serious black-and-grey work.',
-            p1: 'Garsea Tattoo sits deliberately between two extremes. It carries the weight, scale, and tonal conviction of classic black-and-grey realism—without the intimidating noise of a walk-in shop or the fragility of trend-driven micro florals.',
-            p2: 'Every composition is mapped around natural anatomy, posture, and negative space. Micro-realism shading creates sculpted depth, while disciplined blackwork anchors give large pieces structural longevity that holds cleanly over decades.',
-            p3: 'Whether you are stepping into a tattoo studio for the very first time or planning a multi-session back piece, appointments are one-on-one, unhurried, and built around steady communication.',
-            spec1Label: 'Lighting', spec1Val: 'Natural Daylight',
-            spec2Label: 'Pigment', spec2Val: 'Black & Grey Wash',
-            spec3Label: 'Format', spec3Val: '1-on-1 Sessions'
+            p1: 'Mostly black ink and linework fitted to natural anatomy.',
+            p2: 'One client at a time, no walk-in rush.',
+            spec1Label: 'Light', spec1Val: 'Daylight',
+            spec2Label: 'Ink', spec2Val: 'Black & Grey',
+            spec3Label: 'Room', spec3Val: 'Private'
           },
           process: {
-            eyebrow: 'How We Work',
-            title: 'Collaborative Process',
-            note: 'Designed for clarity before ink touches skin—especially for first-time large-scale collectors.',
-            s1Index: '01 / CONSULTATION & FLOW', s1Title: 'Consultation & Flow',
-            s1Desc: 'We review your placement, scale ambitions, and mood references together. No pressure to have the final drawing figured out—we define contrast levels, breathing room, and how the piece moves with your body.',
-            s2Index: '02 / CUSTOM STUDY & PLACEMENT', s2Title: 'Custom Study & Placement',
-            s2Desc: 'I prepare a bespoke value study balancing fine-line realism with solid graphite anchors. During stencil fitting, we test alignment in natural light and adjust scale until the silhouette feels effortless.',
-            s3Index: '03 / SESSIONS AT YOUR PACE', s3Title: 'Sessions at Your Pace',
-            s3Desc: 'Large compositions are broken into structured sittings with clear stopping points. We take quiet breaks when needed, prioritize skin integrity, and send you home with straightforward aftercare guidance.'
+            eyebrow: 'Booking', title: 'Process',
+            s1Title: 'Placement', s1Desc: 'Pick the area, size, and references.',
+            s2Title: 'Stencil', s2Desc: 'Test the fit on skin before starting.',
+            s3Title: 'Sessions', s3Desc: 'Tattoo in clean sittings with simple aftercare.'
           },
           faq: {
-            eyebrow: 'Before You Book',
-            title: 'Frequently Asked',
+            eyebrow: 'Info', title: 'FAQ',
             items: [
-              { q: 'I’m nervous about my first large piece—how do we pace it?', a: 'We never rush a marathon sitting. Every session is planned around realistic comfort windows—often starting with structural mapping and key anchors first, then building tonal shading across subsequent visits once your skin has healed.' },
-              { q: 'What makes this style different from traditional blackwork?', a: 'Instead of heavy outlines and aggressive high-contrast tropes, I blend soft, graduated realism washes with crisp, minimalist dark anchors. The result feels sculptural, modern, and calm while still carrying genuine presence.' },
-              { q: 'How does healing and aftercare work for large black-and-grey work?', a: 'At the end of every appointment you’ll receive a concise, printed aftercare sheet tailored to your piece and placement. Proper hydration, gentle cleansing, and avoiding direct sun during the first few weeks keep grey washes crisp and even.' },
-              { q: 'When will bookings officially open?', a: 'This site currently serves as the portfolio archive while final studio preparations conclude. Joining the waitlist below ensures you receive first notice—before public booking links go live—with a short window to request your consultation.' }
+              { q: 'How are large pieces paced?', a: 'Across sessions based on placement and comfort.' },
+              { q: 'What style do you do?', a: 'Mostly blackwork, linework, and black-and-grey shading.' },
+              { q: 'When do books open?', a: 'Waitlist gets notified first.' }
             ]
           },
           waitlist: {
-            eyebrow: 'Booking Opens Soon',
-            title: 'Join the Waitlist',
-            desc: 'Share your name, email, and a brief note on the placement or concept you have in mind. I’ll reach out directly when the next consultation window opens.',
-            labelName: 'Name', phName: 'Your name', errName: 'Please enter your name.',
-            labelEmail: 'Email', phEmail: 'you@example.com', errEmail: 'Please enter a valid email address.',
-            labelIdea: 'Placement / Idea', phIdea: 'e.g., Upper back sculptural piece, forearm graphite anchor, or spine composition...', errIdea: 'Please share a brief note about your placement or idea.',
-            submit: 'Request Early Access',
-            successTitle: 'Received',
-            successBody: 'Thank you for joining the list. I’ll send a quiet note to your email as soon as the booking calendar opens.'
+            eyebrow: 'Booking', title: 'Waitlist', desc: 'Leave your name, email, and placement.',
+            labelName: 'Name', phName: 'Name', errName: 'Name required.',
+            labelEmail: 'Email', phEmail: 'you@example.com', errEmail: 'Valid email required.',
+            labelIdea: 'Placement', phIdea: 'Back, shoulder, arm, chest...', errIdea: 'Add a short note.',
+            submit: 'Join', successTitle: 'Sent', successBody: 'You’re on the list.'
           },
-          footer: { sub: 'Sculptural Blackwork & Realism · Spain', top: 'Back to Top ↑' },
-          lb: { placement: 'Placement', scale: 'Scale', sessions: 'Sessions', cta: 'Inquire on Waitlist', hoverPlacement: 'Placement' }
+          footer: { sub: 'Spain', top: 'Top ↑' },
+          lb: { placement: 'Area', sessions: 'Sessions', cta: 'Waitlist' }
         }
       };
 
       const portfolioData = [
-        {
-          id: 1,
-          title: 'Shoulder',
-          categoryKey: 'back',
-          placement: 'Shoulder',
-          scale: 'Archivo',
-          sessions: 'Session Plate',
-          pos: 'center 45%',
-          note: {
-            es: 'Pieza de hombro con lectura limpia en luz natural y transición hacia el brazo.',
-            ca: 'Peça d’espatlla amb lectura neta en llum natural i transició cap al braç.',
-            eu: 'Sorbaldako pieza, argi naturalean irakurketa garbia duena.',
-            fr: 'Pièce d’épaule à la lecture nette en lumière naturelle.',
-            en: 'Shoulder placement structured for clean daylight legibility and limb flow.'
-          },
-          img: './shoulder.jpg'
-        },
-        {
-          id: 2,
-          title: 'Full Back',
-          categoryKey: 'back',
-          placement: 'Full Back',
-          scale: 'Archivo',
-          sessions: 'Multi-session',
-          pos: 'center 35%',
-          note: {
-            es: 'Composición de espalda completa diseñada para seguir la anatomía natural.',
-            ca: 'Composició d’esquena completa dissenyada per seguir l’anatomia natural.',
-            eu: 'Anatomia naturalari jarraitzeko diseinatutako bizkar osoko konposizioa.',
-            fr: 'Composition du dos complet conçue pour épouser l’anatomie.',
-            en: 'Full-back composition mapped around natural posture and tonal flow.'
-          },
-          img: './full-back.jpg'
-        },
-        {
-          id: 3,
-          title: 'Left Back',
-          categoryKey: 'back',
-          placement: 'Left Back',
-          scale: 'Archivo',
-          sessions: 'Session Plate',
-          pos: 'center 50%',
-          note: {
-            es: 'Estudio de espalda izquierda con equilibrio entre sombreado suave y estructura.',
-            ca: 'Estudi d’esquena esquerra amb equilibri entre ombrejat suau i estructura.',
-            eu: 'Ezkerreko bizkarreko azterketa, itzaldura leuna eta egitura uztartuz.',
-            fr: 'Étude du dos gauche équilibrant dégradés doux et structure.',
-            en: 'Left-back plate balancing soft tonal transitions with structural restraint.'
-          },
-          img: './left-back.jpg'
-        },
-        {
-          id: 4,
-          title: 'Right Back',
-          categoryKey: 'back',
-          placement: 'Right Back',
-          scale: 'Archivo',
-          sessions: 'Session Plate',
-          pos: 'center 45%',
-          note: {
-            es: 'Estudio de espalda derecha pensado para dialogar con el movimiento del hombro.',
-            ca: 'Estudi d’esquena dreta pensat per dialogar amb el moviment de l’espatlla.',
-            eu: 'Eskuineko bizkarreko azterketa, sorbaldaren mugimenduarekin uztartua.',
-            fr: 'Étude du dos droit pensée pour accompagner le mouvement de l’épaule.',
-            en: 'Right-back plate calibrated to move naturally across the shoulder.'
-          },
-          img: './right-back.jpg'
-        },
-        {
-          id: 5,
-          title: 'Chest',
-          categoryKey: 'limbs',
-          placement: 'Chest',
-          scale: 'Archivo',
-          sessions: 'Session Plate',
-          pos: 'center 55%',
-          note: {
-            es: 'Composición frontal en pecho con simetría contenida y respiro en el centro.',
-            ca: 'Composició frontal al pit amb simetria continguda i espai al centre.',
-            eu: 'Bularreko konposizioa, simetria neurtuarekin.',
-            fr: 'Composition pectorale à la symétrie maîtrisée.',
-            en: 'Chest piece composed with measured balance and breathing room.'
-          },
-          img: './chest.jpg'
-        },
-        {
-          id: 6,
-          title: 'Arm',
-          categoryKey: 'limbs',
-          placement: 'Arm',
-          scale: 'Archivo',
-          sessions: 'Session Plate',
-          pos: 'center 55%',
-          note: {
-            es: 'Estudio en brazo con transiciones tonales continuas y bordes firmes.',
-            ca: 'Estudi al braç amb transicions tonals contínues i vores fermes.',
-            eu: 'Besoko azterketa, trantsizio tonal jarraituekin.',
-            fr: 'Étude sur le bras aux transitions continues.',
-            en: 'Arm study with continuous value flow and controlled edges.'
-          },
-          img: './arm.jpg'
-        },
-        {
-          id: 7,
-          title: 'Fish',
-          categoryKey: 'realism',
-          placement: 'Archive Plate',
-          scale: 'Archivo',
-          sessions: 'Session Plate',
-          pos: 'center 50%',
-          note: {
-            es: 'Estudio figurativo centrado en textura, escala y movimiento.',
-            ca: 'Estudi figuratiu centrat en textura, escala i moviment.',
-            eu: 'Testura eta mugimenduan oinarritutako azterketa.',
-            fr: 'Étude figurative centrée sur la texture et le mouvement.',
-            en: 'Figurative plate focused on texture, scale, and form.'
-          },
-          img: './fish.jpg'
-        },
-        {
-          id: 8,
-          title: 'Honey Badger',
-          categoryKey: 'anchors',
-          placement: 'Archive Plate',
-          scale: 'Archivo',
-          sessions: 'Session Plate',
-          pos: 'center 45%',
-          note: {
-            es: 'Trabajo de contraste firme con anclajes oscuros y lectura gráfica directa.',
-            ca: 'Treball de contrast ferm amb ancoratges foscos i lectura gràfica directa.',
-            eu: 'Kontraste sendoko lana, aingura ilunekin.',
-            fr: 'Travail contrasté aux ancrages sombres et lecture franche.',
-            en: 'High-conviction contrast plate anchored by disciplined dark planes.'
-          },
-          img: './honey-badger.jpg'
-        },
-        {
-          id: 9,
-          title: 'Time Avenger',
-          categoryKey: 'realism',
-          placement: 'Archive Plate',
-          scale: 'Archivo',
-          sessions: 'Session Plate',
-          pos: 'center 55%',
-          note: {
-            es: 'Pieza conceptual con énfasis en profundidad y detalle.',
-            ca: 'Peça conceptual amb èmfasi en profunditat i detall.',
-            eu: 'Sakontasun eta xehetasun handiko kontzeptu-pieza.',
-            fr: 'Pièce conceptuelle privilégiant la profondeur.',
-            en: 'Conceptual piece emphasizing depth and fine detail.'
-          },
-          img: './time-avenger.jpg'
-        }
+        { id: 1, title: 'Shoulder', categoryKey: 'back', placement: 'Shoulder', sessions: '—', pos: 'center 45%', img: './shoulder.jpg' },
+        { id: 2, title: 'Full Back', categoryKey: 'back', placement: 'Full Back', sessions: '—', pos: 'center 35%', img: './full-back.jpg' },
+        { id: 3, title: 'Left Back', categoryKey: 'back', placement: 'Left Back', sessions: '—', pos: 'center 50%', img: './left-back.jpg' },
+        { id: 4, title: 'Right Back', categoryKey: 'back', placement: 'Right Back', sessions: '—', pos: 'center 45%', img: './right-back.jpg' },
+        { id: 5, title: 'Chest', categoryKey: 'limbs', placement: 'Chest', sessions: '—', pos: 'center 55%', img: './chest.jpg' },
+        { id: 6, title: 'Arm', categoryKey: 'limbs', placement: 'Arm', sessions: '—', pos: 'center 55%', img: './arm.jpg' },
+        { id: 7, title: 'Fish', categoryKey: 'pieces', placement: 'Arm', sessions: '—', pos: 'center 50%', img: './fish.jpg' },
+        { id: 8, title: 'Honey Badger', categoryKey: 'pieces', placement: 'Arm', sessions: '—', pos: 'center 45%', img: './honey-badger.jpg' },
+        { id: 9, title: 'Time Avenger', categoryKey: 'pieces', placement: 'Arm', sessions: '—', pos: 'center 55%', img: './time-avenger.jpg' }
       ];
 
       let currentLang = localStorage.getItem('garsea-lang') || 'es';
@@ -2078,7 +1793,7 @@
 
       function renderFilters() {
         const t = i18n[currentLang];
-        const keys = ['all', 'back', 'limbs', 'realism', 'anchors'];
+        const keys = ['all', 'back', 'limbs', 'pieces'];
         filterBar.innerHTML = keys
           .map(
             (key) => `
@@ -2116,7 +1831,7 @@
               <div class="card-media">
                 <img
                   src="${item.img}"
-                  alt="${item.title} — ${t.filters[item.categoryKey]}"
+                  alt="${item.title}"
                   class="editorial-photo"
                   style="object-position: ${item.pos || 'center center'};"
                   loading="lazy"
@@ -2124,9 +1839,7 @@
                 />
                 <div class="card-overlay">
                   <div class="card-overlay-specs">
-                    <span>${t.lb.hoverPlacement}: ${item.placement}</span>
-                    <span>${t.lb.scale}: ${item.scale}</span>
-                    <span>${item.sessions}</span>
+                    <span>${item.placement}</span>
                   </div>
                 </div>
               </div>
@@ -2214,14 +1927,12 @@
       langSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
       applyLanguage(currentLang);
 
-      /* ---------------- LIGHTBOX ---------------- */
       const lightbox = document.getElementById('lightbox');
       const lbImg = document.getElementById('lbImg');
       const lbCategory = document.getElementById('lbCategory');
       const lbTitle = document.getElementById('lbTitle');
       const lbNote = document.getElementById('lbNote');
       const lbPlacement = document.getElementById('lbPlacement');
-      const lbScale = document.getElementById('lbScale');
       const lbSessions = document.getElementById('lbSessions');
       const lbClose = document.getElementById('lbClose');
       const lbCta = document.getElementById('lbCta');
@@ -2233,12 +1944,10 @@
 
         lbImg.src = item.img;
         lbImg.alt = item.title;
-        lbImg.style.objectPosition = item.pos || 'center center';
         lbCategory.textContent = t.filters[item.categoryKey];
         lbTitle.textContent = item.title;
-        lbNote.textContent = item.note[currentLang] || item.note.es;
+        lbNote.textContent = '';
         lbPlacement.textContent = item.placement;
-        lbScale.textContent = item.scale;
         lbSessions.textContent = item.sessions;
 
         lightbox.classList.add('open');
@@ -2266,7 +1975,6 @@
         }
       });
 
-      /* ---------------- MOBILE MENU ---------------- */
       const mobileToggle = document.getElementById('mobileToggle');
       const mobileMenu = document.getElementById('mobileMenu');
       mobileToggle.addEventListener('click', () => {
@@ -2280,7 +1988,6 @@
         });
       });
 
-      /* ---------------- WAITLIST FORM ---------------- */
       const form = document.getElementById('waitlistForm');
       const wlName = document.getElementById('wlName');
       const wlEmail = document.getElementById('wlEmail');
@@ -2302,7 +2009,7 @@
         errEmail.style.display = emailOk ? 'none' : 'block';
         if (!emailOk) valid = false;
 
-        const ideaOk = wlIdea.value.trim().length > 3;
+        const ideaOk = wlIdea.value.trim().length > 2;
         errIdea.style.display = ideaOk ? 'none' : 'block';
         if (!ideaOk) valid = false;
 
