@@ -159,13 +159,13 @@
       color: var(--ink-muted);
     }
 
+    /* Natural color tattoo photos — no grayscale filter */
     .editorial-photo {
-      filter: grayscale(100%) contrast(1.06) brightness(0.98);
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
-    }
-
-    [data-theme="dark"] .editorial-photo {
-      filter: grayscale(100%) contrast(1.08) brightness(0.92);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* =====================================================================
@@ -526,6 +526,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 45%;
     }
 
     .hero-media-caption {
@@ -660,8 +661,7 @@
     }
 
     .portfolio-card:hover .editorial-photo {
-      transform: scale(1.04);
-      filter: grayscale(100%) contrast(1.12) brightness(0.95);
+      transform: scale(1.03);
     }
 
     .portfolio-card:hover .card-overlay {
@@ -680,6 +680,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center center;
     }
 
     .card-overlay {
@@ -764,6 +765,7 @@
       width: 100%;
       aspect-ratio: 3 / 4;
       object-fit: cover;
+      object-position: center center;
     }
 
     .about-copy p {
@@ -1079,6 +1081,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center center;
     }
 
     .lightbox-content {
@@ -1268,15 +1271,15 @@
         <figure class="hero-media-frame">
           <div class="hero-image-wrap">
             <img
-              src="./full-back.jpg"
-              alt="Estudio de espalda completa en blanco y negro"
+              src="./shoulder.jpg"
+              alt="Tatuaje en hombro"
               class="editorial-photo"
               onerror="this.src='https://placehold.co/720x900/E4E4E0/262624?text=Garsea+Tattoo'"
             />
           </div>
           <figcaption class="hero-media-caption">
-            <span class="hero-media-title" data-i18n="hero.plateTitle">Lámina 01 — Espalda Completa</span>
-            <span class="mono-label" data-i18n="hero.plateMeta">Espalda · Archivo</span>
+            <span class="hero-media-title" data-i18n="hero.plateTitle">Lámina 01 — Hombro</span>
+            <span class="mono-label" data-i18n="hero.plateMeta">Hombro · Archivo</span>
           </figcaption>
         </figure>
       </div>
@@ -1305,7 +1308,7 @@
           <div class="about-img-box about-img-box--offset">
             <img
               src="./left-back.jpg"
-              alt="Estudio de espalda izquierda en negro y gris"
+              alt="Estudio de espalda izquierda"
               class="editorial-photo"
               onerror="this.src='https://placehold.co/540x720/F5F5F3/262624?text=Left+Back'"
             />
@@ -1313,7 +1316,7 @@
           <div class="about-img-box">
             <img
               src="./right-back.jpg"
-              alt="Estudio de espalda derecha en negro y gris"
+              alt="Estudio de espalda derecha"
               class="editorial-photo"
               onerror="this.src='https://placehold.co/540x720/F5F5F3/262624?text=Right+Back'"
             />
@@ -1573,8 +1576,8 @@
             meta1Label: 'Práctica', meta1Val: 'Estudio privado',
             meta2Label: 'Enfoque', meta2Val: 'Espalda, columna y extremidades',
             meta3Label: 'Agenda', meta3Val: 'Próxima apertura',
-            plateTitle: 'Lámina 01 — Espalda Completa',
-            plateMeta: 'Espalda · Archivo'
+            plateTitle: 'Lámina 01 — Hombro',
+            plateMeta: 'Hombro · Archivo'
           },
           portfolio: { eyebrow: 'Archivo seleccionado', title: 'Portafolio & Estudios' },
           filters: {
@@ -1641,8 +1644,8 @@
             meta1Label: 'Pràctica', meta1Val: 'Estudi privat',
             meta2Label: 'Enfocament', meta2Val: 'Esquena, columna i extremitats',
             meta3Label: 'Agenda', meta3Val: 'Pròxima obertura',
-            plateTitle: 'Làmina 01 — Esquena Completa',
-            plateMeta: 'Esquena · Arxiu'
+            plateTitle: 'Làmina 01 — Espatlla',
+            plateMeta: 'Espatlla · Arxiu'
           },
           portfolio: { eyebrow: 'Arxiu seleccionat', title: 'Portafoli & Estudis' },
           filters: {
@@ -1709,8 +1712,8 @@
             meta1Label: 'Praktika', meta1Val: 'Estudio pribatua',
             meta2Label: 'Ikuspegia', meta2Val: 'Bizkarra, bizkarrezurra eta gorputz-adarrak',
             meta3Label: 'Agenda', meta3Val: 'Laster irekiko da',
-            plateTitle: '01 Lamina — Bizkar Osoa',
-            plateMeta: 'Bizkarra · Artxiboa'
+            plateTitle: '01 Lamina — Sorbalda',
+            plateMeta: 'Sorbalda · Artxiboa'
           },
           portfolio: { eyebrow: 'Aukeratutako artxiboa', title: 'Portafolioa & Azterketak' },
           filters: {
@@ -1777,8 +1780,8 @@
             meta1Label: 'Pratique', meta1Val: 'Studio privé',
             meta2Label: 'Approche', meta2Val: 'Dos, colonne & membres',
             meta3Label: 'Agenda', meta3Val: 'Ouverture prochaine',
-            plateTitle: 'Planche 01 — Dos Complet',
-            plateMeta: 'Dos · Archive'
+            plateTitle: 'Planche 01 — Épaule',
+            plateMeta: 'Épaule · Archive'
           },
           portfolio: { eyebrow: 'Archive choisie', title: 'Portfolio & Études' },
           filters: {
@@ -1845,8 +1848,8 @@
             meta1Label: 'Practice', meta1Val: 'Private Studio',
             meta2Label: 'Focus', meta2Val: 'Back, Spine & Limb Flow',
             meta3Label: 'Booking Status', meta3Val: 'Opening Soon',
-            plateTitle: 'Plate 01 — Full Back',
-            plateMeta: 'Back · Archive'
+            plateTitle: 'Plate 01 — Shoulder',
+            plateMeta: 'Shoulder · Archive'
           },
           portfolio: { eyebrow: 'Selected Archive', title: 'Portfolio & Studies' },
           filters: {
@@ -1906,59 +1909,12 @@
       const portfolioData = [
         {
           id: 1,
-          title: 'Full Back',
-          categoryKey: 'back',
-          placement: 'Full Back',
-          scale: 'Archivo',
-          sessions: 'Multi-session',
-          note: {
-            es: 'Composición de espalda completa en blanco y negro diseñada para seguir la anatomía natural.',
-            ca: 'Composició d’esquena completa en blanc i negre dissenyada per seguir l’anatomia natural.',
-            eu: 'Anatomia naturalari jarraitzeko diseinatutako bizkar osoko konposizioa.',
-            fr: 'Composition du dos complet en noir et gris conçue pour épouser l’anatomie.',
-            en: 'Full-back composition mapped around natural posture and tonal flow.'
-          },
-          img: './full-back.jpg'
-        },
-        {
-          id: 2,
-          title: 'Left Back',
-          categoryKey: 'back',
-          placement: 'Left Back',
-          scale: 'Archivo',
-          sessions: 'Session Plate',
-          note: {
-            es: 'Estudio de espalda izquierda con equilibrio entre sombreado suave y estructura.',
-            ca: 'Estudi d’esquena esquerra amb equilibri entre ombrejat suau i estructura.',
-            eu: 'Ezkerreko bizkarreko azterketa, itzaldura leuna eta egitura uztartuz.',
-            fr: 'Étude du dos gauche équilibrant dégradés doux et structure.',
-            en: 'Left-back plate balancing soft tonal transitions with structural restraint.'
-          },
-          img: './left-back.jpg'
-        },
-        {
-          id: 3,
-          title: 'Right Back',
-          categoryKey: 'back',
-          placement: 'Right Back',
-          scale: 'Archivo',
-          sessions: 'Session Plate',
-          note: {
-            es: 'Estudio de espalda derecha pensado para dialogar con el movimiento del hombro.',
-            ca: 'Estudi d’esquena dreta pensat per dialogar amb el moviment de l’espatlla.',
-            eu: 'Eskuineko bizkarreko azterketa, sorbaldaren mugimenduarekin uztartua.',
-            fr: 'Étude du dos droit pensée pour accompagner le mouvement de l’épaule.',
-            en: 'Right-back plate calibrated to move naturally across the shoulder.'
-          },
-          img: './right-back.jpg'
-        },
-        {
-          id: 4,
           title: 'Shoulder',
           categoryKey: 'back',
           placement: 'Shoulder',
           scale: 'Archivo',
           sessions: 'Session Plate',
+          pos: 'center 45%',
           note: {
             es: 'Pieza de hombro con lectura limpia en luz natural y transición hacia el brazo.',
             ca: 'Peça d’espatlla amb lectura neta en llum natural i transició cap al braç.',
@@ -1969,12 +1925,64 @@
           img: './shoulder.jpg'
         },
         {
+          id: 2,
+          title: 'Full Back',
+          categoryKey: 'back',
+          placement: 'Full Back',
+          scale: 'Archivo',
+          sessions: 'Multi-session',
+          pos: 'center 35%',
+          note: {
+            es: 'Composición de espalda completa diseñada para seguir la anatomía natural.',
+            ca: 'Composició d’esquena completa dissenyada per seguir l’anatomia natural.',
+            eu: 'Anatomia naturalari jarraitzeko diseinatutako bizkar osoko konposizioa.',
+            fr: 'Composition du dos complet conçue pour épouser l’anatomie.',
+            en: 'Full-back composition mapped around natural posture and tonal flow.'
+          },
+          img: './full-back.jpg'
+        },
+        {
+          id: 3,
+          title: 'Left Back',
+          categoryKey: 'back',
+          placement: 'Left Back',
+          scale: 'Archivo',
+          sessions: 'Session Plate',
+          pos: 'center 50%',
+          note: {
+            es: 'Estudio de espalda izquierda con equilibrio entre sombreado suave y estructura.',
+            ca: 'Estudi d’esquena esquerra amb equilibri entre ombrejat suau i estructura.',
+            eu: 'Ezkerreko bizkarreko azterketa, itzaldura leuna eta egitura uztartuz.',
+            fr: 'Étude du dos gauche équilibrant dégradés doux et structure.',
+            en: 'Left-back plate balancing soft tonal transitions with structural restraint.'
+          },
+          img: './left-back.jpg'
+        },
+        {
+          id: 4,
+          title: 'Right Back',
+          categoryKey: 'back',
+          placement: 'Right Back',
+          scale: 'Archivo',
+          sessions: 'Session Plate',
+          pos: 'center 45%',
+          note: {
+            es: 'Estudio de espalda derecha pensado para dialogar con el movimiento del hombro.',
+            ca: 'Estudi d’esquena dreta pensat per dialogar amb el moviment de l’espatlla.',
+            eu: 'Eskuineko bizkarreko azterketa, sorbaldaren mugimenduarekin uztartua.',
+            fr: 'Étude du dos droit pensée pour accompagner le mouvement de l’épaule.',
+            en: 'Right-back plate calibrated to move naturally across the shoulder.'
+          },
+          img: './right-back.jpg'
+        },
+        {
           id: 5,
           title: 'Chest',
           categoryKey: 'limbs',
           placement: 'Chest',
           scale: 'Archivo',
           sessions: 'Session Plate',
+          pos: 'center 55%',
           note: {
             es: 'Composición frontal en pecho con simetría contenida y respiro en el centro.',
             ca: 'Composició frontal al pit amb simetria continguda i espai al centre.',
@@ -1991,6 +1999,7 @@
           placement: 'Arm',
           scale: 'Archivo',
           sessions: 'Session Plate',
+          pos: 'center 55%',
           note: {
             es: 'Estudio en brazo con transiciones tonales continuas y bordes firmes.',
             ca: 'Estudi al braç amb transicions tonals contínues i vores fermes.',
@@ -2007,12 +2016,13 @@
           placement: 'Archive Plate',
           scale: 'Archivo',
           sessions: 'Session Plate',
+          pos: 'center 50%',
           note: {
-            es: 'Estudio figurativo en blanco y negro centrado en textura, escala y movimiento.',
-            ca: 'Estudi figuratiu en blanc i negre centrat en textura, escala i moviment.',
-            eu: 'Testura eta mugimenduan oinarritutako zuri-beltzeko azterketa.',
-            fr: 'Étude figurative en noir et gris centrée sur la texture et le mouvement.',
-            en: 'Figurative black-and-grey plate focused on texture, scale, and form.'
+            es: 'Estudio figurativo centrado en textura, escala y movimiento.',
+            ca: 'Estudi figuratiu centrat en textura, escala i moviment.',
+            eu: 'Testura eta mugimenduan oinarritutako azterketa.',
+            fr: 'Étude figurative centrée sur la texture et le mouvement.',
+            en: 'Figurative plate focused on texture, scale, and form.'
           },
           img: './fish.jpg'
         },
@@ -2023,6 +2033,7 @@
           placement: 'Archive Plate',
           scale: 'Archivo',
           sessions: 'Session Plate',
+          pos: 'center 45%',
           note: {
             es: 'Trabajo de contraste firme con anclajes oscuros y lectura gráfica directa.',
             ca: 'Treball de contrast ferm amb ancoratges foscos i lectura gràfica directa.',
@@ -2039,12 +2050,13 @@
           placement: 'Archive Plate',
           scale: 'Archivo',
           sessions: 'Session Plate',
+          pos: 'center 55%',
           note: {
-            es: 'Pieza conceptual en escala de grises con énfasis en profundidad y detalle.',
-            ca: 'Peça conceptual en escala de grisos amb èmfasi en profunditat i detall.',
+            es: 'Pieza conceptual con énfasis en profundidad y detalle.',
+            ca: 'Peça conceptual amb èmfasi en profunditat i detall.',
             eu: 'Sakontasun eta xehetasun handiko kontzeptu-pieza.',
-            fr: 'Pièce conceptuelle en nuances de gris privilégiant la profondeur.',
-            en: 'Conceptual grey-wash piece emphasizing depth and fine detail.'
+            fr: 'Pièce conceptuelle privilégiant la profondeur.',
+            en: 'Conceptual piece emphasizing depth and fine detail.'
           },
           img: './time-avenger.jpg'
         }
@@ -2106,6 +2118,7 @@
                   src="${item.img}"
                   alt="${item.title} — ${t.filters[item.categoryKey]}"
                   class="editorial-photo"
+                  style="object-position: ${item.pos || 'center center'};"
                   loading="lazy"
                   onerror="this.src='https://placehold.co/600x750/E4E4E0/262624?text=${encodeURIComponent(item.title)}'"
                 />
@@ -2220,6 +2233,7 @@
 
         lbImg.src = item.img;
         lbImg.alt = item.title;
+        lbImg.style.objectPosition = item.pos || 'center center';
         lbCategory.textContent = t.filters[item.categoryKey];
         lbTitle.textContent = item.title;
         lbNote.textContent = item.note[currentLang] || item.note.es;
